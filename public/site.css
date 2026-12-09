@@ -6,7 +6,7 @@
 :root{color-scheme:dark;
   --bg:light-dark(#F2F1EC,#09090A);--ink:light-dark(#0B0B0C,#F3F2EC);--mut:light-dark(#57575D,#9D9DA4);
   --rule:light-dark(#D2D1C9,#27272C);--cell:light-dark(#E7E6DF,#131316);
-  --acc:#D7FF3F;--acc-ink:#0B0B0C;--hi:light-dark(#4A35F5,#D7FF3F);
+  --acc:light-dark(#5232F0,#D7FF3F);--acc-ink:light-dark(#FFFFFF,#0B0B0C);--hi:light-dark(#5232F0,#D7FF3F);
   --holo:linear-gradient(115deg,#7CF7FF,#8E7BFF 20%,#FF7AE0 40%,#FFD36E 60%,#B9FF6A 80%,#7CF7FF);
   --ease:cubic-bezier(.16,1,.3,1);--spring:cubic-bezier(.34,1.56,.64,1)}
 :root[data-theme=light]{color-scheme:light}
@@ -39,7 +39,7 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stro
 .tabs .pill{position:absolute;left:0;top:0;border-radius:999px;background:var(--pill,var(--ink));pointer-events:none;will-change:transform,width}
 .tabs a,.tabs button{position:relative;display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;border:0;border-radius:999px;background:none;cursor:pointer;font-size:15px;color:var(--mut);white-space:nowrap;transition:color .25s}
 .tabs a:hover,.tabs button:hover{color:var(--ink)}
-.tabs [aria-pressed=true]{color:var(--bg)}
+.tabs [aria-pressed=true],.tabs [aria-pressed=true]:hover{color:var(--bg)}
 .tabs sup{font-size:11px;opacity:.7}
 .navtabs{--pill:var(--cell);margin-left:8px;flex-wrap:nowrap}
 .navtabs a[aria-current=page]{color:var(--ink)}
@@ -110,7 +110,27 @@ pre.code{margin:0;padding:18px 20px;border-radius:14px;background:var(--cell);ov
 .wm{display:flex;margin-top:clamp(28px,4vw,56px);font-weight:680;letter-spacing:-.05em;line-height:.8;white-space:nowrap;user-select:none;touch-action:pan-y;padding-bottom:.06em}
 .wm span{position:relative;display:inline-block;transform-origin:50% 90%;will-change:transform;cursor:grab}
 .wm span:active{cursor:grabbing}
-.wm span::after{content:attr(data-l);position:absolute;left:0;top:0;background:var(--holo);background-size:var(--ww,1200px) 100%;background-position:calc(var(--sh,0px) - var(--ol,0px)) 0;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;opacity:var(--o,0)}
+.wm span{color:color-mix(in srgb,var(--ink) calc(100% - var(--o,0) * 100%),transparent)}
+.wm span::after{content:attr(data-l);position:absolute;left:-.2em;right:-.2em;top:-.15em;bottom:-.15em;padding:.15em .2em;background:var(--holo);background-size:var(--ww,1200px) 100%;background-position:calc(var(--sh,0px) - var(--ol,0px) + .2em) 0;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;opacity:var(--o,0)}
 .ft-base{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding:18px 0 22px;font-size:13px;color:var(--mut)}
 @media(max-width:900px){.ft-grid>p,.ft-col,.ft-col:first-of-type,.ft-top{grid-column:1/-1;justify-self:start}}
 [hidden]{display:none!important}
+
+/* site-wide interactions */
+.btn{transform:translate(var(--mx,0px),var(--my,0px))}
+.btn:active{transform:translate(var(--mx,0px),var(--my,0px)) scale(.95)}
+.ring{position:fixed;left:0;top:0;z-index:100;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--ink);pointer-events:none;mix-blend-mode:difference;opacity:0;transition:opacity .3s}
+:root[data-theme=dark] .ring{box-shadow:inset 0 0 0 1.5px #fff}
+:root[data-theme=light] .ring{mix-blend-mode:normal}
+.ring.on{opacity:1}
+.ring.hot{background:color-mix(in srgb,var(--hi) 22%,transparent)}
+@media (hover:none),(pointer:coarse){.ring{display:none}}
+.rv .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em}
+.rv .w>span{display:inline-block;transform:translateY(105%);transition:transform .9s var(--ease) calc(var(--i)*55ms)}
+.rv.in .w>span{transform:none}
+.cell::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .4s;background:radial-gradient(260px circle at var(--sx,50%) var(--sy,50%),color-mix(in srgb,var(--hi) 14%,transparent),transparent 70%)}
+.cell:hover::before{opacity:1}
+::view-transition-old(root){animation:vt-out .35s var(--ease) both}
+::view-transition-new(root){animation:vt-in .55s var(--ease) both}
+@keyframes vt-out{to{opacity:0;transform:translateY(-12px)}}
+@keyframes vt-in{from{opacity:0;transform:translateY(18px)}}

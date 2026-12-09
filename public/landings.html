@@ -7,6 +7,18 @@
 <link rel="stylesheet" href="/site.css">
 <title>Landings & graphics — Moveset</title>
 <meta name="description" content="Sites worth taking apart, each with the one trick to steal and a live sketch of how it works.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#09090A">
+<meta property="og:site_name" content="Moveset">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Landings & graphics — Moveset">
+<meta property="og:description" content="Sites worth taking apart, each with the one trick to steal and a live sketch of how it works.">
+<meta property="og:image" content="https://moveset-eta.vercel.app/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://moveset-eta.vercel.app/og.png">
 <style>
 .lg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--rule);border-left:1px solid var(--rule);margin-top:28px}
 .site{border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);display:flex;flex-direction:column}
@@ -36,9 +48,18 @@
 .k-seq{display:flex;align-items:center;gap:22px}
 .k-seq b{width:110px;height:110px;border-radius:26px;background:var(--ink);will-change:transform}
 .k-seq span{font:500 14px "Geist Mono",monospace;color:var(--mut);width:9ch}
-.k-lines{font-size:clamp(22px,2.6vw,34px);font-weight:620;letter-spacing:-.04em;line-height:1.12}
-.k-lines div{overflow:hidden}.k-lines span{display:block;animation:kl 4s var(--ease) infinite;animation-delay:calc(var(--i)*140ms)}
-@keyframes kl{0%{transform:translateY(105%)}22%,78%{transform:none}100%{transform:translateY(-105%)}}
+.k-keys{display:grid;grid-template-columns:repeat(4,52px);gap:10px}
+.k-keys b{height:52px;border-radius:12px;display:grid;place-items:center;background:var(--bg);box-shadow:0 10px 0 -1px var(--rule);font-weight:600;font-size:18px;transition:background .15s,color .15s}
+.k-morph{position:relative;width:120px;height:52px;border:0;border-radius:26px;background:var(--ink);color:var(--bg);font-size:16px;font-weight:520;cursor:pointer;overflow:hidden;display:grid;place-items:center}
+.k-morph>span{position:absolute}
+.k-sheet{position:absolute;inset:0;padding:18px;display:flex;flex-direction:column;gap:10px;text-align:left;opacity:0}
+.k-sheet b{font-size:17px}.k-sheet i{height:12px;border-radius:6px;background:color-mix(in srgb,var(--bg) 22%,transparent)}.k-sheet i:nth-child(3){width:70%}.k-sheet i:nth-child(4){width:45%;background:var(--acc)}
+.k-cv{position:absolute;inset:0;width:100%;height:100%}
+.k-par{position:absolute;inset:0}
+.k-par i{position:absolute;border-radius:50%}
+.k-par i:nth-child(1){width:46%;aspect-ratio:1;left:8%;top:18%;background:var(--rule)}
+.k-par i:nth-child(2){width:26%;aspect-ratio:1;right:16%;top:12%;background:var(--holo)}
+.k-par i:nth-child(3){width:18%;aspect-ratio:1;left:42%;bottom:14%;background:var(--acc)}
 .k-blob{width:120px;height:120px;border-radius:50%;background:var(--holo);will-change:transform;pointer-events:none}
 .k-vec{width:120px;height:120px}
 .k-vec path{fill:none;stroke:var(--ink);stroke-width:5;stroke-linecap:round;stroke-dasharray:300;animation:kv 3s var(--ease) infinite alternate}
@@ -80,7 +101,26 @@ const SK = {
   airpods: [`<div class="k-seq"><b></b><span></span></div>`, st => { const b = $("b", st), t = $("span", st), P = S(.2, 90, 16);
     st.addEventListener("pointermove", e => { const r = st.getBoundingClientRect(); P.t = clamp((e.clientX - r.left) / r.width, 0, 1); });
     add({ frame(dt) { step(P, dt); }, render() { const p = clamp(P.x, 0, 1), f = Math.round(p * 59); b.style.transform = `perspective(500px) rotateY(${f * 6}deg) rotateX(${12 - p * 24}deg)`; b.style.borderRadius = 26 + p * 30 + "px"; t.textContent = `frame ${String(f + 1).padStart(2, "0")}/60`; } }); }, "Move the cursor left to right to scrub"],
-  darkroom: [`<div class="k-lines">${["Quiet type,", "one masked line", "at a time."].map((l, i) => `<div><span style="--i:${i}">${l}</span></div>`).join("")}</div>`, () => {}, "Each line slides inside its own mask"],
+  raycast: [`<div class="k-keys">${"⌘ K M O V E S".split(" ").map(k => `<b>${k}</b>`).join("")}</div>`, st => { const ks = $$("b", st).map(e => ({ e, z: S(0, 520, 18) }));
+    st.addEventListener("pointermove", ev => ks.forEach(o => { const r = o.e.getBoundingClientRect(), d = Math.hypot(ev.clientX - r.left - r.width / 2, ev.clientY - r.top - r.height / 2); o.z.t = d < 46 ? 1 : 0; }));
+    st.addEventListener("pointerleave", () => ks.forEach(o => { o.z.t = 0; }));
+    st.addEventListener("pointerdown", () => ks.forEach(o => { if (o.z.t) o.z.v += 9; }));
+    add({ frame(dt) { ks.forEach(o => step(o.z, dt)); }, render() { ks.forEach(o => { const z = clamp(o.z.x, -.3, 1.4); o.e.style.transform = `translateY(${z * 7}px)`; o.e.style.boxShadow = `0 ${10 - z * 7}px 0 -1px var(--rule)`; o.e.style.background = z > .5 ? "var(--acc)" : ""; o.e.style.color = z > .5 ? "var(--acc-ink)" : ""; }); } }); }, "Run the cursor over the keys, click to press"],
+  family: [`<button class="k-morph" type="button"><span>Send</span><div class="k-sheet"><b>Send to Maya</b><i></i><i></i><i></i></div></button>`, st => { const b = $(".k-morph", st), sh = $(".k-sheet", st), lb = $("span", b), W = S(120, 300, 22), H = S(52, 300, 24), R = S(26, 300, 24), O = S(0, 260, 26); let open = false;
+    b.addEventListener("click", () => { open = !open; W.t = open ? 280 : 120; H.t = open ? 200 : 52; R.t = open ? 22 : 26; O.t = open ? 1 : 0; });
+    add({ frame(dt) { [W, H, R, O].forEach(x => step(x, dt)); }, render() { b.style.width = W.x + "px"; b.style.height = H.x + "px"; b.style.borderRadius = R.x + "px"; const o = clamp(O.x, 0, 1); sh.style.opacity = o; sh.style.transform = `translateY(${(1 - o) * 10}px)`; lb.style.opacity = 1 - o; } }); }, "Click the button, then click again"],
+  igloo: [`<canvas class="k-cv" aria-hidden="true"></canvas>`, st => { const cv = $("canvas", st), o = MS.fit(cv), RX = S(.4, 40, 9), RY = S(0, 40, 9); let t = 0;
+    const phi = (1 + Math.sqrt(5)) / 2, V = [[-1, phi, 0], [1, phi, 0], [-1, -phi, 0], [1, -phi, 0], [0, -1, phi], [0, 1, phi], [0, -1, -phi], [0, 1, -phi], [phi, 0, -1], [phi, 0, 1], [-phi, 0, -1], [-phi, 0, 1]];
+    const E = []; V.forEach((a, i) => V.forEach((b, j) => { if (j > i && Math.abs(Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]) - 2) < .01) E.push([i, j]); }));
+    st.addEventListener("pointermove", ev => { const r = st.getBoundingClientRect(); RY.t = ((ev.clientX - r.left) / r.width - .5) * 4; RX.t = ((ev.clientY - r.top) / r.height - .5) * 3; });
+    const HUE = ["#7CF7FF", "#8E7BFF", "#FF7AE0", "#FFD36E", "#B9FF6A"];
+    add({ frame(dt) { if (!reduce) t += dt * .4; step(RX, dt); step(RY, dt); }, render() { const c = o.c, s = Math.min(o.W, o.H) * .2, ay = RY.x + t, ax = RX.x; c.clearRect(0, 0, o.W, o.H);
+      const P = V.map(([x, y, z]) => { let X = x * Math.cos(ay) + z * Math.sin(ay), Z = -x * Math.sin(ay) + z * Math.cos(ay), Y = y * Math.cos(ax) - Z * Math.sin(ax); Z = y * Math.sin(ax) + Z * Math.cos(ax); return [o.W / 2 + X * s, o.H / 2 + Y * s, Z]; });
+      E.forEach(([i, j], k) => { c.strokeStyle = HUE[k % 5]; c.globalAlpha = .35 + .3 * ((P[i][2] + P[j][2]) / 4 + .5); c.lineWidth = 1.6; c.beginPath(); c.moveTo(P[i][0], P[i][1]); c.lineTo(P[j][0], P[j][1]); c.stroke(); }); c.globalAlpha = 1; } }); }, "Move the cursor to turn the crystal"],
+  locomotive: [`<div class="k-par"><i style="--d:.2"></i><i style="--d:.5"></i><i style="--d:1"></i></div>`, st => { const ls = $$(".k-par i", st).map(e => ({ e, d: +e.style.getPropertyValue("--d"), x: S(0, 90, 13), y: S(0, 90, 13) }));
+    st.addEventListener("pointermove", ev => { const r = st.getBoundingClientRect(), px = (ev.clientX - r.left) / r.width - .5, py = (ev.clientY - r.top) / r.height - .5; ls.forEach(l => { l.x.t = -px * 90 * l.d; l.y.t = -py * 60 * l.d; }); });
+    st.addEventListener("pointerleave", () => ls.forEach(l => { l.x.t = l.y.t = 0; }));
+    add({ frame(dt) { ls.forEach(l => { step(l.x, dt); step(l.y, dt); }); }, render() { ls.forEach(l => l.e.style.transform = `translate(${l.x.x}px,${l.y.x}px)`); } }); }, "Move the cursor: near layers travel further"],
   lusion: [`<div class="k-blob"></div>`, st => { const b = $(".k-blob", st), X = S(0, 90, 9), Y = S(0, 90, 9); let t = 0, inside = false;
     st.addEventListener("pointermove", e => { const r = st.getBoundingClientRect(); inside = true; X.t = e.clientX - r.left - r.width / 2; Y.t = e.clientY - r.top - r.height / 2; });
     st.addEventListener("pointerleave", () => { inside = false; });

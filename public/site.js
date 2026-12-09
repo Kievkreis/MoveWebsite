@@ -8,6 +8,9 @@ const MS = (() => {
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
   const comps = [], timers = [];
   const add = c => { comps.push(c); return c; };
+  /* capture(fn) runs fn and returns the loop entries it registered, so a caller can drop() them later. */
+  const capture = fn => { const n = comps.length; fn(); return comps.slice(n); };
+  const drop = list => list.forEach(c => { const i = comps.indexOf(c); if (i > -1) comps.splice(i, 1); });
   const after = (sec, fn) => timers.push({ t: sec, fn });
   let last = performance.now();
   requestAnimationFrame(function loop(now) {
@@ -54,11 +57,11 @@ const MS = (() => {
 
   /* Stretch switch: a position spring and a stretch spring. Flipping kicks the stretch. */
   function stretchSwitch(el, on, change) {
-    const knob = $("i", el), travel = el.offsetWidth - 24 || 20, P = S(on ? 1 : 0, 320, 18), W = S(0, 300, 20);
+    const knob = $("i", el), P = S(on ? 1 : 0, 320, 18), W = S(0, 300, 20);
     el.setAttribute("aria-checked", on);
     el.addEventListener("click", () => { on = !on; el.setAttribute("aria-checked", on); P.t = on ? 1 : 0; W.v = reduce ? 0 : 55; change && change(on); });
     add({ frame(dt) { step(P, dt); step(W, dt); }, render() {
-      const g = clamp(W.x, 0, 1) * 9, p = clamp(P.x, 0, 1), x = P.x * travel;
+      const travel = Math.max(el.clientWidth - 24, 0) || 20, g = clamp(W.x, 0, 1) * 9, p = clamp(P.x, 0, 1), x = P.x * travel;
       knob.style.width = 18 + g + "px"; knob.style.transform = `translateX(${on ? x - g * p : x}px)`;
       el.style.background = `color-mix(in srgb, var(--acc) ${(p * 100).toFixed(1)}%, var(--rule))`;
       knob.style.background = p > .5 ? "var(--acc-ink)" : "";
@@ -100,6 +103,20 @@ const MS = (() => {
     add({ frame(dt) { step(X, dt); step(Y, dt); }, render() { el.style.transform = `translate(${X.x.toFixed(2)}px,${Y.x.toFixed(2)}px)`; } });
   }
 
+  /* Sparkles: four-point stars on one fixed canvas over the page, with gravity and a short life.
+     burst(x, y, n) throws a ring of them; trail(x, y) drops one. Ported from the studio's St Nicholas site. */
+  const sparkle = (() => { let cv, c, P = [], on = false;
+    const init = () => { if (cv) return; cv = document.createElement("canvas"); cv.setAttribute("aria-hidden", "true"); cv.style.cssText = "position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:95"; document.body.appendChild(cv); c = cv.getContext("2d");
+      const fit = () => { const d = Math.min(devicePixelRatio || 1, 2); cv.width = innerWidth * d; cv.height = innerHeight * d; c.setTransform(d, 0, 0, d, 0, 0); }; fit(); addEventListener("resize", fit);
+      add({ frame(dt) { for (let i = P.length - 1; i >= 0; i--) { const s = P[i]; s.l -= dt * 1.1; if (s.l <= 0) { P.splice(i, 1); continue; } s.vy += 260 * dt; s.x += s.vx * dt; s.y += s.vy * dt; } },
+        render() { if (!P.length && !on) return; on = P.length > 0; c.clearRect(0, 0, innerWidth, innerHeight);
+          const dark = document.documentElement.dataset.theme !== "light", COL = dark ? ["#FFD58A", "#FFFFFF", "#7CF7FF", "#FF7AE0"] : ["#F2A20C", "#5232F0", "#FF4FC0", "#1AA8C4"];
+          P.forEach((s, i) => { c.globalAlpha = Math.max(0, s.l); c.fillStyle = COL[i % 4]; const z = s.r * (.5 + s.l); c.beginPath(); c.moveTo(s.x, s.y - z * 2); c.lineTo(s.x + z * .5, s.y - z * .5); c.lineTo(s.x + z * 2, s.y); c.lineTo(s.x + z * .5, s.y + z * .5); c.lineTo(s.x, s.y + z * 2); c.lineTo(s.x - z * .5, s.y + z * .5); c.lineTo(s.x - z * 2, s.y); c.lineTo(s.x - z * .5, s.y - z * .5); c.closePath(); c.fill(); }); c.globalAlpha = 1; } }); };
+    return {
+      burst(x, y, n = 12) { if (reduce) return; init(); for (let i = 0; i < n; i++) { const a = Math.random() * 6.283, sp = 40 + Math.random() * 190; P.push({ x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 90, l: 1, r: 1.5 + Math.random() * 3 }); } },
+      trail(x, y) { if (reduce) return; init(); P.push({ x: x + (Math.random() - .5) * 28, y: y + (Math.random() - .5) * 28, vx: (Math.random() - .5) * 70, vy: -20 - Math.random() * 55, l: .85, r: 1 + Math.random() * 2.2 }); }
+    }; })();
+
   const ARROW = '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
   const NAV = [["/motion", "Motion"], ["/landings", "Landings & graphics"], ["/skills", "Skills"], ["/mcp", "MCP"]];
   const here = location.pathname.replace(/\.html$/, "").replace(/\/$/, "") || "/";
@@ -109,7 +126,7 @@ const MS = (() => {
     if (top) {
       top.className = "top";
       top.innerHTML = `<div class="wrap">
-        <a class="logo" href="/" aria-label="Moveset home"><svg width="34" height="26" viewBox="0 0 34 26" aria-hidden="true"><path d="M3 23 Q9 -17 15 23 Q20 -2 25 23" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><circle class="lm-ball" r="3.6"/></svg>moveset</a>
+        <a class="logo" href="/" aria-label="Moveset home"><svg width="36" height="30" viewBox="0 -2 36 30" aria-hidden="true" style="overflow:visible"><path d="M3 23 Q9 -17 15 23 Q20 -2 25 23" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><circle class="lm-ball" r="3.6"/></svg>moveset</a>
         <nav class="tabs navtabs" aria-label="Sections"><span class="pill"></span>${NAV.map(([h, l]) => `<a href="${h}"${here === h ? ' aria-current="page"' : ""}>${l}</a>`).join("")}</nav>
         <div class="end"><button class="sw" id="theme" role="switch" aria-label="Light theme"><i></i></button>
         <a class="btn acc" href="/mcp"><span class="roll" data-roll>Connect agent</span></a></div></div>`;
@@ -130,6 +147,35 @@ const MS = (() => {
       wordmark($("#wm"));
     }
     roll();
+    interact();
+  }
+
+  /* Site-wide feel: a cursor ring on its own springs, magnetic buttons, headings that rise word by word,
+     and a soft light that follows the cursor inside move cells. */
+  function interact() {
+    if (matchMedia("(hover:hover) and (pointer:fine)").matches) {
+      const ring = document.createElement("div"); ring.className = "ring"; ring.setAttribute("aria-hidden", "true"); document.body.appendChild(ring);
+      const X = S(-99, 520, 34), Y = S(-99, 520, 34), Z = S(1, 380, 22); let hot = null;
+      addEventListener("pointermove", e => { X.t = e.clientX; Y.t = e.clientY; ring.classList.add("on");
+        const h = e.target.closest && e.target.closest("a,button,[role=switch],.card,.wm span,input,select,canvas"); if (h !== hot) { hot = h; ring.classList.toggle("hot", !!h); Z.t = h ? (h.matches("input,select") ? .6 : 1.7) : 1; } }, { passive: true });
+      document.addEventListener("pointerleave", () => ring.classList.remove("on"));
+      addEventListener("pointerdown", () => { Z.x *= .7; }); 
+      add({ frame(dt) { step(X, dt); step(Y, dt); step(Z, dt); }, render() { ring.style.transform = `translate(${X.x.toFixed(1)}px,${Y.x.toFixed(1)}px) scale(${Z.x.toFixed(3)})`; } });
+
+      const mag = new Map();
+      document.addEventListener("pointermove", e => {
+        const b = e.target.closest && e.target.closest(".btn"); if (!b) return;
+        let m = mag.get(b); if (!m) { m = { X: S(0, 260, 16), Y: S(0, 260, 16) }; mag.set(b, m); add({ frame(dt) { step(m.X, dt); step(m.Y, dt); }, render() { b.style.setProperty("--mx", m.X.x.toFixed(2) + "px"); b.style.setProperty("--my", m.Y.x.toFixed(2) + "px"); } }); }
+        const r = b.getBoundingClientRect(); m.X.t = (e.clientX - r.left - r.width / 2) * .22; m.Y.t = (e.clientY - r.top - r.height / 2) * .3;
+      }, { passive: true });
+      document.addEventListener("pointerout", e => { const b = e.target.closest && e.target.closest(".btn"); if (b && !b.contains(e.relatedTarget)) { const m = mag.get(b); if (m) m.X.t = m.Y.t = 0; } });
+      document.addEventListener("pointermove", e => { const c = e.target.closest && e.target.closest(".cell"); if (!c) return; const r = c.getBoundingClientRect(); c.style.setProperty("--sx", e.clientX - r.left + "px"); c.style.setProperty("--sy", e.clientY - r.top + "px"); }, { passive: true });
+    }
+    const hs = $$("main h1, main h2").filter(h => !h.closest("#hero,.cell,.site,.agent-ui") && !h.children.length);
+    hs.forEach(h => { const words = h.textContent.trim().split(/\s+/); h.setAttribute("aria-label", h.textContent.trim()); h.classList.add("rv");
+      h.innerHTML = words.map((w, i) => `<span class="w" aria-hidden="true"><span style="--i:${i}">${esc(w)}</span></span>`).join(" "); });
+    if (reduce) hs.forEach(h => h.classList.add("in"));
+    else { const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } }), { threshold: .2 }); hs.forEach(h => io.observe(h)); }
   }
 
   /* Footer wordmark: every letter is a body on four springs. The cursor shoves them, a drag carries one away,
@@ -155,5 +201,5 @@ const MS = (() => {
   }
 
   document.addEventListener("DOMContentLoaded", chrome);
-  return { S, tune, step, clamp, add, after, reduce, $, $$, esc, copy, roll, fit, rubber, stretchSwitch, tilt, dotField, magnet, ARROW };
+  return { S, tune, step, clamp, add, capture, drop, after, sparkle, reduce, $, $$, esc, copy, roll, fit, rubber, stretchSwitch, tilt, dotField, magnet, ARROW };
 })();

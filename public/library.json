@@ -1,19 +1,197 @@
 {
   "note": "Landings and graphics are a provisional pick, not yet approved by the studio.",
   "landings": [
-    { "id": "quang", "name": "Quang Studio", "kind": "Landing", "url": "https://quang.studio", "steal": "Stickers you drag onto matching outlines", "how": "Each capability is a physical sticker on a dashed grid. Dropping it on its outline is the interaction, so reading the list becomes a small game.", "tags": ["Drag and drop", "Snap", "Grid"] },
-    { "id": "stripe", "name": "Stripe", "kind": "Landing", "url": "https://stripe.com", "steal": "A mesh gradient that breathes", "how": "A slow, blurred colour field moves behind the hero. It never loops visibly, so the page feels alive without anything demanding attention.", "tags": ["WebGL", "Background", "Loop"] },
-    { "id": "linear", "name": "Linear", "kind": "Landing", "url": "https://linear.app", "steal": "Light that runs along a border", "how": "A thin highlight travels around card edges. One moving pixel of light does the work of a whole illustration.", "tags": ["Border", "Light", "Loop"] },
-    { "id": "airpods", "name": "Apple AirPods Pro", "kind": "Landing", "url": "https://www.apple.com/airpods-pro/", "steal": "A frame sequence scrubbed by scroll", "how": "The product turns as you scroll because scroll position picks the frame. Stop scrolling and the object stops with you.", "tags": ["Scroll", "Sequence", "Product"] },
-    { "id": "darkroom", "name": "darkroom.engineering", "kind": "Landing", "url": "https://darkroom.engineering", "steal": "Smooth scroll with line-by-line type", "how": "Lenis smooths the scroll, and headlines arrive one masked line at a time. The restraint is the style.", "tags": ["Scroll", "Text", "Mask"] },
-    { "id": "lusion", "name": "Lusion", "kind": "Graphics", "url": "https://lusion.co", "steal": "A 3D scene that answers the cursor", "how": "Objects lean, squash and scatter as the pointer passes. The cursor has weight in the scene instead of floating above it.", "tags": ["WebGL", "Cursor", "Physics"] },
-    { "id": "lottie", "name": "LottieFiles", "kind": "Graphics", "url": "https://lottiefiles.com", "steal": "Vector animation as a drop-in asset", "how": "Icons and illustrations ship as small vector files that play anywhere. Good for the moments code would overcomplicate.", "tags": ["Vector", "Icons", "Loop"] }
+    {
+      "id": "quang",
+      "name": "Quang Studio",
+      "kind": "Landing",
+      "url": "https://quang.studio",
+      "steal": "Stickers you drag onto matching outlines",
+      "how": "Each capability is a physical sticker on a dashed grid. Dropping it on its outline is the interaction, so reading the list becomes a small game.",
+      "tags": [
+        "Drag and drop",
+        "Snap",
+        "Grid"
+      ]
+    },
+    {
+      "id": "linear",
+      "name": "Linear",
+      "kind": "Landing",
+      "url": "https://linear.app",
+      "steal": "Light that runs along a border",
+      "how": "A thin highlight travels around card edges. One moving pixel of light does the work of a whole illustration.",
+      "tags": [
+        "Border",
+        "Light",
+        "Loop"
+      ]
+    },
+    {
+      "id": "airpods",
+      "name": "Apple AirPods Pro",
+      "kind": "Landing",
+      "url": "https://www.apple.com/airpods-pro/",
+      "steal": "A frame sequence scrubbed by scroll",
+      "how": "The product turns as you scroll because scroll position picks the frame. Stop scrolling and the object stops with you.",
+      "tags": [
+        "Scroll",
+        "Sequence",
+        "Product"
+      ]
+    },
+    {
+      "id": "raycast",
+      "name": "Raycast",
+      "kind": "Landing",
+      "url": "https://www.raycast.com",
+      "steal": "A hero built from keys you want to press",
+      "how": "The product is a keyboard tool, so the hero leans on keycaps. A physical object you already know how to touch invites the first interaction before any copy is read.",
+      "tags": [
+        "Hover",
+        "3D",
+        "Press"
+      ]
+    },
+    {
+      "id": "family",
+      "name": "Family",
+      "kind": "Landing",
+      "url": "https://family.co",
+      "steal": "A button that grows into the sheet it opens",
+      "how": "Nothing cuts to a new screen. The control you pressed stretches into the panel, so you never lose track of where you are.",
+      "tags": [
+        "Morph",
+        "Spring",
+        "Click"
+      ]
+    },
+    {
+      "id": "stripe",
+      "name": "Stripe",
+      "kind": "Landing",
+      "url": "https://stripe.com",
+      "steal": "A mesh gradient that breathes",
+      "how": "A slow, blurred colour field moves behind the hero. It never loops visibly, so the page feels alive without anything demanding attention.",
+      "tags": [
+        "WebGL",
+        "Background",
+        "Loop"
+      ]
+    },
+    {
+      "id": "locomotive",
+      "name": "Locomotive",
+      "kind": "Landing",
+      "url": "https://locomotive.ca",
+      "steal": "Layers that move at different speeds",
+      "how": "Foreground, middle and background drift at different rates as you scroll or move the cursor, so a flat page gains depth.",
+      "tags": [
+        "Parallax",
+        "Scroll",
+        "Depth"
+      ]
+    },
+    {
+      "id": "igloo",
+      "name": "Igloo Inc",
+      "kind": "Graphics",
+      "url": "https://www.igloo.inc",
+      "steal": "A crystal object that turns with you",
+      "how": "One rendered object carries the page. It rotates and catches light as you move, and the copy sits around it like museum captions.",
+      "tags": [
+        "3D",
+        "Scroll",
+        "Object"
+      ]
+    },
+    {
+      "id": "lusion",
+      "name": "Lusion",
+      "kind": "Graphics",
+      "url": "https://lusion.co",
+      "steal": "A 3D scene that answers the cursor",
+      "how": "Objects lean, squash and scatter as the pointer passes. The cursor has weight in the scene instead of floating above it.",
+      "tags": [
+        "WebGL",
+        "Cursor",
+        "Physics"
+      ]
+    },
+    {
+      "id": "lottie",
+      "name": "LottieFiles",
+      "kind": "Graphics",
+      "url": "https://lottiefiles.com",
+      "steal": "Vector animation as a drop-in asset",
+      "how": "Icons and illustrations ship as small vector files that play anywhere. Good for the moments code would overcomplicate.",
+      "tags": [
+        "Vector",
+        "Icons",
+        "Loop"
+      ]
+    }
   ],
   "skills": [
-    { "id": "impeccable", "name": "Impeccable", "kind": "Design", "line": "From first idea to final polish: direction, critique, motion and copy.", "when": "You are starting a new surface, or a finished one still reads as generic and you can't say why.", "say": ["Polish this page before we ship", "Critique the checkout flow", "Animate the pricing section"], "url": "https://impeccable.style" },
-    { "id": "refero", "name": "Refero", "kind": "Research", "line": "Real references first, layout second. The cure for averaged design.", "when": "You need a visual direction grounded in shipped products instead of a model's memory of them.", "say": ["Find references for a dark, editorial library site", "How do good pricing pages handle the annual toggle?"], "url": "https://refero.design/mcp", "install": "npx skills add https://github.com/referodesign/refero_skill --skill refero-design" },
-    { "id": "mobbin", "name": "Mobbin", "kind": "Research", "line": "How shipped products solve the same screen or flow.", "when": "You are designing a specific screen and want to see how real apps handled it, state by state.", "say": ["Show me onboarding flows from finance apps", "Find settings screens with a danger zone"], "url": "https://mobbin.com" },
-    { "id": "interfaces", "name": "Interfaces", "kind": "Quality", "line": "Type, colour, accessibility and the details you only notice together.", "when": "The layout is right but the craft is off: spacing, contrast, focus states, wrapping, icon alignment.", "say": ["Review this screen for accessibility and typography", "Fix the colour tokens so contrast passes"] },
-    { "id": "hallmark", "name": "Hallmark", "kind": "Design", "line": "Pages that look designed, not generated.", "when": "You are building a brand-new page and want it to avoid the template look from the first draft.", "say": ["Design a landing page for our studio", "Build the about page from scratch"] }
+    {
+      "id": "impeccable",
+      "name": "Impeccable",
+      "kind": "Design",
+      "line": "From first idea to final polish: direction, critique, motion and copy.",
+      "when": "You are starting a new surface, or a finished one still reads as generic and you can't say why.",
+      "say": [
+        "Polish this page before we ship",
+        "Critique the checkout flow",
+        "Animate the pricing section"
+      ],
+      "url": "https://impeccable.style"
+    },
+    {
+      "id": "refero",
+      "name": "Refero",
+      "kind": "Research",
+      "line": "Real references first, layout second. The cure for averaged design.",
+      "when": "You need a visual direction grounded in shipped products instead of a model's memory of them.",
+      "say": [
+        "Find references for a dark, editorial library site",
+        "How do good pricing pages handle the annual toggle?"
+      ],
+      "url": "https://refero.design/mcp",
+      "install": "npx skills add https://github.com/referodesign/refero_skill --skill refero-design"
+    },
+    {
+      "id": "mobbin",
+      "name": "Mobbin",
+      "kind": "Research",
+      "line": "How shipped products solve the same screen or flow.",
+      "when": "You are designing a specific screen and want to see how real apps handled it, state by state.",
+      "say": [
+        "Show me onboarding flows from finance apps",
+        "Find settings screens with a danger zone"
+      ],
+      "url": "https://mobbin.com"
+    },
+    {
+      "id": "interfaces",
+      "name": "Interfaces",
+      "kind": "Quality",
+      "line": "Type, colour, accessibility and the details you only notice together.",
+      "when": "The layout is right but the craft is off: spacing, contrast, focus states, wrapping, icon alignment.",
+      "say": [
+        "Review this screen for accessibility and typography",
+        "Fix the colour tokens so contrast passes"
+      ]
+    },
+    {
+      "id": "hallmark",
+      "name": "Hallmark",
+      "kind": "Design",
+      "line": "Pages that look designed, not generated.",
+      "when": "You are building a brand-new page and want it to avoid the template look from the first draft.",
+      "say": [
+        "Design a landing page for our studio",
+        "Build the about page from scratch"
+      ]
+    }
   ]
 }

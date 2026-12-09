@@ -4,7 +4,7 @@
    The MCP server reads this file and serves each block as that move's code. */
 const MOVES = [];
 const M = (meta, html, init) => MOVES.push({ ...meta, html, init });
-const CATS = [["text", "Text"], ["buttons", "Buttons"], ["navigation", "Navigation"], ["inputs", "Inputs"], ["icons", "Icons"], ["cursor", "Cursor"], ["cards", "Cards"], ["numbers", "Numbers"], ["backgrounds", "Backgrounds"], ["seasonal", "Seasonal"]];
+const CATS = [["text", "Text"], ["buttons", "Buttons"], ["navigation", "Navigation"], ["inputs", "Inputs"], ["icons", "Icons"], ["cursor", "Cursor"], ["cards", "Cards"], ["numbers", "Numbers"], ["backgrounds", "Backgrounds"], ["seasonal", "Christmas"]];
 const IC = {
   home: '<svg class="i" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9H4z"/></svg>',
   cal: '<svg class="i" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M8 3v4M16 3v4M4 10h16"/></svg>',
@@ -245,6 +245,88 @@ M({"id":"mesh-breath","name":"Breathing mesh","cat":"backgrounds","feel":"morph"
 /*@end*/
 
 /*@move*/
+M({"id":"snow-globe","name":"Snow globe","cat":"seasonal","feel":"spring","on":"click","by":"Studio","sum":"Grab the globe and shake it. The glass lags on a spring, snow lifts off the drift and swirls with the shake, then settles. From the studio's St Nicholas site."},
+globeHTML(),
+(el, MS) => snowGlobe(el.querySelector(".globe"), MS));
+
+function globeHTML() {
+  return `<div class="globe" tabindex="0" role="button" aria-label="Snow globe. Drag it to shake it, or press Enter."><div class="g-in"><div class="g-base"><span>moveset</span></div><div class="g-ball"><div class="g-scene"><i class="g-card"></i><i class="g-card"></i><i class="g-card"></i></div><canvas aria-hidden="true"></canvas><i class="g-shine"></i></div></div></div>`;
+}
+/* The glass is a spring that follows a softened drag offset. Its change in velocity kicks the snow:
+   flakes resting on the drift lift off, float on a little turbulence, and land again on the mound. */
+function snowGlobe(root, { add, after, sparkle, reduce }) {
+  const ball = root.querySelector(".g-ball"), inn = root.querySelector(".g-in"), cv = root.querySelector("canvas"), c = cv.getContext("2d"), rnd = Math.random;
+  const g = { x: 0, y: 0, vx: 0, vy: 0, tx: 0, ty: 0 }, pv = { x: 0, y: 0 }; let drag = null, energy = 0, sE = 0, T = 0, last = performance.now(), touched = false, idle = 0, vis = true;
+  const floor = x => .46 + x * x * .45;
+  const spawn = i => { const z = rnd(), a = rnd() * 6.283, d = Math.sqrt(rnd()) * .93, p = { x: Math.cos(a) * d, y: Math.sin(a) * d * .9 - .08, vx: 0, vy: 0, z, ph: rnd() * 6.28, rest: false };
+    p.s = z < .55 ? .55 + rnd() * .7 : z < .93 ? 1.1 + rnd() * 1.1 : 2.3 + rnd() * 1.6;
+    if (i % 3 === 0) { p.x = (rnd() * 2 - 1) * .62; p.y = floor(p.x); p.rest = true; } else if (p.y > floor(p.x)) { p.y = floor(p.x); p.rest = true; } return p; };
+  const P = Array.from({ length: reduce ? 160 : 520 }, (_, i) => spawn(i));
+  const kick = (ix, iy) => { const m = Math.hypot(ix, iy); if (m < .02) return; sE = Math.min(1.6, sE + m * .5);
+    for (const p of P) { const k = .55 + p.z * .75, j = .6 + rnd() * .8; if (p.rest) { if (m * j < .1) continue; p.rest = false; p.vy -= (.35 + rnd() * .9) * Math.min(m, 1.6); }
+      p.vx += ix * k * j + -p.y * m * .35 * (rnd() - .3); p.vy += iy * k * j + p.x * m * .35 * (rnd() - .3); } };
+  root.addEventListener("pointerdown", e => { e.preventDefault(); touched = true; drag = { x: e.clientX, y: e.clientY, lx: e.clientX, ly: e.clientY }; energy = Math.max(energy, .45); try { root.setPointerCapture(e.pointerId); } catch (_) {} });
+  root.addEventListener("pointermove", e => { if (!drag) return; const S = ball.clientWidth, lim = S * .16, dx = e.clientX - drag.x, dy = e.clientY - drag.y, L = Math.hypot(dx, dy), k = L > 0 ? lim * (1 - Math.exp(-L / lim)) / L : 0;
+    g.tx = dx * k; g.ty = dy * k * .6; energy = Math.min(1, energy + Math.hypot(e.clientX - drag.lx, e.clientY - drag.ly) / S * 1.5); drag.lx = e.clientX; drag.ly = e.clientY; });
+  const up = () => { drag = null; g.tx = g.ty = 0; }; root.addEventListener("pointerup", up); root.addEventListener("pointercancel", up);
+  const shake = () => { touched = true; g.vx += (rnd() < .5 ? -1 : 1) * ball.clientWidth * 3; energy = 1; };
+  root.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); shake(); } });
+  new IntersectionObserver(es => { vis = es[0].isIntersecting; }).observe(root);
+  add({ render() {
+    const now = performance.now(), dt = Math.min(.04, (now - last) / 1000); last = now; if (!vis) return;
+    const S = ball.clientWidth || 1, kk = drag ? 260 : 95, cc = drag ? 22 : 7.5, lim = S * .2;
+    g.vx += ((g.tx - g.x) * kk - g.vx * cc) * dt; g.vy += ((g.ty - g.y) * kk - g.vy * cc) * dt; g.x = Math.max(-lim, Math.min(lim, g.x + g.vx * dt)); g.y = Math.max(-lim, Math.min(lim, g.y + g.vy * dt));
+    if (!drag) energy = Math.min(1, energy + Math.hypot(g.vx, g.vy) / S * dt * .6); energy *= Math.exp(-dt * 1.4);
+    const R = S / 2; kick(-(g.vx - pv.x) / R * .55, -(g.vy - pv.y) / R * .55); pv.x = g.vx; pv.y = g.vy; sE *= Math.pow(.35, dt); T += dt;
+    if (!touched && !reduce && (idle += dt) > 6) { idle = 0; g.vx += S * .9; after(.17, () => { g.vx -= S * 1.1; }); }
+    inn.style.transform = `translate(${g.x.toFixed(2)}px,${g.y.toFixed(2)}px) rotate(${(g.x / S * 26).toFixed(2)}deg)`;
+    if (energy > .18 && rnd() < energy * .85) { const r = ball.getBoundingClientRect(), a = rnd() * 6.283; sparkle.burst(r.left + r.width / 2 + Math.cos(a) * r.width * .52, r.top + r.height / 2 + Math.sin(a) * r.height * .52, 3); }
+    const lean = g.x / S * 26 * .006, tu = .22 + sE * 1.4;
+    for (const p of P) { if (p.rest) continue; const dr = 1.5 + (1 - p.z) * .9;
+      p.vx += (Math.sin(T * .9 + p.ph + p.y * 3.1) * tu * .5 + lean - p.vx * dr) * dt; p.vy += (.4 * (.55 + p.z * .6) + Math.cos(T * .7 + p.ph * 1.7 + p.x * 2.7) * tu * .35 - p.vy * dr) * dt;
+      p.x += p.vx * dt; p.y += p.vy * dt; const d = Math.hypot(p.x, p.y);
+      if (d > .95) { const nx = p.x / d, ny = p.y / d, vn = p.vx * nx + p.vy * ny; p.x = nx * .95; p.y = ny * .95; if (vn > 0) { p.vx -= 1.5 * vn * nx; p.vy -= 1.5 * vn * ny; } }
+      const f = floor(p.x); if (p.y > f && p.vy > 0) { p.y = f; if (Math.abs(p.vx) + p.vy < .35) { p.rest = true; p.vx = p.vy = 0; } else p.vy *= -.15; } }
+    const dpr = Math.min(devicePixelRatio || 1, 2), W = Math.round(S * dpr); if (cv.width !== W) { cv.width = W; cv.height = W; }
+    c.clearRect(0, 0, W, W); c.fillStyle = "#fff";
+    for (const p of P) { c.globalAlpha = .5 + p.z * .5; c.beginPath(); c.arc((p.x * .5 + .5) * W, (p.y * .5 + .5) * W, p.s * W / 320, 0, 6.283); c.fill(); }
+    c.globalAlpha = 1;
+  } });
+  return { shake };
+}
+/*@end*/
+
+/*@move*/
+M({"id":"garland","name":"Garland","cat":"seasonal","feel":"spring","on":"hover","by":"Studio","sum":"A wire of bulbs that twinkle on their own, swing when the cursor passes under them, chase in a wave every few seconds and sparkle when clicked."},
+`<div class="d-gar" aria-hidden="true"></div><span class="d-hint">Pass under the lights. Click a bulb.</span>`,
+(el, { sparkle, reduce }) => {
+  const gar = el.querySelector(".d-gar"), C = ["#ff5b66", "#ffc14d", "#7CF7FF", "#8E7BFF"]; let GB = [];
+  const build = () => { const w = gar.clientWidth; if (!w) return; const n = Math.max(6, Math.round(w / 34)), st = w / n; let d = "M0 3", html = "";
+    for (let i = 0; i < n; i++) { d += ` Q${((i + .5) * st).toFixed(1)} 17 ${((i + 1) * st).toFixed(1)} 3`; html += `<b style="left:${((i + .5) * st).toFixed(1)}px;--c:${C[i % 4]};--d:${(1.6 + Math.random() * 2.4).toFixed(2)}s;--o:-${(Math.random() * 3).toFixed(2)}s"></b>`; }
+    gar.innerHTML = `<svg viewBox="0 0 ${w} 40" preserveAspectRatio="none"><path d="${d}"/></svg>${html}`; GB = [...gar.querySelectorAll("b")];
+    GB.forEach(b => b.addEventListener("click", () => { const r = b.getBoundingClientRect(); sparkle.burst(r.left + r.width / 2, r.top + r.height / 2, 12); })); };
+  new ResizeObserver(build).observe(gar);
+  el.addEventListener("pointermove", e => GB.forEach(b => { const r = b.getBoundingClientRect(); b.classList.toggle("hot", Math.hypot(e.clientX - r.left - 4, e.clientY - r.top - 6) < 70); }));
+  el.addEventListener("pointerleave", () => GB.forEach(b => b.classList.remove("hot")));
+  if (!reduce) setInterval(() => GB.forEach((b, i) => setTimeout(() => { b.classList.add("run"); setTimeout(() => b.classList.remove("run"), 320); }, i * 42)), 5200);
+});
+/*@end*/
+
+/*@move*/
+M({"id":"peppermint-switch","name":"Peppermint switch","cat":"seasonal","feel":"spring","on":"click","by":"Studio","sum":"A candy-striped track with a peppermint knob that rolls a full turn as it crosses. Stripes and swirl adapted from Jon Kantner's Peppermint Range Slider (codepen.io/jkantner/details/yLqydxv)."},
+`<button class="pep" type="button" role="switch" aria-checked="false" aria-label="Peppermint switch"><b class="mh"><s></s><s></s><s></s><s></s><s></s><s></s></b></button>`,
+(el, { sparkle }) => { const b = el.querySelector(".pep"); b.addEventListener("click", () => { const on = b.getAttribute("aria-checked") !== "true"; b.setAttribute("aria-checked", on); const r = b.getBoundingClientRect(); sparkle.burst(r.left + r.width / 2, r.top + r.height / 2, 10); }); });
+/*@end*/
+
+/*@move*/
+M({"id":"star-trail","name":"Star trail","cat":"seasonal","feel":"trail","on":"hover","by":"Studio","sum":"The cursor sheds small four-point stars that drift up, fall and fade. Click for a burst."},
+`<span class="d-hint">Move the cursor here, then click</span>`,
+(el, { sparkle }) => { let t = 0;
+  el.addEventListener("pointermove", e => { const n = performance.now(); if (e.pointerType === "touch" || n - t < 20) return; t = n; sparkle.trail(e.clientX, e.clientY); });
+  el.addEventListener("pointerdown", e => sparkle.burst(e.clientX, e.clientY, 16)); });
+/*@end*/
+
+/*@move*/
 M({"id":"snowfall","name":"Snow with wind","cat":"seasonal","feel":"trail","on":"hover","by":"Moveset","sum":"Snow that falls on its own and gets blown sideways by how fast the cursor crosses it."},
 `<canvas class="d-fill" style="color:var(--ink)" aria-hidden="true"></canvas>`,
 (el, { S, step, add, fit, reduce }) => {
@@ -254,17 +336,6 @@ M({"id":"snowfall","name":"Snow with wind","cat":"seasonal","feel":"trail","on":
   el.addEventListener("pointerleave", () => { px = null; });
   add({ frame(dt) { if (reduce) return; t += dt; step(wind, dt); fl.forEach(f => { f.y += f.v * dt; f.x += (wind.x * .4 + Math.sin(t + f.p) * .01) * dt; if (f.y > 1.05) { f.y = -.05; f.x = Math.random(); } f.x = (f.x + 1) % 1; }); },
     render() { o.c.clearRect(0, 0, o.W, o.H); o.c.fillStyle = getComputedStyle(cv).color; fl.forEach(f => { o.c.beginPath(); o.c.arc(f.x * o.W, f.y * o.H, f.r, 0, 7); o.c.fill(); }); } });
-});
-/*@end*/
-
-/*@move*/
-M({"id":"string-lights","name":"String lights","cat":"seasonal","feel":"spring","on":"hover","by":"Moveset","sum":"Bulbs twinkle on a wire and swing like pendulums when the cursor brushes past."},
-`<div class="d-lights">${[0, 1, 2, 3, 4, 5, 6, 7].map(i => `<i style="--i:${i}"></i>`).join("")}</div><span class="d-hint">Brush the lights</span>`,
-(el, { S, step, add, $$ }) => {
-  const bs = $$(".d-lights i", el).map(e => ({ e, a: S(0, 60, 2.5) })); let px = null;
-  el.addEventListener("pointermove", ev => { if (px !== null) bs.forEach(b => { const r = b.e.getBoundingClientRect(), d = Math.abs(ev.clientX - (r.left + 7)); if (d < 40) b.a.v += (ev.clientX - px) * (1 - d / 40) * 6; }); px = ev.clientX; });
-  el.addEventListener("pointerleave", () => { px = null; });
-  add({ frame(dt) { bs.forEach(b => step(b.a, dt)); }, render() { bs.forEach(b => b.e.style.transform = `rotate(${Math.max(-70, Math.min(70, b.a.x))}deg)`); } });
 });
 /*@end*/
 

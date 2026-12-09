@@ -51,7 +51,37 @@
 .d-mesh i:nth-child(2){background:#FF7AE0;right:-15%;top:10%;animation-delay:-3s}
 .d-mesh i:nth-child(3){background:#7CF7FF;left:20%;bottom:-40%;animation-delay:-6s}
 @keyframes d-mesh{to{transform:translate(18%,14%) scale(1.25)}}
-.d-lights{position:absolute;top:26px;left:0;right:0;display:flex;justify-content:space-around;border-top:2px solid var(--mut)}
-.d-lights i{width:14px;height:24px;margin-top:8px;border-radius:7px 7px 9px 9px;transform-origin:50% -8px;animation:d-tw 1.6s ease-in-out infinite alternate;animation-delay:calc(var(--i)*-.37s)}
-.d-lights i:nth-child(5n+1){background:#FF7AE0}.d-lights i:nth-child(5n+2){background:#FFD36E}.d-lights i:nth-child(5n+3){background:#7CF7FF}.d-lights i:nth-child(5n+4){background:#B9FF6A}.d-lights i:nth-child(5n){background:#8E7BFF}
-@keyframes d-tw{from{opacity:.35}to{opacity:1}}
+/* snow globe (studio, St Nicholas site) */
+.globe{--gs:150px;position:relative;width:var(--gs);height:calc(var(--gs) * 1.16);cursor:grab;touch-action:none;user-select:none;outline-offset:8px;border-radius:12px}
+.globe:active{cursor:grabbing}
+.g-in{position:absolute;inset:0;transform-origin:50% 92%;will-change:transform}
+.g-ball{position:absolute;left:0;top:0;width:var(--gs);height:var(--gs);border-radius:50%;overflow:hidden;isolation:isolate;background:radial-gradient(circle at 50% 28%,#2b2f86,#101446 58%,#07091c);box-shadow:inset 0 0 0 1.5px rgb(255 255 255/.3),inset -18px -26px 50px rgb(124 247 255/.2),inset 16px 22px 44px rgb(255 122 224/.16),0 30px 50px -28px rgb(0 0 0/.7)}
+.g-scene{position:absolute;inset:0}
+.g-scene::after{content:"";position:absolute;left:-12%;right:-12%;bottom:-31%;height:58%;border-radius:50%;background:radial-gradient(ellipse at 50% 18%,#fff,#e2e8ff 55%,#aeb9e8)}
+.g-card{position:absolute;bottom:25%;left:50%;width:19%;aspect-ratio:5/7;border-radius:7%;background:var(--holo);background-size:320% 320%;box-shadow:0 6px 10px rgb(0 0 0/.35)}
+.g-card:nth-child(1){transform:translateX(-150%) rotate(-15deg);background-position:10% 30%}
+.g-card:nth-child(2){transform:translate(-50%,-10%);background-position:50% 60%;z-index:1}
+.g-card:nth-child(3){transform:translateX(50%) rotate(15deg);background-position:90% 40%}
+.g-ball canvas{position:absolute;inset:0;width:100%;height:100%;z-index:2}
+.g-shine{position:absolute;z-index:3;left:15%;top:9%;width:36%;height:20%;border-radius:50%;background:radial-gradient(closest-side,rgb(255 255 255/.55),transparent);transform:rotate(-30deg);pointer-events:none}
+.g-base{position:absolute;left:9%;right:9%;top:calc(var(--gs) * .84);height:calc(var(--gs) * .32);border-radius:18% 18% 26% 26% / 30% 30% 46% 46%;background:linear-gradient(#2a2a32,#0c0c10 70%);box-shadow:inset 0 2px 0 rgb(255 255 255/.16),0 18px 28px -14px rgb(0 0 0/.75);display:grid;place-items:end center;padding-bottom:calc(var(--gs) * .07)}
+.g-base::before{content:"";position:absolute;left:6%;right:6%;top:42%;height:3px;border-radius:2px;background:var(--holo)}
+.g-base span{font:620 calc(var(--gs) * .075)/1 Geist,sans-serif;letter-spacing:-.04em;color:#F3F2EC}
+.globe:focus-visible{outline:2px solid var(--hi)}
+/* garland (studio, St Nicholas site) */
+.d-gar{position:absolute;left:0;right:0;top:22%;height:40px}
+.d-gar svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.d-gar path{fill:none;stroke:var(--mut);stroke-width:1}
+.d-gar b{position:absolute;top:9px;width:10px;height:14px;margin-left:-5px;border-radius:50%/42% 42% 58% 58%;background:var(--c);box-shadow:0 0 8px 1px var(--c);transform-origin:50% -5px;animation:d-gtw var(--d) ease-in-out var(--o) infinite alternate;cursor:pointer;transition:transform .35s cubic-bezier(.3,1.5,.5,1),box-shadow .3s}
+.d-gar b::before{content:"";position:absolute;left:3px;top:-3px;width:4px;height:4px;border-radius:1px;background:var(--mut)}
+@keyframes d-gtw{from{opacity:.42;filter:brightness(.8)}to{opacity:1;filter:brightness(1.25)}}
+.d-gar b.hot{animation:d-gsw .8s ease-in-out infinite alternate;opacity:1;box-shadow:0 0 18px 5px var(--c)}
+@keyframes d-gsw{from{transform:rotate(-16deg) scale(1.3)}to{transform:rotate(16deg) scale(1.3)}}
+.d-gar b.run{animation:none;opacity:1;transform:scale(1.45);box-shadow:0 0 20px 6px var(--c);filter:brightness(1.5)}
+/* peppermint switch: stripes and swirl adapted from Jon Kantner's Peppermint Range Slider (codepen.io/jkantner/details/yLqydxv) */
+.pep{position:relative;width:62px;height:28px;padding:0;border:0;border-radius:14px;cursor:pointer;transform:scale(1.7);background:linear-gradient(rgb(255 255 255/0) 4px,rgb(255 255 255/.35) 7px 9px,rgb(255 255 255/0) 12px),repeating-linear-gradient(135deg,#c30032 0 7px,#fff 7.5px 14.5px);box-shadow:0 0 0 1px rgb(255 255 255/.25),0 4px 8px rgb(0 0 0/.35),inset 0 -3px 3px rgb(0 0 0/.25)}
+.pep .mh{position:absolute;top:50%;left:14px;width:32px;height:32px;margin:-16px 0 0 -16px;border-radius:50%;background:#c30032;overflow:hidden;box-shadow:0 6px 6px rgb(0 0 0/.35),0 0 14px rgb(255 255 255/.3);transition:left .45s cubic-bezier(.3,1.3,.5,1),transform .45s ease}
+.pep .mh s{position:absolute;left:0;bottom:50%;width:100%;height:100%;border-radius:50%;box-shadow:-8px 2.1px 0 #fff inset;transform-origin:50% 100%}
+.pep .mh s:nth-child(2){transform:rotate(60deg)}.pep .mh s:nth-child(3){transform:rotate(120deg)}.pep .mh s:nth-child(4){transform:rotate(180deg)}.pep .mh s:nth-child(5){transform:rotate(240deg)}.pep .mh s:nth-child(6){transform:rotate(300deg)}
+.pep .mh::after{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:0 0 2.4px 2.4px #000 inset,0 2.4px 1.2px 2.4px #fff inset;opacity:.4}
+.pep[aria-checked=true] .mh{left:47px;transform:rotate(360deg)}

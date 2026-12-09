@@ -8,25 +8,45 @@
 <link rel="stylesheet" href="/moves.css">
 <title>Moveset — moves worth stealing</title>
 <meta name="description" content="A hand-picked deck of motion, landing pages and graphics. Browse it, or let Claude and ChatGPT search it over MCP.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#09090A">
+<meta property="og:site_name" content="Moveset">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Moveset — moves worth stealing">
+<meta property="og:description" content="A hand-picked deck of motion, landing pages and graphics. Browse it, or let Claude and ChatGPT search it over MCP.">
+<meta property="og:image" content="https://moveset-eta.vercel.app/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://moveset-eta.vercel.app/og.png">
 <style>
 .hero{position:relative;overflow:hidden;min-height:calc(100svh - 64px);display:flex;flex-direction:column;border-bottom:1px solid var(--rule)}
 .hero canvas{position:absolute;inset:0;width:100%;height:100%;color:var(--rule)}
 .hero .wrap{position:relative;width:100%;flex:1;display:flex;flex-direction:column;pointer-events:none}
 .hero .wrap>*{pointer-events:auto}
 .hero h1{padding-top:clamp(36px,6vh,80px);font-size:clamp(54px,10.4vw,168px);line-height:.88;letter-spacing:-.055em;pointer-events:none}
-.hero h1 span{display:inline-block;animation:rise .9s var(--ease) backwards;animation-delay:calc(var(--i)*70ms)}
+.hero h1 .hw{display:inline-block;animation:rise .9s var(--ease) backwards;animation-delay:calc(var(--i)*70ms)}
+.hero h1 .hw i{font-style:normal;display:inline-block;will-change:transform;transform-origin:50% 100%}
 @keyframes rise{from{transform:translateY(60%) rotate(4deg);opacity:0}}
-.hero-row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px 40px;margin-top:clamp(20px,3vh,36px)}
+.hero-globe{position:absolute;right:max(4vw,16px);top:clamp(28px,5vh,64px);display:flex;flex-direction:column;align-items:center;gap:14px;z-index:5}
+.hero-globe .globe{--gs:clamp(170px,22vw,330px)}
+.hero-globe small{font-size:13px;color:var(--mut);display:flex;align-items:center;gap:8px}
+.hero-globe small svg{width:18px;height:18px;animation:wig 1.4s ease-in-out infinite}
+@keyframes wig{0%,100%{transform:rotate(-14deg) translateX(-3px)}50%{transform:rotate(14deg) translateX(3px)}}
+@media(max-width:1000px){.hero-globe{position:relative;right:auto;top:auto;align-self:center;margin:28px 0 4px}.hero-globe .globe{--gs:min(58vw,260px)}}
+.hero-row{display:flex;flex-direction:column;align-items:flex-start;gap:22px;margin-top:clamp(20px,3vh,36px);max-width:min(620px,100%)}
 .hero-row p{color:var(--mut);font-size:clamp(16px,1.4vw,19px);max-width:44ch}
 .hero-row div{display:flex;flex-wrap:wrap;gap:10px}
-.hand{position:relative;flex:1;min-height:clamp(210px,34vh,330px);margin-top:20px}
+.hand{position:relative;flex:1;min-height:calc(clamp(128px,15.5vw,216px) * 1.4 + 130px);margin-top:20px}
 .card{position:absolute;left:0;top:0;width:clamp(128px,15.5vw,216px);aspect-ratio:5/7;touch-action:pan-y;cursor:grab;will-change:transform;-webkit-user-drag:none;user-select:none}
 .card:active{cursor:grabbing}
 .face{width:100%;height:100%;border-radius:clamp(12px,1.3vw,18px);padding:clamp(10px,1.2vw,16px);display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 26px 40px -18px rgb(0 0 0/.7)}
 .face .n{display:flex;justify-content:space-between;font:500 12px "Geist Mono",monospace}
 .face .g{font-size:clamp(52px,7vw,104px);font-weight:680;letter-spacing:-.07em;line-height:.8}
 .face .t{font-size:clamp(15px,1.5vw,21px);font-weight:620;letter-spacing:-.03em;line-height:1.1}
-.hint{position:absolute;right:0;top:-6px;font-size:13px;color:var(--mut);pointer-events:none}
+.hand-ui{position:absolute;left:0;top:-8px;z-index:60;display:flex;align-items:center;gap:14px;font-size:13px;color:var(--mut)}
+.hand-ui .btn{height:40px;padding:0 16px;font-size:14px}
 .strip{border-bottom:1px solid var(--rule);padding:16px 0;overflow:hidden;color:var(--mut);font-size:15px}
 .strip div{display:flex;gap:44px;width:max-content;white-space:nowrap;will-change:transform}
 .strip b{color:var(--ink);font-weight:500}
@@ -41,14 +61,32 @@
 .room:hover .rd{color:#0B0B0C}
 .room:hover .rn{transform:translateX(18px)}
 .room:hover .ra{transform:rotate(-45deg) scale(1.1);background:#0B0B0C;color:#fff}
-@media(max-width:800px){.room{grid-template-columns:minmax(0,1fr) 56px}.room .rd{grid-column:1;grid-row:2}.room .ra{grid-row:1/3}.hint{display:none}}
-.band{margin-top:clamp(56px,8vw,120px);background:var(--acc);color:var(--acc-ink)}
-.band .wrap{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:32px 24px;padding-top:clamp(48px,6vw,96px);padding-bottom:clamp(48px,6vw,96px);align-items:center}
-.band h2{grid-column:1/7}
-.band .bx{grid-column:7/13;display:flex;flex-direction:column;gap:16px}
-.band pre{margin:0;padding:20px;border-radius:16px;background:#0B0B0C;color:#F3F2EC;overflow-x:auto}
-.band .btn{background:#0B0B0C;color:#F3F2EC;align-self:start}
-@media(max-width:800px){.band h2,.band .bx{grid-column:1/-1}}
+@media(max-width:800px){.room{grid-template-columns:minmax(0,1fr) 56px}.room .rd{grid-column:1;grid-row:2}.room .ra{grid-row:1/3}.hand-ui>span{display:none}}
+.ag{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:32px 24px;align-items:start}
+.ag-l{grid-column:1/6;display:flex;flex-direction:column;gap:22px;align-items:start;position:sticky;top:96px}
+.ag-l p{color:var(--mut);font-size:17px;max-width:40ch}
+.ag-p{--pill:var(--ink);padding:5px;border-radius:999px;box-shadow:inset 0 0 0 1px var(--rule)}
+.agent-ui{grid-column:6/13;border-radius:22px;background:var(--cell);box-shadow:inset 0 0 0 1px var(--rule);overflow:hidden;min-height:560px;display:flex;flex-direction:column}
+.ag-h{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;border-bottom:1px solid var(--rule);font-size:13px;color:var(--mut)}
+.ag-h b{display:flex;align-items:center;gap:8px;color:var(--ink);font-weight:520}
+.ag-h b i{width:8px;height:8px;border-radius:50%;background:var(--acc)}
+.log{flex:1;display:flex;flex-direction:column;gap:14px;padding:22px}
+.log>*{animation:cin .5s var(--ease) backwards}
+.msg-u{align-self:end;max-width:80%;padding:12px 16px;border-radius:18px 18px 4px 18px;background:var(--ink);color:var(--bg);font-size:16px}
+.msg-a{max-width:90%;font-size:16px}
+.tool{display:grid;grid-template-columns:22px minmax(0,1fr);gap:4px 10px;align-items:center;padding:12px 14px;border-radius:14px;box-shadow:inset 0 0 0 1px var(--rule);font-size:13px}
+.tool code{font-size:13px;overflow-wrap:anywhere}.tool code b{color:var(--hi);font-weight:500}
+.tool .ok{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;box-shadow:inset 0 0 0 1.5px var(--rule)}
+.tool .ok.spin{border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--rule);border:1.5px solid transparent;border-top-color:var(--hi);animation:spin .7s linear infinite}
+.tool .ok.done{background:var(--acc);color:var(--acc-ink);box-shadow:none}
+.tool .ok svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+@keyframes spin{to{transform:rotate(360deg)}}
+.tool small{grid-column:2;color:var(--mut);display:flex;flex-wrap:wrap;gap:6px}
+.tool small span{padding:2px 8px;border-radius:999px;background:var(--bg);font:12px "Geist Mono",monospace}
+.tool small span.pk{background:var(--acc);color:var(--acc-ink)}
+.res{position:relative;height:220px;border-radius:16px;background:var(--bg);box-shadow:inset 0 0 0 1px var(--rule);display:grid;place-items:center;overflow:hidden}
+.res-c{position:absolute;left:12px;bottom:10px;font-size:12px;color:var(--mut);pointer-events:none}
+@media(max-width:900px){.ag-l,.agent-ui{grid-column:1/-1;position:static}.agent-ui{min-height:520px}}
 </style>
 </head>
 <body id="top">
@@ -57,12 +95,13 @@
 <section class="hero" id="hero">
  <canvas aria-hidden="true"></canvas>
  <div class="wrap">
-  <h1><span style="--i:0">Moves</span> <span style="--i:1">worth</span><br><span style="--i:2">stealing.</span></h1>
+  <h1 id="hh" aria-label="Moves worth stealing."><span aria-hidden="true"><span class="hw" style="--i:0"><i>M</i><i>o</i><i>v</i><i>e</i><i>s</i></span> <span class="hw" style="--i:1"><i>w</i><i>o</i><i>r</i><i>t</i><i>h</i></span><br><span class="hw" style="--i:2"><i>s</i><i>t</i><i>e</i><i>a</i><i>l</i><i>i</i><i>n</i><i>g</i><i>.</i></span></span></h1>
+  <div class="hero-globe" id="hglobe"><small><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 13V5.5a1.5 1.5 0 0 1 3 0V11m0-1.5v-2a1.5 1.5 0 0 1 3 0V11m0-2a1.5 1.5 0 0 1 3 0v2m0 0a1.5 1.5 0 0 1 3 0V15a6 6 0 0 1-6 6h-1.2a6 6 0 0 1-4.6-2.2L4.5 15.5a1.6 1.6 0 0 1 2.4-2.1L8 14.5"/></svg>Grab the globe and shake it</small></div>
   <div class="hero-row">
    <p>A hand-picked deck of motion, landing pages and graphics. Pull a card to open its set, or let Claude and ChatGPT search the whole library over MCP.</p>
    <div><a class="btn acc big" href="/motion"><span class="roll" data-roll>Open the library</span></a><a class="btn ghost big" href="/mcp"><span class="roll" data-roll>How MCP works</span></a></div>
   </div>
-  <div class="hand" id="hand"><span class="hint">Drag a card around. Click one to open its set.</span></div>
+  <div class="hand" id="hand"><div class="hand-ui"><span>Drag a card, throw it, or click to open its set.</span><button class="btn ghost" type="button" id="shuf"><span class="roll" data-roll>Shuffle the deck</span></button></div></div>
  </div>
 </section>
 <div class="strip" aria-label="Sources the library is curated from"><div id="strip"></div></div>
@@ -84,10 +123,18 @@
  </div>
 </section>
 
-<section class="band">
- <div class="wrap">
-  <h2>Your agent can pull from the same deck.</h2>
-  <div class="bx"><pre class="mono" id="cfg"></pre><a class="btn" href="/mcp"><span class="roll" data-roll>Set it up in a minute</span></a></div>
+<section class="sec agent">
+ <div class="wrap ag">
+  <div class="ag-l">
+   <h2>Ask in plain words. Get a move back.</h2>
+   <p>Connect Moveset to Claude or ChatGPT and your agent searches this library, reads the code and adapts it to your project. Pick a request to watch the round trip.</p>
+   <div class="tabs ag-p" id="agp" role="group" aria-label="Example requests"><span class="pill"></span><button type="button" aria-pressed="true">Tab bar</button><button type="button" aria-pressed="false">Holiday hero</button><button type="button" aria-pressed="false">Save button</button></div>
+   <a class="btn acc big" href="/mcp"><span class="roll" data-roll>Connect your agent</span></a>
+  </div>
+  <div class="agent-ui" role="region" aria-label="Example agent conversation">
+   <div class="ag-h"><b><i aria-hidden="true"></i>Moveset connected</b><span>Example conversation</span></div>
+   <div class="log" id="log" aria-live="polite"></div>
+  </div>
  </div>
 </section>
 </main>
@@ -101,7 +148,6 @@
 const { S, tune, step, clamp, add, $, $$, reduce } = MS;
 MS.dotField($("#hero canvas"), $("#hero"), { gap: 34, reach: 150, push: 34, size: 1.3 });
 $("#nm").textContent = MOVES.length + " live";
-$("#cfg").textContent = JSON.stringify({ mcpServers: { moveset: { url: location.origin + "/api/mcp" } } }, null, 2);
 
 /* The hand: one holographic card per set. Each card is a body on four springs; hover lifts it out of the fan,
    a drag carries it (stiffer springs, lean from velocity), release sends it home. A click without a drag opens the set. */
@@ -110,8 +156,17 @@ SETS.forEach(([id, g], i) => { const n = MOVES.filter(m => m.cat === id).length,
   hand.insertAdjacentHTML("beforeend", `<a class="card" href="/motion#${id}" draggable="false" aria-label="${name}, ${n} moves"><div class="face holo tilt"><div class="n"><span>No. ${String(i + 1).padStart(2, "0")}</span><span>${n} moves</span></div><div class="g">${g}</div><div class="t">${name}</div></div></a>`); });
 const cards = $$(".card", hand), n = cards.length; let W = 0;
 const B = cards.map((el, i) => ({ el, i, x: S(0, 170, 16), y: S(500 + i * 90, 170, 16), r: S(0, 150, 14), s: S(1, 300, 18), hov: false, drag: false }));
-const slot = b => { const cw = B[0].el.offsetWidth, gap = Math.min(cw * .86, (W - cw) / (n - 1)), d = b.i - (n - 1) / 2; return { x: W / 2 - cw / 2 + d * gap, y: 34 + d * d * 6, r: d * 4.5 }; };
-const lay = () => B.forEach(b => { if (b.drag) return; const s = slot(b); b.x.t = s.x; b.y.t = s.y - (b.hov ? 46 : 0); b.r.t = b.hov ? 0 : s.r; b.s.t = b.hov ? 1.07 : 1; b.el.style.zIndex = b.hov ? 50 : b.i; });
+let spread = 0;
+const slot = b => { const cw = B[0].el.offsetWidth, gap = Math.min(cw * .86, (W - cw) / (n - 1)), d = b.i - (n - 1) / 2; return { x: W / 2 - cw / 2 + d * gap * (1 + spread * .12), y: 34 + d * d * (6 + spread * 14), r: d * 4.5 * (1 + spread * 1.6) }; };
+const layOne = b => { if (b.drag) return; const s = slot(b); b.x.t = s.x; b.y.t = s.y - (b.hov ? 46 : 0); b.r.t = b.hov ? 0 : s.r; b.s.t = b.hov ? 1.07 : 1; b.el.style.zIndex = b.hov ? 50 : b.i; };
+const lay = () => B.forEach(layOne);
+addEventListener("scroll", () => { const h = $("#hero").offsetHeight; spread = clamp(scrollY / (h * .7), 0, 1); lay(); }, { passive: true });
+/* Shuffle: the hand gathers into one pile, then deals back out in a new order, one card a beat after another. */
+$("#shuf").addEventListener("click", () => {
+  const cw = B[0].el.offsetWidth, order = B.map((_, k) => k).sort(() => Math.random() - .5);
+  B.forEach(b => { b.x.t = W / 2 - cw / 2 + (Math.random() - .5) * 16; b.y.t = 10; b.r.t = (Math.random() - .5) * 18; b.s.t = 1; });
+  MS.after(reduce ? 0 : .42, () => { B.forEach((b, k) => { b.i = order[k]; }); B.forEach(b => MS.after(reduce ? 0 : b.i * .07, () => layOne(b))); });
+});
 new ResizeObserver(() => { const first = !W; W = hand.clientWidth; lay(); if (first) B.forEach(b => { b.x.x = b.x.t; }); }).observe(hand);
 B.forEach(b => { const el = b.el; let sx, sy, ox, oy, lx, moved = 0;
   el.addEventListener("pointerenter", () => { b.hov = true; lay(); });
@@ -131,6 +186,49 @@ const strip = $("#strip"), SRC = ["React Bits", "Magic UI", "Motion Primitives",
 strip.innerHTML = [0, 1].map(() => "<span>Curated from</span>" + SRC.map(s => `<b>${s}</b>`).join("")).join("");
 { let x = 0, lastY = scrollY; const V = S(0, 60, 14);
   add({ frame(dt) { const dy = scrollY - lastY; lastY = scrollY; V.t = clamp(dy * 30, -700, 700); step(V, dt); if (reduce) return; x -= (36 + Math.abs(V.x)) * dt; const w = strip.scrollWidth / 2 + 22; if (x < -w) x += w; }, render() { strip.style.transform = `translateX(${x.toFixed(1)}px)`; } }); }
+
+/* Snow globe from the studio's St Nicholas site: grab and shake. */
+{ const hg = $("#hglobe"); hg.insertAdjacentHTML("afterbegin", globeHTML()); snowGlobe(hg.querySelector(".globe"), MS); }
+
+/* Headline: letters lift and stretch toward the cursor, each on its own spring. */
+{ const hh = $("#hh"), ls = $$("#hh .hw i").map(e => ({ e, y: S(0, 300, 13), s: S(1, 300, 13) }));
+  $("#hero").addEventListener("pointermove", ev => ls.forEach(o => { const r = o.e.getBoundingClientRect(), dx = ev.clientX - (r.left + r.width / 2), dy = ev.clientY - (r.top + r.height / 2), f = Math.exp(-(dx * dx + dy * dy * 1.6) / 9000); o.y.t = -r.height * .14 * f; o.s.t = 1 + .12 * f; }));
+  $("#hero").addEventListener("pointerleave", () => ls.forEach(o => { o.y.t = 0; o.s.t = 1; }));
+  add({ frame(dt) { ls.forEach(o => { step(o.y, dt); step(o.s, dt); }); }, render() { ls.forEach(o => o.e.style.transform = `translateY(${o.y.x.toFixed(2)}px) scale(${(2 - o.s.x).toFixed(3)},${o.s.x.toFixed(3)})`); } }); }
+
+/* Agent round trip: a typed request, two real tool calls computed from the same library, and the move itself, live. */
+{ const log = $("#log"), CHECK = '<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+  const SCN = [
+    { ask: "Give our header tabs a pill that stretches when you switch.", args: { category: "navigation", feel: "rubber" }, pick: "rubber-tabs", say: "Rubber tabs fits: the leading edge is stiff, the trailing one lags, so the pill stretches on the way. Here it is on three tabs." },
+    { ask: "We need something festive behind the hero for December.", args: { category: "seasonal" }, pick: "snowfall", say: "Snow with wind. It falls on its own and drifts with your cursor. Move over it." },
+    { ask: "Make the save button feel satisfying to press.", args: { query: "save" }, pick: "save-burst", say: "Save with a burst, from the studio set. It squashes, fills and throws a ring of dots. Click it." }
+  ];
+  const find = a => MOVES.filter(m => (!a.category || m.cat === a.category) && (!a.feel || m.feel === a.feel) && (!a.query || `${m.name} ${m.sum}`.toLowerCase().includes(a.query)));
+  let run = 0, live = [], cur = 0, seen = false;
+  const el = (cls, html) => { const d = document.createElement("div"); d.className = cls; d.innerHTML = html; log.appendChild(d); return d; };
+  const type = (node, text, done) => { if (reduce) { node.textContent = text; return done(); } let k = 0; const id = run; (function t() { if (id !== run) return; node.textContent = text.slice(0, ++k); if (k < text.length) MS.after(.018, t); else done(); })(); };
+  const tool = (name, args, result, done) => { const id = run, row = el("tool", `<span class="ok spin"></span><code><b>${name}</b>(${MS.esc(JSON.stringify(args))})</code><small></small>`);
+    MS.after(reduce ? 0 : .8, () => { if (id !== run) return; const ok = row.firstElementChild; ok.className = "ok done"; ok.innerHTML = CHECK; row.querySelector("small").innerHTML = result; done(); }); };
+  const play = k => {
+    const id = ++run, sc = SCN[k]; cur = k; MS.drop(live); live = []; log.innerHTML = "";
+    const u = el("msg-u", ""); const go = f => () => { if (id === run) f(); };
+    type(u, sc.ask, go(() => MS.after(reduce ? 0 : .4, go(() => {
+      const hits = find(sc.args);
+      tool("find_moves", sc.args, hits.map(h => `<span class="${h.id === sc.pick ? "pk" : ""}">${h.id}</span>`).join(""), go(() => MS.after(reduce ? 0 : .3, go(() => {
+        const m = MOVES.find(x => x.id === sc.pick);
+        tool("get_move", { id: sc.pick }, "<span>markup</span><span>behaviour</span><span>styles</span><span>spring engine</span>", go(() => MS.after(reduce ? 0 : .3, go(() => {
+          const a = el("msg-a", ""); type(a, sc.say, go(() => {
+            const r = el("res", `<div class="st" style="position:absolute;inset:0;display:grid;place-items:center">${m.html}</div><span class="res-c">${MS.esc(m.name)} · live</span>`);
+            live = MS.capture(() => m.init(r.firstElementChild, MS)); MS.roll(r);
+            if (!userPicked) MS.after(7, go(() => { if (!userPicked) { pick.set((cur + 1) % SCN.length); play((cur + 1) % SCN.length); } }));
+          })); }))));
+      }))));
+    }))));
+  };
+  let userPicked = false;
+  const pick = MS.rubber($("#agp"), { pick: (b, i) => { userPicked = true; play(i); } });
+  new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting && !seen) { seen = true; play(0); } }), { threshold: .3 }).observe(log);
+}
 
 /* Featured moves */
 ["holo-card", "rubber-island", "pendulum-bell", "snowfall"].forEach((id, i) => $("#feat").appendChild(moveCell(MOVES.find(m => m.id === id), i)));
