@@ -1,0 +1,43 @@
+{
+  "note": "Prototype seed data. Moves marked Studio come from the Hospital.com spring engine in studio/hospital; code for the others is not imported yet.",
+  "options": {
+    "object": ["text", "button", "toggle", "icon", "bg", "cursor", "number", "card"],
+    "feel": ["spring", "stagger", "rubber", "trail", "morph"],
+    "on": ["hover", "click", "scroll", "loop"]
+  },
+  "moves": [
+    { "id": "spring-letters", "name": "Spring letters", "set": "Text", "object": "text", "feel": "spring", "on": "hover", "summary": "Letters lift and squash under the cursor, each on its own spring." },
+    { "id": "staggered-reveal", "name": "Staggered reveal", "set": "Text", "object": "text", "feel": "stagger", "on": "loop", "summary": "Letters rise into place one after another." },
+    { "id": "magnetic-button", "name": "Magnetic button", "set": "Button", "object": "button", "feel": "spring", "on": "hover", "summary": "The button leans toward the cursor; its label leans a little further." },
+    { "id": "rubber-island", "name": "Rubber island", "set": "Studio", "object": "toggle", "feel": "rubber", "on": "click", "summary": "A highlight pill with two edges on separate springs, so it stretches on its way and settles round.", "source": "studio/hospital/motion.js", "selector": "[data-m-island]" },
+    { "id": "stretch-switch", "name": "Stretch switch", "set": "Studio", "object": "toggle", "feel": "rubber", "on": "click", "summary": "A position spring and a stretch spring: the knob grows long toward where it is going, then lands with a bounce.", "source": "studio/hospital/motion.js", "selector": "[data-m-switch]" },
+    { "id": "save-burst", "name": "Save with a burst", "set": "Studio", "object": "icon", "feel": "spring", "on": "click", "summary": "The bookmark squashes, fills and throws out a ring of dots.", "source": "studio/hospital/motion.js", "selector": "[data-m-save]" },
+    { "id": "pendulum-bell", "name": "Pendulum bell", "set": "Studio", "object": "icon", "feel": "spring", "on": "click", "summary": "Bell and clapper are two pendulums on one pivot, coupled only by collisions.", "source": "studio/hospital/motion.js", "selector": "[data-m-bell]" },
+    { "id": "otp-field", "name": "Code field that verifies", "set": "Studio", "object": "number", "feel": "spring", "on": "click", "summary": "Digits drop in with a bounce; a complete code closes the gaps into one green pill.", "source": "studio/hospital/motion.js", "selector": "[data-m-otp]" },
+    { "id": "step-progress", "name": "Step progress", "set": "Studio", "object": "icon", "feel": "spring", "on": "click", "summary": "The line springs toward the current step; finished steps fill and draw their check.", "source": "studio/hospital/motion.js", "selector": "[data-m-steps]" },
+    { "id": "parting-dot-grid", "name": "Parting dot grid", "set": "Background", "object": "bg", "feel": "trail", "on": "hover", "summary": "A dot grid that moves out of the cursor's way and springs back." },
+    { "id": "cursor-tail", "name": "Cursor tail", "set": "Cursor", "object": "cursor", "feel": "trail", "on": "hover", "summary": "A chain of dots, each following the one before on a softer spring." },
+    { "id": "drum-counter", "name": "Drum counter", "set": "Number", "object": "number", "feel": "stagger", "on": "loop", "summary": "Digits roll like drums, each column a beat later." },
+    { "id": "square-to-circle", "name": "Square to circle", "set": "Card", "object": "card", "feel": "morph", "on": "hover", "summary": "Radius, rotation and scale on three springs." },
+    { "id": "card-fan", "name": "Card fan", "set": "Card", "object": "card", "feel": "stagger", "on": "hover", "summary": "A stack fans out with a staggered overshoot." },
+    { "id": "scroll-velocity-marquee", "name": "Scroll-velocity marquee", "set": "Text", "object": "text", "feel": "trail", "on": "scroll", "summary": "A marquee whose speed and skew follow scroll velocity." },
+    { "id": "orbits", "name": "Orbits", "set": "Background", "object": "bg", "feel": "morph", "on": "loop", "summary": "Bodies circling at different radii and speeds." },
+    { "id": "letter-roll-button", "name": "Letter-roll button", "set": "Button", "object": "button", "feel": "stagger", "on": "hover", "summary": "Each letter of the label rolls up in turn." },
+    { "id": "squash-and-stretch", "name": "Squash and stretch", "set": "Icon", "object": "icon", "feel": "rubber", "on": "loop", "summary": "A ball that flattens on impact." }
+  ],
+  "landings": [
+    { "name": "Stripe", "kind": "Landing", "trick": "A living mesh gradient breathing behind the page" },
+    { "name": "Linear", "kind": "Landing", "trick": "Light running along borders, and precise micro-reveals" },
+    { "name": "Apple AirPods Pro", "kind": "Landing", "trick": "A frame sequence scrubbed by scroll" },
+    { "name": "Lusion", "kind": "Graphics", "trick": "A WebGL scene that answers the cursor" },
+    { "name": "darkroom.engineering", "kind": "Landing", "trick": "Lenis smooth scroll and quiet typographic choreography" },
+    { "name": "LottieFiles", "kind": "Graphics", "trick": "Vector animation as icons and illustration" }
+  ],
+  "skills": [
+    { "name": "Impeccable", "kind": "Design", "use": "From first idea to final polish: direction, audit, motion, copy." },
+    { "name": "Refero", "kind": "Research", "use": "Real references first, layout second." },
+    { "name": "Mobbin", "kind": "Research", "use": "How shipped products solve the same screen or flow." },
+    { "name": "Interfaces", "kind": "Quality", "use": "Type, colour, accessibility and UI details." },
+    { "name": "Hallmark", "kind": "Design", "use": "Pages that look designed, not generated." }
+  ]
+}

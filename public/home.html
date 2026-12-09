@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moveset — a library of moves</title>
+<meta name="claude:search" content="Homepage prototype for Moveset, a curated library of motion examples, landing pages and graphics that agents can reach over MCP from Claude and ChatGPT. The visitor composes a query in a grid of parameters (what moves, how, when) and watches live animations on a contact sheet. Light and dark themes, cobalt colour fields, a Swiss grid, and an interactive footer with spring-driven letters.">
+<style>
+/* VOICE: exact and playful, a motion designer who shows instead of telling.
+   IDEA: Karl Gerstner's "Designing Programmes" morphological box: design as rules that generate variants. Moveset is a programme of moves.
+   PICTURE: the query box itself and a contact sheet of live moves, all on springs (the Hospital.com engine).
+   COLOUR and TYPE: paper, ink and cobalt in edge-to-edge fields; Geist, four sizes.
+   LAYOUT: a visible 12-column grid with hairlines; cells, not cards. */
+@font-face{font-family:Geist;src:url(/fonts/Geist-Variable.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Geist Mono";src:url(/fonts/GeistMono-Variable.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{color-scheme:light dark;--bg:light-dark(#F4F4F1,#0D0D0F);--ink:light-dark(#121214,#EDEDEA);--mut:light-dark(#5B5B60,#9A9AA2);--rule:light-dark(#D7D7D2,#26262B);--cell:light-dark(#EBEBE6,#151518);--co:#2433E8;--co-ink:#FFFFFF;--co-mut:#C3C8FF;--co-deep:light-dark(#1A26B8,#3644FF);--ease:cubic-bezier(.16,1,.3,1)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px;scrollbar-color:var(--mut) var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Geist,system-ui,sans-serif;overflow-x:clip;caret-color:var(--co);transition:background .5s var(--ease),color .5s var(--ease)}
+::selection{background:var(--co);color:#fff}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--co);outline-offset:3px;border-radius:4px}
+code,.mono{font-family:"Geist Mono",ui-monospace,monospace;font-size:14px}
+.wrap{max-width:1320px;margin:0 auto;padding:0 max(4vw,16px)}
+h1,h2{font-weight:550;letter-spacing:-.04em;line-height:1.02;margin:0;text-wrap:balance}
+h2{font-size:clamp(36px,4.6vw,60px)}
+p{margin:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--rule)}
+.top .wrap{display:flex;align-items:center;gap:24px;height:68px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:600;font-size:19px;letter-spacing:-.035em}
+.lm-ball{offset-path:path("M3 23 Q9 -17 15 23 Q20 -2 25 23 Q28 14 30.5 23");offset-distance:100%;offset-rotate:0deg}
+.logo:hover .lm-ball{animation:lmb 1.1s cubic-bezier(.3,0,.5,1)}
+@keyframes lmb{from{offset-distance:0%}to{offset-distance:100%}}
+:root[data-theme=dark] .lm-ball,:root[data-theme=dark] .word span:nth-child(3){fill:#6F7BFF;color:#6F7BFF}
+.nav{display:flex;gap:4px;margin-left:12px}
+.nav a{padding:8px 12px;border-radius:8px;color:var(--mut);font-size:15px;transition:color .25s,background .25s}
+.nav a:hover{color:var(--ink);background:var(--cell)}
+.top .end{margin-left:auto;display:flex;align-items:center;gap:16px}
+.thm{display:inline-flex;align-items:center;gap:10px;font-size:14px;color:var(--mut)}
+.m-switch{position:relative;flex:none;width:40px;height:22px;padding:0;border:0;border-radius:11px;background:var(--rule);cursor:pointer}
+.m-switch i{position:absolute;left:3px;top:3px;width:16px;height:16px;border-radius:8px;background:#fff;box-shadow:0 1px 2px rgb(0 0 0/.25)}
+.btn{display:inline-flex;align-items:center;gap:10px;height:44px;padding:0 20px;border-radius:999px;border:0;background:var(--ink);color:var(--bg);font-weight:500;font-size:15px;cursor:pointer;transition:border-radius .5s cubic-bezier(.34,1.56,.64,1),transform .5s cubic-bezier(.34,1.56,.64,1)}
+.btn:hover{border-radius:12px}.btn:active{transform:scale(.95)}
+.roll{display:inline-flex;overflow:hidden;height:1.3em;line-height:1.3em}
+.roll span{display:inline-block;white-space:pre;text-shadow:0 1.3em currentColor;transition:transform .6s cubic-bezier(.7,0,.2,1) calc(var(--i)*18ms)}
+a:hover .roll span,button:hover .roll span{transform:translateY(-1.3em)}
+@media(max-width:860px){.nav{display:none}.thm span{display:none}}
+</style>
+<header class="top">
+ <div class="wrap">
+  <a class="logo" href="#top" aria-label="Moveset, back to top">
+   <svg width="34" height="26" viewBox="0 0 34 26" aria-hidden="true"><path d="M3 23 Q9 -17 15 23 Q20 -2 25 23" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><circle class="lm-ball" r="3.6" fill="var(--co)"/></svg>
+   moveset
+  </a>
+  <nav class="nav" aria-label="Sections">
+   <a href="#sheet">Moves</a><a href="#index">Landings &amp; graphics</a><a href="#skills">Skills</a><a href="#mcp">MCP</a>
+  </nav>
+  <div class="end">
+   <label class="thm"><span>Dark</span><button class="m-switch" id="theme" role="switch" aria-checked="false" aria-label="Dark theme"><i></i></button></label>
+   <a class="btn" href="#mcp"><span class="roll" data-roll>Connect your agent</span></a>
+  </div>
+ </div>
+</header>
+
+<style>
+.hero{padding:clamp(48px,8vw,104px) 0 0}
+.hero-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;row-gap:40px;align-items:end}
+.hero h1{grid-column:1/9;font-size:clamp(48px,7.4vw,96px)}
+.hero .lede{grid-column:9/13;color:var(--mut);font-size:17px;max-width:38ch}
+.box{margin-top:clamp(40px,5vw,64px);border-top:1px solid var(--ink)}
+.row{display:grid;grid-template-columns:200px minmax(0,1fr);border-bottom:1px solid var(--rule);min-height:76px}
+.row>b{font-weight:500;font-size:15px;padding:24px 0;align-self:start}
+.row>b small{display:block;color:var(--mut);font-weight:400;font-size:13px;margin-top:2px}
+.seg{position:relative;display:flex;flex-wrap:wrap;gap:6px;padding:16px 0;align-content:center}
+.seg .pill{position:absolute;left:0;top:0;height:44px;border-radius:22px;background:var(--co);pointer-events:none;will-change:transform,width}
+.seg button{position:relative;height:44px;padding:0 18px;border:0;border-radius:22px;background:none;cursor:pointer;font-size:16px;color:var(--ink);transition:color .25s}
+.seg button[aria-pressed=true]{color:#fff}
+.prog{display:grid;grid-template-columns:200px minmax(0,1fr) auto;align-items:center;gap:16px;padding:24px 0 0}
+.prog code{color:var(--mut);overflow-wrap:anywhere}
+.prog code em{font-style:normal;color:var(--co)}
+:root[data-theme=dark] .prog code em{color:#8E97FF}
+.go{background:var(--co);color:#fff;height:56px;padding:0 26px;font-size:16px}
+.go .n{display:inline-block;min-width:1ch;font-variant-numeric:tabular-nums}
+@media(max-width:860px){.hero h1,.hero .lede{grid-column:1/-1}.row,.prog{grid-template-columns:1fr}.row>b{padding:20px 0 0}}
+</style>
+<main id="top">
+<section class="hero">
+ <div class="wrap">
+  <div class="hero-grid">
+   <h1>Moves worth stealing.</h1>
+   <p class="lede">A hand-picked library of motion, landing pages and graphics. Compose a query below and get live examples with code. Or ask Claude or ChatGPT: they search here themselves, over MCP.</p>
+  </div>
+  <form class="box" id="box" aria-label="Compose a library query">
+   <div class="row"><b>What moves<small>object</small></b><div class="seg" data-key="object"><span class="pill"></span></div></div>
+   <div class="row"><b>How it moves<small>feel</small></b><div class="seg" data-key="feel"><span class="pill"></span></div></div>
+   <div class="row"><b>When<small>trigger</small></b><div class="seg" data-key="on"><span class="pill"></span></div></div>
+   <div class="prog">
+    <span class="mono" style="color:var(--mut)">The same query your agent sends</span>
+    <code id="query"></code>
+    <button class="btn go" type="submit"><span>Show <span class="n" id="count">0</span> <span id="word">moves</span></span>
+     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></button>
+   </div>
+  </form>
+ </div>
+</section>
+
+<style>
+.sheet{padding:clamp(72px,9vw,128px) 0 0}
+.sheet-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px 40px;margin-bottom:32px}
+.sheet-head p{color:var(--mut);max-width:44ch}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--rule);border-left:1px solid var(--rule)}
+.c{position:relative;border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);height:300px;display:flex;flex-direction:column;transition:opacity .5s var(--ease),filter .5s var(--ease),background .4s var(--ease)}
+.c.off{opacity:.22;filter:grayscale(1)}
+.c .st{flex:1;position:relative;display:grid;place-items:center;overflow:hidden}
+.c .cap{display:flex;justify-content:space-between;gap:12px;align-items:baseline;padding:12px 16px 14px;font-size:14px}
+.c .cap span{color:var(--mut);font-size:13px;white-space:nowrap}
+.c .tags{position:absolute;top:8px;left:8px;padding:4px 8px;border-radius:6px;background:var(--bg);font-size:12px;color:var(--mut);z-index:2;transition:background .4s var(--ease)}.c:hover .tags{background:var(--cell)}
+.c .cp{position:absolute;top:8px;right:8px;z-index:3;height:32px;padding:0 12px;border-radius:16px;border:1px solid var(--rule);background:var(--bg);font-size:13px;cursor:pointer;opacity:0;transform:translateY(-6px) scale(.9);transition:opacity .3s,transform .5s cubic-bezier(.34,1.56,.64,1)}
+.c:hover .cp,.c:focus-within .cp{opacity:1;transform:none}
+.c:hover{background:var(--cell)}
+.note{margin-top:12px;font-size:13px;color:var(--mut)}
+@media(max-width:1000px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.grid{grid-template-columns:minmax(0,1fr)}.c{height:260px}}
+/* демо */
+.w{font-size:44px;font-weight:600;letter-spacing:-.04em;display:flex}
+.w i{font-style:normal;display:inline-block;will-change:transform}
+.rev i{animation:rev 2.6s var(--ease) infinite;animation-delay:calc(var(--i)*60ms);clip-path:inset(0 0 0 0)}
+@keyframes rev{0%{transform:translateY(110%);opacity:0}25%,70%{transform:none;opacity:1}95%,100%{transform:translateY(-110%);opacity:0}}
+.mag{height:52px;padding:0 24px;border-radius:26px;border:0;background:var(--ink);color:var(--bg);font-size:15px;font-weight:500;will-change:transform;cursor:pointer}
+.mag span{display:inline-block;will-change:transform}
+.isl{position:relative;display:inline-flex;gap:8px;padding:8px;border-radius:40px;background:var(--bg)}
+.isl .p{position:absolute;left:0;top:0;width:40px;height:40px;border-radius:20px;background:var(--co);pointer-events:none}
+.isl button{position:relative;display:grid;place-items:center;width:40px;height:40px;border:0;border-radius:50%;background:none;color:var(--mut);cursor:pointer;transition:color .2s}
+.isl button[aria-pressed=true]{color:#fff}
+.isl svg,.sv svg,.bl svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+.big-sw{transform:scale(2)}
+.sv{position:relative;width:64px;height:64px;border-radius:32px;border:1px solid var(--rule);background:var(--bg);display:grid;place-items:center;cursor:pointer;color:var(--ink)}
+.sv svg{width:24px;height:24px}
+.sv .bu{position:absolute;left:50%;top:50%}.sv .bu i{position:absolute;left:-3px;top:-3px;width:6px;height:6px;border-radius:50%;opacity:0}
+.bl{width:64px;height:64px;border-radius:32px;border:1px solid var(--rule);background:var(--bg);display:grid;place-items:center;cursor:pointer;position:relative;color:var(--ink)}
+.bl svg{width:26px;height:26px}
+.bl .ct{position:absolute;top:6px;right:4px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--co);color:#fff;font-size:11px;line-height:18px;text-align:center}
+.dots{position:absolute;inset:0;width:100%;height:100%}
+.tr{position:absolute;left:0;top:0;border-radius:50%;background:var(--co);pointer-events:none}
+.tk{display:flex;font-size:56px;font-weight:600;letter-spacing:-.04em;font-variant-numeric:tabular-nums;height:1.1em;overflow:hidden;line-height:1.1}
+.tk i{font-style:normal;display:flex;flex-direction:column;transition:transform 1s cubic-bezier(.34,1.3,.64,1)}
+.mo{width:96px;height:96px;background:var(--ink);will-change:transform,border-radius}
+.fan{position:relative;width:110px;height:140px}
+.fan i{position:absolute;inset:0;border-radius:10px;border:1px solid var(--rule);background:var(--bg);transition:transform .7s cubic-bezier(.34,1.56,.64,1);transition-delay:calc(var(--i)*50ms)}
+.fan i:nth-child(3){background:var(--co);border-color:var(--co)}
+.c:hover .fan i:nth-child(1){transform:translateX(-58px) rotate(-14deg)}
+.c:hover .fan i:nth-child(2){transform:translateY(-10px)}
+.c:hover .fan i:nth-child(3){transform:translateX(58px) rotate(14deg)}
+.mq{display:flex;gap:28px;white-space:nowrap;font-size:40px;font-weight:600;letter-spacing:-.04em;will-change:transform}
+.orb{position:relative;width:150px;height:150px;border-radius:50%;border:1px solid var(--rule)}
+.orb i{position:absolute;left:50%;top:50%;width:14px;height:14px;margin:-7px;border-radius:50%;background:var(--ink)}
+.orb i:first-child{background:var(--co);width:20px;height:20px;margin:-10px}
+</style>
+<section class="sheet" id="sheet">
+ <div class="wrap">
+  <div class="sheet-head">
+   <h2>The contact sheet</h2>
+   <p>Every cell is a live move, not a thumbnail. Hover it, click it, scroll past it. Whatever misses your query dims.</p>
+  </div>
+  <div class="grid" id="grid"></div>
+  <p class="note">Demos are built for this prototype. Moves marked Studio are our own, from Hospital.com; the rest will arrive through the library import.</p>
+ </div>
+</section>
+
+<style>
+.ix{padding:clamp(72px,9vw,128px) 0 0}
+.ix-head{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;margin-bottom:32px}
+.ix-head h2{grid-column:1/8}.ix-head p{grid-column:8/13;color:var(--mut);align-self:end}
+.ix ul{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
+.ix li a{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,4fr) minmax(0,2fr) 28px;gap:24px;align-items:center;padding:22px 0;border-bottom:1px solid var(--rule);transition:padding .5s cubic-bezier(.34,1.56,.64,1),color .3s}
+.ix li a:hover{padding-left:16px;color:var(--co)}
+:root[data-theme=dark] .ix li a:hover{color:#8E97FF}
+.ix li b{font-size:clamp(20px,2.2vw,28px);font-weight:500;letter-spacing:-.03em}
+.ix li span{color:var(--mut);font-size:15px}
+.ix li svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;transition:transform .5s cubic-bezier(.34,1.56,.64,1)}
+.ix li a:hover svg{transform:rotate(-45deg)}
+.peek{position:fixed;left:0;top:0;width:280px;height:180px;border-radius:14px;pointer-events:none;z-index:30;overflow:hidden;opacity:0;box-shadow:0 18px 40px -12px rgb(0 0 0/.35);will-change:transform,opacity}
+.peek div{position:absolute;inset:0;transition:opacity .3s}
+@media(max-width:860px){.ix-head h2,.ix-head p{grid-column:1/-1}.ix-head p{margin-top:12px}.ix li a{grid-template-columns:1fr 28px}.ix li span{display:none}.peek{display:none}}
+</style>
+<section class="ix" id="index">
+ <div class="wrap">
+  <div class="ix-head"><h2>Landings and graphics that move</h2><p>Sites worth taking apart frame by frame. Hover a row to see the trick it runs on.</p></div>
+  <ul id="ixl"></ul>
+  <p class="note">A provisional pick for the prototype, not yet approved.</p>
+ </div>
+ <div class="peek" id="peek" aria-hidden="true"></div>
+</section>
+
+<style>
+.sk{padding:clamp(72px,9vw,128px) 0 0}
+.sk-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;row-gap:32px}
+.sk-grid h2{grid-column:1/6}
+.sk-list{grid-column:6/13;border-top:1px solid var(--ink)}
+.sk-list a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 24px;padding:24px 0;border-bottom:1px solid var(--rule)}
+.sk-list b{font-size:26px;font-weight:500;letter-spacing:-.03em}
+.sk-list b u{text-decoration:none;background:linear-gradient(var(--co),var(--co)) 0 100%/0 2px no-repeat;transition:background-size .6s var(--ease)}
+.sk-list a:hover b u{background-size:100% 2px}
+.sk-list span{grid-column:1;color:var(--mut);font-size:15px}
+.sk-list em{grid-row:1/3;grid-column:2;align-self:center;font-style:normal;font-size:13px;color:var(--mut);border:1px solid var(--rule);border-radius:999px;padding:6px 12px}
+@media(max-width:860px){.sk-grid h2,.sk-list{grid-column:1/-1}}
+</style>
+<section class="sk" id="skills">
+ <div class="wrap sk-grid">
+  <h2>Skills that make Claude design better</h2>
+  <div class="sk-list">
+   <a href="#skills"><b><u>Impeccable</u></b><span>From first idea to final polish: direction, audit, motion, copy.</span><em>Design</em></a>
+   <a href="#skills"><b><u>Refero</u></b><span>Real references first, layout second. The cure for averaged design.</span><em>Research</em></a>
+   <a href="#skills"><b><u>Mobbin</u></b><span>How shipped products solve the same screen or flow.</span><em>Research</em></a>
+   <a href="#skills"><b><u>Interfaces</u></b><span>Type, colour, accessibility and the details you only notice together.</span><em>Quality</em></a>
+   <a href="#skills"><b><u>Hallmark</u></b><span>Pages that look designed, not generated.</span><em>Design</em></a>
+  </div>
+ </div>
+</section>
+
+<style>
+.mcp{margin-top:clamp(72px,9vw,128px);background:var(--co);color:var(--co-ink)}
+.mcp .wrap{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;row-gap:40px;padding-top:clamp(56px,7vw,104px);padding-bottom:clamp(56px,7vw,104px)}
+.mcp h2{grid-column:1/7}
+.mcp .t{grid-column:1/6;color:var(--co-mut);font-size:17px;max-width:40ch}
+.mcp .tools{grid-column:1/7;display:flex;flex-wrap:wrap;gap:8px}
+.mcp .tools code{padding:8px 12px;border-radius:8px;background:rgb(255 255 255/.1);color:#fff;font-size:13px}
+.term{grid-column:7/13;grid-row:1/4;align-self:start;border-radius:16px;background:#0D0F3D;color:#D8DBFF;overflow:hidden}
+.term-h{display:flex;justify-content:space-between;align-items:center;padding:10px 10px 10px 20px;border-bottom:1px solid rgb(255 255 255/.1);font-size:13px;color:var(--co-mut)}
+.term pre{margin:0;padding:20px;font:14px/1.7 "Geist Mono",monospace}
+.term pre b{color:#fff;font-weight:500}
+.cpy{height:36px;padding:0 14px;border-radius:18px;border:1px solid rgb(255 255 255/.2);background:none;color:#fff;cursor:pointer;font-size:13px}
+@media(max-width:860px){.mcp h2,.mcp .t,.mcp .tools,.term{grid-column:1/-1;grid-row:auto}}
+</style>
+<section class="mcp" id="mcp">
+ <div class="wrap">
+  <h2>Your agent sees the same library</h2>
+  <p class="t">Add one address to Claude or ChatGPT. The agent finds the move for the job, takes the code and drops it into your project.</p>
+  <div class="tools"><code>find_moves</code><code>get_move</code><code>list_sets</code><code>list_landings</code><code>recommend_skill</code></div>
+  <div class="term">
+   <div class="term-h"><span>MCP config</span><button class="cpy" id="cpy">Copy</button></div>
+<pre id="cfg">{
+  <b>"mcpServers"</b>: {
+    <b>"moveset"</b>: {
+      "url": "https://moveset.design/api/mcp"
+    }
+  }
+}</pre>
+  </div>
+ </div>
+</section>
+</main>
+
+<style>
+.ft{padding:56px 0 0;overflow:hidden}
+.ft-row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;color:var(--mut);font-size:15px}
+.ft-row nav{display:flex;flex-wrap:wrap;gap:20px}
+.ft-row nav a:hover{color:var(--ink)}
+.word{display:flex;justify-content:space-between;margin-top:clamp(32px,5vw,64px);font-weight:650;font-size:clamp(84px,19.5vw,290px);letter-spacing:-.04em;line-height:.78;user-select:none;cursor:pointer;padding-bottom:2vw}
+.word span{display:inline-block;transform-origin:50% 100%;will-change:transform}
+.word span:nth-child(3){color:var(--co)}
+.hint{font-size:13px;color:var(--mut);margin-top:8px}
+</style>
+<footer class="ft">
+ <div class="wrap">
+  <div class="ft-row"><span>Moveset is a studio project, opening to everyone later.</span><nav aria-label="Footer"><a href="#sheet">Moves</a><a href="#index">Landings</a><a href="#skills">Skills</a><a href="#mcp">MCP</a></nav></div>
+  <div class="word" id="word" aria-label="moveset"><span>m</span><span>o</span><span>v</span><span>e</span><span>s</span><span>e</span><span>t</span></div>
+  <p class="hint">Run the cursor over the letters. Click one: each letter knows its own move.</p>
+ </div>
+</footer>
+
+<script>
+{
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+/* Пружинний рушій зі студійного Hospital.com: {x, v, t, k, c} */
+const S = (x, k = 400, c = 30) => ({ x, v: 0, t: x, k, c: reduce ? 2 * Math.sqrt(k) : c });
+const tune = (s, k, c) => { s.k = k; s.c = reduce ? 2 * Math.sqrt(k) : c; };
+const step = (s, dt) => { s.v += (-s.k * (s.x - s.t) - s.c * s.v) * dt; s.x += s.v * dt; };
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const comps = [];
+let last = performance.now();
+requestAnimationFrame(function loop(now) {
+  const dt = Math.min((now - last) / 1000, 1 / 30); last = now;
+  for (let k = 0; k < 4; k++) comps.forEach(c => c.frame && c.frame(dt / 4));
+  comps.forEach(c => c.render && c.render());
+  requestAnimationFrame(loop);
+});
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+
+/* Літерний roll для кнопок */
+$$("[data-roll]").forEach(el => { const t = el.textContent; el.innerHTML = [...t].map((ch, i) => `<span style="--i:${i}">${ch === " " ? " " : ch}</span>`).join(""); });
+
+/* Перемикач теми: пружина позиції + пружина розтягу */
+{
+  const el = $("#theme"), knob = $("i", el), root = document.documentElement;
+  let on = matchMedia("(prefers-color-scheme: dark)").matches;
+  const P = S(on ? 1 : 0, 320, 18), W = S(0, 300, 20);
+  const apply = () => { root.dataset.theme = on ? "dark" : "light"; el.setAttribute("aria-checked", on); };
+  apply();
+  el.addEventListener("click", () => { on = !on; apply(); P.t = on ? 1 : 0; W.v = reduce ? 0 : 55; });
+  comps.push({ frame(dt) { step(P, dt); step(W, dt); }, render() {
+    const g = clamp(W.x, 0, 1) * 8, p = clamp(P.x, 0, 1), x = P.x * 18;
+    knob.style.width = 16 + g + "px"; knob.style.transform = `translateX(${on ? x - g * p : x}px)`;
+    el.style.background = `color-mix(in srgb, var(--co) ${(p * 100).toFixed(1)}%, var(--rule))`;
+  }});
+}
+
+/* Дані */
+const OPT = {
+  object: [["any","Anything"],["text","Text"],["button","Button"],["toggle","Toggle"],["icon","Icon"],["bg","Background"],["cursor","Cursor"],["number","Number"],["card","Card"]],
+  feel: [["any","Any way"],["spring","Spring"],["stagger","Stagger"],["rubber","Rubber"],["trail","Trail"],["morph","Morph"]],
+  on: [["any","Any time"],["hover","Hover"],["click","Click"],["scroll","Scroll"],["loop","Always"]]
+};
+const MOVES = [
+  { d:"letters", name:"Spring letters", src:"Text", object:"text", feel:"spring", on:"hover" },
+  { d:"reveal", name:"Staggered reveal", src:"Text", object:"text", feel:"stagger", on:"loop" },
+  { d:"magnet", name:"Magnetic button", src:"Button", object:"button", feel:"spring", on:"hover" },
+  { d:"island", name:"Rubber island", src:"Studio", object:"toggle", feel:"rubber", on:"click" },
+  { d:"switch", name:"Stretch switch", src:"Studio", object:"toggle", feel:"rubber", on:"click" },
+  { d:"save", name:"Save with a burst", src:"Studio", object:"icon", feel:"spring", on:"click" },
+  { d:"bell", name:"Pendulum bell", src:"Studio", object:"icon", feel:"spring", on:"click" },
+  { d:"dots", name:"Parting dot grid", src:"Background", object:"bg", feel:"trail", on:"hover" },
+  { d:"trail", name:"Cursor tail", src:"Cursor", object:"cursor", feel:"trail", on:"hover" },
+  { d:"ticker", name:"Drum counter", src:"Number", object:"number", feel:"stagger", on:"loop" },
+  { d:"morph", name:"Square to circle", src:"Card", object:"card", feel:"morph", on:"hover" },
+  { d:"fan", name:"Card fan", src:"Card", object:"card", feel:"stagger", on:"hover" },
+  { d:"marquee", name:"Scroll-velocity marquee", src:"Text", object:"text", feel:"trail", on:"scroll" },
+  { d:"orbit", name:"Orbits", src:"Background", object:"bg", feel:"morph", on:"loop" },
+  { d:"roll", name:"Letter-roll button", src:"Button", object:"button", feel:"stagger", on:"hover" },
+  { d:"squash", name:"Squash and stretch", src:"Icon", object:"icon", feel:"rubber", on:"loop" }
+];
+const ICON = {
+  cal:'<svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M8 3v4M16 3v4M4 10h16"/></svg>',
+  user:'<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>',
+  home:'<svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9H4z"/></svg>',
+  save:'<svg viewBox="0 0 24 24"><path d="M6 4h12v17l-6-4-6 4z"/></svg>',
+  bell:'<svg viewBox="0 0 24 24"><g class="b"><path d="M6 17V11a6 6 0 0 1 12 0v6l1.5 2h-15z"/></g><g class="cl"><path d="M10.5 21a1.5 1.5 0 0 0 3 0"/></g></svg>'
+};
+const plural = n => n === 1 ? "move" : "moves";
+
+/* Контактний аркуш */
+const grid = $("#grid");
+const stageHTML = m => ({
+  letters:`<div class="w" data-letters>${[..."Spring"].map(c=>`<i>${c}</i>`).join("")}</div>`,
+  reveal:`<div class="w rev" style="overflow:hidden">${[..."Stagger"].map((c,i)=>`<i style="--i:${i}">${c}</i>`).join("")}</div>`,
+  magnet:`<button class="mag" type="button"><span>Pull me closer</span></button>`,
+  island:`<div class="isl big-sw"><span class="p"></span><button type="button" aria-pressed="true" aria-label="Home">${ICON.home}</button><button type="button" aria-pressed="false" aria-label="Calendar">${ICON.cal}</button><button type="button" aria-pressed="false" aria-label="Profile">${ICON.user}</button></div>`,
+  switch:`<button class="m-switch big-sw" type="button" role="switch" aria-checked="false" aria-label="Switch demo"><i></i></button>`,
+  save:`<button class="sv" type="button" aria-pressed="false" aria-label="Save">${ICON.save}<span class="bu"></span></button>`,
+  bell:`<button class="bl" type="button" aria-label="Notifications">${ICON.bell}<span class="ct">3</span></button>`,
+  dots:`<canvas class="dots" aria-hidden="true"></canvas>`,
+  trail:`<div data-trail style="position:absolute;inset:0"></div><span style="color:var(--mut);font-size:14px">Move the cursor here</span>`,
+  ticker:`<div class="tk" data-ticker></div>`,
+  morph:`<div class="mo" data-morph></div>`,
+  fan:`<div class="fan"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i></div>`,
+  marquee:`<div class="mq" data-mq><span>move · rhythm · spring · stagger · trail ·</span><span>move · rhythm · spring · stagger · trail ·</span></div>`,
+  orbit:`<div class="orb" data-orbit><i></i><i></i><i></i></div>`,
+  roll:`<button class="btn" type="button"><span class="roll" data-roll2>Hover over me</span></button>`,
+  squash:`<div data-squash style="width:56px;height:56px;border-radius:50%;background:var(--co)"></div>`
+})[m.d];
+grid.innerHTML = MOVES.map((m, i) => `<div class="c" data-i="${i}"><span class="tags">${OPT.object.find(o=>o[0]===m.object)[1]} · ${OPT.feel.find(o=>o[0]===m.feel)[1]} · ${OPT.on.find(o=>o[0]===m.on)[1]}</span><button class="cp" type="button">Copy code</button><div class="st">${stageHTML(m)}</div><div class="cap"><b style="font-weight:500">${m.name}</b><span>${m.src}</span></div></div>`).join("");
+$$("[data-roll2]").forEach(el => { const t = el.textContent; el.innerHTML = [...t].map((ch, i) => `<span style="--i:${i}">${ch}</span>`).join(""); });
+$$(".cp").forEach(b => b.addEventListener("click", () => { navigator.clipboard?.writeText(`// ${MOVES[b.closest(".c").dataset.i].name}`).catch(()=>{}); b.textContent = "Copied"; setTimeout(() => b.textContent = "Copy code", 1400); }));
+
+/* Скринька запиту: гумова пігулка з двома пружинними краями (лідер жорсткий, хвіст відстає) */
+const sel = { object:"any", feel:"any", on:"any" };
+$$(".seg").forEach(seg => {
+  const key = seg.dataset.key, pill = $(".pill", seg);
+  seg.insertAdjacentHTML("beforeend", OPT[key].map(([v, l], i) => `<button type="button" data-v="${v}" aria-pressed="${i === 0}">${l}</button>`).join(""));
+  const btns = $$("button", seg);
+  let cur = 0, ready = false;
+  const L = S(0), R = S(0), T = S(0, 300, 26);
+  const go = (i, jump) => {
+    const b = btns[i], l = b.offsetLeft, r = l + b.offsetWidth, dir = Math.sign(l - L.t);
+    if (dir > 0) { tune(L, 170, 17); tune(R, 640, 38); } else if (dir < 0) { tune(L, 640, 38); tune(R, 170, 17); }
+    L.t = l; R.t = r; T.t = b.offsetTop;
+    if (jump) { L.x = l; R.x = r; T.x = T.t; L.v = R.v = T.v = 0; }
+  };
+  btns.forEach((b, i) => {
+    b.addEventListener("pointerenter", () => go(i));
+    b.addEventListener("focus", () => go(i));
+    b.addEventListener("click", () => { cur = i; btns.forEach((x, j) => x.setAttribute("aria-pressed", j === i)); sel[key] = b.dataset.v; go(i); update(); });
+  });
+  seg.addEventListener("pointerleave", () => go(cur));
+  new ResizeObserver(() => { go(cur, true); ready = true; }).observe(seg);
+  comps.push({ frame(dt) { step(L, dt); step(R, dt); step(T, dt); }, render() {
+    if (!ready) return; const l = Math.min(L.x, R.x), w = Math.max(Math.abs(R.x - L.x), 30);
+    const h = 44 * clamp(1 / Math.sqrt(w / (R.t - L.t || w)), .78, 1.06);
+    pill.style.width = w + "px"; pill.style.height = h + "px"; pill.style.borderRadius = h / 2 + "px";
+    pill.style.transform = `translate3d(${l}px,${T.x + (44 - h) / 2}px,0)`;
+  }});
+});
+const countEl = $("#count"), wordEl = $("#word"), C = S(0, 260, 22);
+comps.push({ frame(dt) { step(C, dt); }, render() { countEl.textContent = Math.max(0, Math.round(C.x)); } });
+function update() {
+  const match = m => ["object", "feel", "on"].every(k => sel[k] === "any" || m[k] === sel[k]);
+  let n = 0;
+  $$(".c", grid).forEach(c => { const ok = match(MOVES[c.dataset.i]); c.classList.toggle("off", !ok); n += ok; });
+  C.t = n; wordEl.textContent = plural(n);
+  const parts = ["object", "feel", "on"].filter(k => sel[k] !== "any").map(k => `${k}: <em>"${sel[k]}"</em>`);
+  $("#query").innerHTML = `moveset.find({ ${parts.join(", ") || "<em>*</em>"} })`;
+}
+update();
+$("#box").addEventListener("submit", e => { e.preventDefault(); $("#sheet").scrollIntoView({ behavior: reduce ? "auto" : "smooth" }); });
+
+/* Демо: пружинні літери */
+$$("[data-letters]").forEach(w => {
+  const cell = w.closest(".c"), ls = $$("i", w).map(el => ({ el, y: S(0, 380, 14), s: S(1, 380, 14) }));
+  cell.addEventListener("pointermove", e => ls.forEach(o => { const r = o.el.getBoundingClientRect(), d = Math.abs(e.clientX - (r.left + r.width / 2)); const f = Math.exp(-(d * d) / 1400); o.y.t = -26 * f; o.s.t = 1 + .25 * f; }));
+  cell.addEventListener("pointerleave", () => ls.forEach(o => { o.y.t = 0; o.s.t = 1; }));
+  comps.push({ frame(dt) { ls.forEach(o => { step(o.y, dt); step(o.s, dt); }); }, render() { ls.forEach(o => o.el.style.transform = `translateY(${o.y.x}px) scale(${2 - o.s.x},${o.s.x})`); } });
+});
+/* Демо: магнітна кнопка */
+$$(".mag").forEach(b => {
+  const cell = b.closest(".c"), X = S(0, 200, 14), Y = S(0, 200, 14), lx = S(0, 260, 16), ly = S(0, 260, 16);
+  cell.addEventListener("pointermove", e => { const r = cell.getBoundingClientRect(); X.t = (e.clientX - r.left - r.width / 2) * .35; Y.t = (e.clientY - r.top - r.height / 2) * .35; lx.t = X.t * .35; ly.t = Y.t * .35; });
+  cell.addEventListener("pointerleave", () => { X.t = Y.t = lx.t = ly.t = 0; });
+  const sp = $("span", b);
+  comps.push({ frame(dt) { [X, Y, lx, ly].forEach(s => step(s, dt)); }, render() { b.style.transform = `translate(${X.x}px,${Y.x}px)`; sp.style.transform = `translate(${lx.x}px,${ly.x}px)`; } });
+});
+/* Демо: гумовий острів (Hospital.com) */
+$$(".isl").forEach(el => {
+  const pill = $(".p", el), btns = $$("button", el), SIZE = 40, GAP = 8, PAD = 8, cx = i => PAD + SIZE / 2 + i * (SIZE + GAP);
+  let cur = 0; const L = S(cx(0) - 20), R = S(cx(0) + 20), pops = btns.map(() => S(1, 520, 16));
+  const go = i => { const dir = Math.sign(cx(i) - (L.x + R.x) / 2); if (dir > 0) { tune(L, 170, 17); tune(R, 640, 38); } else if (dir < 0) { tune(L, 640, 38); tune(R, 170, 17); } L.t = cx(i) - 20; R.t = cx(i) + 20; };
+  btns.forEach((b, i) => { b.addEventListener("pointerenter", () => go(i)); b.addEventListener("click", () => { cur = i; btns.forEach((x, j) => x.setAttribute("aria-pressed", j === i)); pops[i].v -= 3; go(i); }); });
+  el.addEventListener("pointerleave", () => go(cur));
+  comps.push({ frame(dt) { step(L, dt); step(R, dt); pops.forEach(p => step(p, dt)); }, render() {
+    let l = L.x, r = R.x; if (r < l) [l, r] = [r, l]; const w = Math.max(r - l, 20), h = SIZE * clamp(1 / Math.sqrt(w / SIZE), .7, 1.08);
+    pill.style.width = w + "px"; pill.style.height = h + "px"; pill.style.borderRadius = h / 2 + "px"; pill.style.transform = `translate3d(${l}px,${PAD + (SIZE - h) / 2}px,0)`;
+    pops.forEach((p, i) => $("svg", btns[i]).style.transform = `scale(${p.x})`);
+  }});
+});
+/* Демо: перемикач (Hospital.com) */
+$$(".c .m-switch").forEach(el => {
+  const knob = $("i", el); let on = false; const P = S(0, 320, 18), W = S(0, 300, 20);
+  el.addEventListener("click", () => { on = !on; el.setAttribute("aria-checked", on); P.t = on ? 1 : 0; W.v = reduce ? 0 : 55; });
+  comps.push({ frame(dt) { step(P, dt); step(W, dt); }, render() { const g = clamp(W.x, 0, 1) * 8, p = clamp(P.x, 0, 1), x = P.x * 18; knob.style.width = 16 + g + "px"; knob.style.transform = `translateX(${on ? x - g * p : x}px)`; el.style.background = `color-mix(in srgb, var(--co) ${(p * 100).toFixed(1)}%, var(--rule))`; } });
+});
+/* Демо: збереження з бризками (Hospital.com) */
+$$(".sv").forEach(el => {
+  const icon = $("svg", el), path = $("path", el), burst = $(".bu", el);
+  const COL = ["var(--co)", "#8E97FF", "var(--ink)", "#C3C8FF", "var(--co)", "#8E97FF", "var(--ink)", "#C3C8FF"];
+  const dots = COL.map((c, i) => { const d = document.createElement("i"); d.style.background = c; burst.appendChild(d); return { d, a: i / COL.length * Math.PI * 2 - Math.PI / 2 + .2 }; });
+  const H = S(1, 520, 13), F = S(0, 300, 26); let on = false, bt = 9;
+  el.addEventListener("click", () => { on = !on; el.setAttribute("aria-pressed", on); if (on) { H.x = .6; H.v = 9; F.t = 1; bt = 0; } else { H.x = .85; H.v = 3; F.t = 0; } });
+  comps.push({ frame(dt) { bt += dt; step(H, dt); step(F, dt); }, render() {
+    const sq = H.x, f = clamp(F.x, 0, 1), k = reduce ? 1 : clamp(bt / .55, 0, 1), e = 1 - Math.pow(1 - k, 3);
+    icon.style.transform = `scale(${(sq * (2 - Math.min(sq, 1.15))).toFixed(4)},${sq.toFixed(4)})`;
+    path.style.fill = `color-mix(in srgb, var(--co) ${(f * 100).toFixed(1)}%, transparent)`; path.style.stroke = f > .5 ? "var(--co)" : "";
+    dots.forEach((o, i) => { const r = 14 + e * (20 + (i % 2) * 8); o.d.style.opacity = k >= 1 ? 0 : 1 - k * k; o.d.style.transform = `translate(${Math.cos(o.a) * r}px,${Math.sin(o.a) * r}px) scale(${1 - .7 * k})`; });
+  }});
+});
+/* Демо: дзвоник — два маятники на одній осі, звʼязані лише зіткненнями (Hospital.com) */
+$$(".bl").forEach(el => {
+  const bell = $(".b", el), clap = $(".cl", el), count = $(".ct", el);
+  const s = { b: 0, bv: 0, c: 0, cv: 0 }, Cn = S(1, 520, 14), LIP = 13; let n = 3;
+  const sub = dt => { s.bv += (-s.b * 380 - s.bv * 5) * dt; s.b += s.bv * dt; s.cv += (-s.c * 150 - s.cv * 4) * dt; s.c += s.cv * dt;
+    const rel = s.c - s.b; if (Math.abs(rel) <= LIP) return; const side = rel > 0 ? 1 : -1, hit = (s.cv - s.bv) * side; s.c = s.b + side * LIP; if (hit <= 0) return; s.cv -= side * hit * 1.45; s.bv += side * hit * .18; };
+  const kick = v => { if (!reduce) s.bv += s.bv >= 0 ? v : -v; };
+  el.addEventListener("pointerenter", () => kick(160));
+  el.addEventListener("click", () => { kick(600); n++; count.textContent = n; Cn.x = .4; Cn.v = 8; });
+  comps.push({ frame(dt) { for (let i = 0; i < 2; i++) sub(dt / 2); step(Cn, dt); }, render() { bell.setAttribute("transform", `rotate(${s.b.toFixed(2)} 12 2.5)`); clap.setAttribute("transform", `rotate(${s.c.toFixed(2)} 12 2.5)`); count.style.transform = `scale(${Cn.x})`; } });
+});
+/* Демо: сітка точок, що розступається */
+$$(".dots").forEach(cv => {
+  const cell = cv.closest(".c"), ctx = cv.getContext("2d"); let W = 0, H = 0, mx = -999, my = -999, pts = [];
+  const size = () => { const r = cv.getBoundingClientRect(), d = devicePixelRatio || 1; W = r.width; H = r.height; cv.width = W * d; cv.height = H * d; ctx.setTransform(d, 0, 0, d, 0, 0); pts = []; for (let y = 18; y < H; y += 22) for (let x = 18; x < W; x += 22) pts.push({ x, y, ox: S(0, 200, 12), oy: S(0, 200, 12) }); };
+  new ResizeObserver(size).observe(cv);
+  cell.addEventListener("pointermove", e => { const r = cv.getBoundingClientRect(); mx = e.clientX - r.left; my = e.clientY - r.top; });
+  cell.addEventListener("pointerleave", () => { mx = my = -999; });
+  comps.push({ frame(dt) { pts.forEach(p => { const dx = p.x - mx, dy = p.y - my, d = Math.hypot(dx, dy), f = Math.max(0, 1 - d / 90); p.ox.t = d ? dx / d * f * 26 : 0; p.oy.t = d ? dy / d * f * 26 : 0; step(p.ox, dt); step(p.oy, dt); }); }, render() {
+    const st = getComputedStyle(cv); ctx.clearRect(0, 0, W, H);
+    pts.forEach(p => { const m = Math.hypot(p.ox.x, p.oy.x); ctx.fillStyle = m > 4 ? "#2433E8" : st.color; ctx.beginPath(); ctx.arc(p.x + p.ox.x, p.y + p.oy.x, 1.6 + m * .06, 0, 7); ctx.fill(); });
+  }});
+});
+/* Демо: хвіст курсора */
+$$("[data-trail]").forEach(box => {
+  const cell = box.closest(".c"), N = 7, ds = [...Array(N)].map((_, i) => { const e = document.createElement("i"); e.className = "tr"; const z = 22 - i * 2.4; e.style.width = e.style.height = z + "px"; e.style.opacity = 1 - i / N; box.appendChild(e); return { e, z, x: S(-50, 300 - i * 30, 22 - i), y: S(-50, 300 - i * 30, 22 - i) }; });
+  cell.addEventListener("pointermove", e => { const r = box.getBoundingClientRect(); ds[0].x.t = e.clientX - r.left; ds[0].y.t = e.clientY - r.top; });
+  comps.push({ frame(dt) { ds.forEach((d, i) => { if (i) { d.x.t = ds[i - 1].x.x; d.y.t = ds[i - 1].y.x; } step(d.x, dt); step(d.y, dt); }); }, render() { ds.forEach(d => d.e.style.transform = `translate(${d.x.x - d.z / 2}px,${d.y.x - d.z / 2}px)`); } });
+});
+/* Демо: лічильник-барабан */
+$$("[data-ticker]").forEach(tk => {
+  const cols = [0, 1, 2, 3].map(() => { const c = document.createElement("i"); c.innerHTML = [..."0123456789"].map(n => `<span>${n}</span>`).join(""); tk.appendChild(c); return c; });
+  let v = 1024; const set = () => { String(v).padStart(4, "0").split("").forEach((d, i) => { cols[i].style.transitionDelay = i * 70 + "ms"; cols[i].style.transform = `translateY(${-d * 1.1}em)`; }); };
+  set(); if (!reduce) setInterval(() => { v = (v * 7 + 389) % 10000; set(); }, 2200);
+});
+/* Демо: морф */
+$$("[data-morph]").forEach(m => {
+  const cell = m.closest(".c"), R = S(0, 220, 12), A = S(0, 160, 14), Sc = S(1, 300, 12);
+  cell.addEventListener("pointerenter", () => { R.t = 48; A.t = 90; Sc.t = .9; });
+  cell.addEventListener("pointerleave", () => { R.t = 0; A.t = 0; Sc.t = 1; });
+  comps.push({ frame(dt) { step(R, dt); step(A, dt); step(Sc, dt); }, render() { m.style.borderRadius = clamp(R.x, 0, 48) + "px"; m.style.transform = `rotate(${A.x}deg) scale(${Sc.x})`; m.style.background = R.x > 24 ? "var(--co)" : ""; } });
+});
+/* Демо: рядок, що їде від швидкості скролу */
+$$("[data-mq]").forEach(mq => {
+  let x = 0, lastY = scrollY; const V = S(0, 60, 14);
+  comps.push({ frame(dt) { const dy = scrollY - lastY; lastY = scrollY; V.t = clamp(dy * 40, -900, 900); step(V, dt); x -= (40 + Math.abs(V.x)) * dt * Math.sign(V.x || 1); const w = mq.scrollWidth / 2; if (x < -w) x += w; if (x > 0) x -= w; }, render() { mq.style.transform = `translateX(${x}px) skewX(${clamp(-V.x / 60, -14, 14)}deg)`; } });
+});
+/* Демо: орбіти */
+$$("[data-orbit]").forEach(o => { const is = $$("i", o); let t = 0; comps.push({ frame(dt) { if (!reduce) t += dt; }, render() { is.forEach((e, i) => { const a = t * (1.2 - i * .3) + i * 2.1, r = 75 - i * 14; e.style.transform = `translate(${Math.cos(a) * r}px,${Math.sin(a) * r}px)`; }); } }); });
+/* Демо: м’яч, що сплющується */
+$$("[data-squash]").forEach(b => { const Y = S(-60, 90, 1.2); Y.t = 40; comps.push({ frame(dt) { if (reduce) return; step(Y, dt); if (Y.x > 40 && Y.v > 0) { Y.x = 40; Y.v = -Y.v * .92; if (Math.abs(Y.v) < 60) { Y.x = -60; Y.v = 0; } } }, render() { const sq = Y.x > 30 ? clamp((Y.x - 30) / 10, 0, 1) * .35 : 0; b.style.transform = `translateY(${Y.x}px) scale(${1 + sq},${1 - sq})`; } }); });
+
+/* Індекс з плаваючим превʼю на пружинах */
+const IX = [
+  ["Stripe", "A living mesh gradient breathing behind the page", "Landing", 0],
+  ["Linear", "Light running along borders, and precise micro-reveals", "Landing", 1],
+  ["Apple AirPods Pro", "A frame sequence scrubbed by scroll", "Landing", 2],
+  ["Lusion", "A WebGL scene that answers the cursor", "Graphics", 3],
+  ["darkroom.engineering", "Lenis smooth scroll and quiet typographic choreography", "Landing", 4],
+  ["LottieFiles", "Vector animation as icons and illustration", "Graphics", 5]
+];
+const ARW = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+$("#ixl").innerHTML = IX.map(r => `<li><a href="#index" data-p="${r[3]}"><b>${r[0]}</b><span>${r[1]}</span><span>${r[2]}</span>${ARW}</a></li>`).join("");
+{
+  const pk = $("#peek");
+  const SW = [
+    "background:conic-gradient(from 200deg at 30% 60%,#2433E8,#8E97FF,#F4F4F1,#2433E8)",
+    "background:#0D0D0F;box-shadow:inset 0 0 0 1px #2433E8",
+    "background:repeating-linear-gradient(90deg,#121214 0 18px,#2A2A30 18px 20px)",
+    "background:radial-gradient(circle at 60% 40%,#8E97FF,#2433E8 40%,#0D0F3D)",
+    "background:repeating-linear-gradient(0deg,#EDEDEA 0 10px,#D7D7D2 10px 11px)",
+    "background:radial-gradient(circle at 30% 50%,#2433E8 0 22%,transparent 23%),radial-gradient(circle at 70% 50%,#121214 0 16%,#F4F4F1 17%)"
+  ];
+  pk.innerHTML = SW.map(s => `<div style="${s};opacity:0"></div>`).join("");
+  const X = S(0, 180, 18), Y = S(0, 180, 18), O = S(0, 300, 26), Rt = S(0, 120, 10);
+  let px = 0;
+  $$("#ixl a").forEach(a => {
+    a.addEventListener("pointerenter", () => { O.t = 1; $$("div", pk).forEach((d, i) => d.style.opacity = i == a.dataset.p ? 1 : 0); });
+    a.addEventListener("pointerleave", () => { O.t = 0; });
+  });
+  addEventListener("pointermove", e => { X.t = e.clientX + 24; Y.t = e.clientY - 90; Rt.t = clamp((e.clientX - px) * .8, -12, 12); px = e.clientX; }, { passive: true });
+  comps.push({ frame(dt) { step(X, dt); step(Y, dt); step(O, dt); Rt.t *= .9; step(Rt, dt); }, render() { pk.style.opacity = clamp(O.x, 0, 1); pk.style.transform = `translate(${X.x}px,${Y.x}px) rotate(${Rt.x}deg) scale(${.85 + .15 * clamp(O.x, 0, 1)})`; } });
+}
+
+/* Копіювання конфігу */
+$("#cpy").addEventListener("click", e => { navigator.clipboard?.writeText($("#cfg").textContent).catch(() => {}); e.target.textContent = "Copied"; setTimeout(() => e.target.textContent = "Copy", 1400); });
+
+/* Футер: кожна літера — тіло на пружинах; курсор їх розштовхує, клік запускає власний рух літери */
+{
+  const word = $("#word"), L = $$("span", word).map(el => ({ el, x: S(0, 180, 11), y: S(0, 180, 11), r: S(0, 140, 8), sy: S(1, 420, 10) }));
+  const MOVES_L = [
+    o => { o.y.v -= 900; o.sy.x = .7; },
+    o => { o.r.v += 1400; },
+    o => { o.sy.x = 1.6; o.sy.v = -6; },
+    o => { o.x.v += 700; o.r.v += 300; },
+    o => { o.y.v -= 600; o.r.v -= 900; },
+    o => { o.sy.x = .4; o.sy.v = 10; },
+    o => { o.y.v -= 1100; o.r.v += 720; }
+  ];
+  word.addEventListener("pointermove", e => L.forEach(o => {
+    const r = o.el.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height * .6, dx = cx - e.clientX, dy = cy - e.clientY, d = Math.hypot(dx, dy), f = Math.max(0, 1 - d / (r.width * 1.6));
+    o.x.t = d ? dx / d * f * r.width * .28 : 0; o.y.t = d ? dy / d * f * r.height * .18 : 0; o.r.t = dx / (d || 1) * f * 10; o.sy.t = 1 - f * .12;
+  }));
+  word.addEventListener("pointerleave", () => L.forEach(o => { o.x.t = o.y.t = o.r.t = 0; o.sy.t = 1; }));
+  L.forEach((o, i) => o.el.addEventListener("click", () => MOVES_L[i](o)));
+  if (!reduce) new IntersectionObserver((es, ob) => es.forEach(en => { if (en.isIntersecting) { L.forEach((o, i) => { o.y.x = 220; o.y.v = 0; setTimeout(() => o.y.v = -200, i * 70); }); ob.disconnect(); } }), { threshold: .4 }).observe(word);
+  comps.push({ frame(dt) { L.forEach(o => { step(o.x, dt); step(o.y, dt); step(o.r, dt); step(o.sy, dt); }); }, render() { L.forEach(o => o.el.style.transform = `translate(${o.x.x}px,${o.y.x}px) rotate(${o.r.x}deg) scale(${(2 - o.sy.x).toFixed(3)},${o.sy.x.toFixed(3)})`); } });
+}
+}
+</script>
+</body>
+</html>

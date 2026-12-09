@@ -1,0 +1,56 @@
+/* Hospital.com motion components. Springs run in assets/motion.js; these are the surfaces they move. */
+:root { --ease-out: cubic-bezier(.16, 1, .3, 1); --ease-spring: cubic-bezier(.34, 1.56, .64, 1); --dur-fast: .2s; --dur-base: .35s; --dur-slow: .5s; }
+.m-island { position: relative; display: inline-flex; gap: 8px; padding: 8px; border-radius: 40px; background: var(--color-surface-page); }
+.m-island__pill { position: absolute; left: 0; top: 0; width: 40px; height: 40px; border-radius: 20px; background: #fff; box-shadow: 0 1px 2px rgb(16 21 31 / .08); pointer-events: none; will-change: transform, width; }
+.m-island button { position: relative; display: grid; place-items: center; width: 40px; height: 40px; border: 0; border-radius: 50%; background: none; color: var(--color-text-secondary); cursor: pointer; transition: color var(--dur-fast) ease; }
+.m-island button svg { width: 20px; height: 20px; will-change: transform; }
+.m-island button[aria-pressed="true"] { color: var(--color-text-brand); }
+.m-island button:focus-visible { outline: 2px solid var(--color-border-focus); outline-offset: 2px; }
+.m-island .h-count { position: absolute; top: 2px; right: 0; min-width: 16px; height: 16px; padding: 0 4px; font-size: 10px; }
+.m-otp { position: relative; width: 352px; max-width: 100%; height: 60px; }
+.m-otp__box { position: absolute; top: 0; height: 60px; display: grid; place-items: center; background: #fff; box-shadow: inset 0 0 0 1px var(--color-border-subtle); font: 400 24px/1 var(--font-sans); color: var(--color-text-primary); font-variant-numeric: tabular-nums; }
+.m-otp__box.is-active { box-shadow: inset 0 0 0 1.5px var(--color-border-focus); }
+.m-otp__box i { font-style: normal; display: block; }
+.m-otp__ok { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 8px; font: 500 16px/24px var(--font-sans); color: #fff; opacity: 0; pointer-events: none; }
+.m-otp__ok svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.m-otp input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; border: 0; z-index: 2; cursor: text; font-size: 16px; }
+.m-otp:has(input:focus-visible) .m-otp__box.is-active { box-shadow: inset 0 0 0 2px var(--color-border-focus); }
+.m-otp input { outline: none; }
+.m-steps { width: 360px; max-width: 100%; }
+.m-steps__track { position: relative; height: 32px; margin: 0 16px; }
+.m-steps__track::before { content: ""; position: absolute; left: 0; right: 0; top: 14px; height: 4px; border-radius: 2px; background: var(--navy-100); }
+.m-steps__bar { position: absolute; left: 0; top: 14px; height: 4px; border-radius: 2px; background: var(--green-500); }
+.m-steps__dot { position: absolute; top: 0; width: 32px; height: 32px; margin-left: -16px; border-radius: 50%; display: grid; place-items: center; background: #fff; box-shadow: inset 0 0 0 1px var(--navy-200); font: 500 13px/1 var(--font-sans); color: var(--color-text-muted); }
+.m-steps__dot b { position: absolute; font-weight: inherit; }
+.m-steps__dot svg { position: absolute; width: 16px; height: 16px; fill: none; stroke: #fff; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.m-steps__names { position: relative; height: 18px; margin: 10px 16px 0; }
+.m-steps__names span { position: absolute; top: 0; transform: translateX(-50%); font: 400 12px/16px var(--font-sans); color: var(--color-text-muted); white-space: nowrap; transition: color .3s; }
+.m-steps__names span.is-on { color: var(--color-text-primary); }
+.m-steps__act { display: flex; gap: 8px; margin-top: 24px; }
+.m-steps__act .h-btn { flex: 1; justify-content: center; }
+.m-island--light { background: #fff; }
+.m-island--light .m-island__pill { background: var(--blue-50); box-shadow: none; }
+.m-save { position: relative; }
+.m-save svg { width: 20px; height: 20px; overflow: visible; will-change: transform; }
+.m-save path { fill: transparent; stroke: currentColor; stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+.m-save__burst { position: absolute; left: 50%; top: 50%; width: 0; height: 0; pointer-events: none; }
+.h-btn .m-save__burst { left: 26px; }
+.m-save__burst i { position: absolute; left: -3px; top: -3px; width: 6px; height: 6px; border-radius: 50%; opacity: 0; will-change: transform, opacity; }
+.m-switch { position: relative; flex: none; width: 36px; height: 20px; padding: 0; border: 0; border-radius: 10px; background: var(--navy-200); cursor: pointer; }
+.m-switch i { position: absolute; left: 2px; top: 2px; width: 16px; height: 16px; border-radius: 8px; background: #fff; box-shadow: 0 1px 2px rgb(16 21 31 / .2); will-change: transform, width; }
+.m-switch:focus-visible { outline: 2px solid var(--color-border-focus); outline-offset: 2px; }
+.m-switch:disabled { background: var(--color-action-disabled-bg); cursor: not-allowed; }
+.m-switchrow { display: inline-flex; align-items: center; gap: 8px; font: 400 14px/20px var(--font-sans); color: var(--color-text-primary); }
+.m-bell svg { overflow: visible; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.m-bell__wl, .m-bell__wr { opacity: 0; }
+.m-bell .h-count { will-change: transform; }
+.m-switch.is-focus { outline: 2px solid var(--color-border-focus); outline-offset: 2px; }
+.m-switch:disabled[aria-checked="true"] { background: var(--navy-300, #98adc2); }
+.m-switch:disabled i { box-shadow: none; }
+.m-switchrow:has(:disabled) { color: var(--color-action-disabled-content); }
+/* micro animations when an account control is chosen: the calendar drops and swings like a page being hung, the person nods and grows */
+.m-island button svg { transform-origin: 50% 20%; }
+.m-island button.is-picked[aria-label^="My appointments"] svg { animation: m-cal .7s cubic-bezier(.3, 1.4, .5, 1); }
+.m-island button.is-picked[aria-label^="Account"] svg { transform-origin: 50% 100%; animation: m-user .7s cubic-bezier(.3, 1.4, .5, 1); }
+@keyframes m-cal { 0% { transform: translateY(-7px) rotate(-14deg) scale(.9); } 35% { transform: translateY(1px) rotate(10deg) scale(1.12); } 60% { transform: rotate(-5deg) scale(1.04); } 80% { transform: rotate(2deg); } 100% { transform: none; } }
+@keyframes m-user { 0% { transform: scale(.7, .6); } 30% { transform: scale(1.28, 1.34) translateY(-2px); } 50% { transform: scale(1.1) rotate(-9deg); } 70% { transform: scale(1.1) rotate(7deg); } 100% { transform: none; } }
