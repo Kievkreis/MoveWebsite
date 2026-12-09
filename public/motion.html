@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{document.documentElement.dataset.theme=localStorage.ms_theme||"dark"}catch(e){document.documentElement.dataset.theme="dark"}</script>
+<link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="/moves.css">
+<title>Motion — Moveset</title>
+<meta name="description" content="Live motion examples sorted by what moves: text, buttons, navigation, inputs, cursor, cards and seasonal.">
+<style>
+.bar{position:sticky;top:64px;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(14px);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.bar .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 24px;padding-top:10px;padding-bottom:10px}
+.find{display:flex;align-items:center;gap:10px;height:44px;padding:0 16px;border-radius:22px;box-shadow:inset 0 0 0 1px var(--rule);color:var(--mut);flex:0 1 260px;transition:box-shadow .3s}
+.find:focus-within{box-shadow:inset 0 0 0 2px var(--hi);color:var(--ink)}
+.find input{border:0;background:none;outline:0;width:100%;height:100%;font-size:16px}
+.find input::placeholder{color:var(--mut)}
+.empty{grid-column:1/-1;padding:72px 24px;text-align:center;color:var(--mut);border-right:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.empty button{margin-top:16px}
+.count{font-variant-numeric:tabular-nums}
+@media(max-width:900px){.bar{top:0;position:static}}
+</style>
+</head>
+<body id="top">
+<header id="nav"></header>
+<main>
+<section class="ph"><div class="wrap">
+ <h1>Motion</h1>
+ <p><span class="count" id="count"></span> live moves. Poke one, then press Code to take it. Moves marked Studio are our own, built on the spring engine from Hospital.com.</p>
+</div></section>
+<div class="bar"><div class="wrap">
+ <div class="tabs" id="tabs" role="group" aria-label="Sets"><span class="pill"></span></div>
+ <label class="find"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><input id="q" type="search" placeholder="Find a move" aria-label="Find a move"></label>
+</div></div>
+<div class="wrap" style="padding-top:28px"><div class="cells" id="grid"></div></div>
+</main>
+<footer id="foot"></footer>
+<aside class="sheet" id="sheet" aria-label="Move code"><header><b id="sh-t"></b><span><button class="btn ghost" id="sh-c" type="button">Copy</button> <button class="x" id="sh-x" type="button" aria-label="Close"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></span></header><pre class="mono" id="sh-p"></pre></aside>
+<script src="/site.js"></script>
+<script src="/moves.js"></script>
+<script src="/sheet.js"></script>
+<script>
+{
+const { $, $$ } = MS, grid = $("#grid"), tabs = $("#tabs"), q = $("#q");
+const sets = [["all", "All"], ...CATS.filter(c => MOVES.some(m => m.cat === c[0]))];
+tabs.insertAdjacentHTML("beforeend", sets.map(([id, l], i) => `<button type="button" data-cat="${id}" aria-pressed="${i === 0}">${l}<sup>${id === "all" ? MOVES.length : MOVES.filter(m => m.cat === id).length}</sup></button>`).join(""));
+MOVES.forEach((m, i) => grid.appendChild(moveCell(m, i)));
+const empty = document.createElement("div"); empty.className = "empty"; empty.hidden = true;
+empty.innerHTML = `<p>No move matches that. Try another word or set.</p><button class="btn ghost" type="button">Clear the search</button>`; grid.appendChild(empty);
+let cat = "all";
+const apply = () => { const s = q.value.trim().toLowerCase(); let n = 0;
+  $$(".cell", grid).forEach(c => { const m = MOVES.find(x => x.id === c.dataset.id), ok = (cat === "all" || m.cat === cat) && (!s || `${m.name} ${m.sum} ${m.cat} ${m.feel} ${m.on} ${m.by}`.toLowerCase().includes(s));
+    if (ok && c.hidden) { c.classList.remove("in"); void c.offsetWidth; c.style.setProperty("--n", n); c.classList.add("in"); } c.hidden = !ok; n += ok; });
+  empty.hidden = n > 0; $("#count").textContent = n; };
+const r = MS.rubber(tabs, { pick: b => { cat = b.dataset.cat; history.replaceState(null, "", cat === "all" ? location.pathname : "#" + cat); apply(); } });
+const fromHash = () => { const h = location.hash.slice(1), i = sets.findIndex(s => s[0] === h); if (i > 0) { cat = h; r.set(i); } apply(); };
+q.addEventListener("input", apply); empty.querySelector("button").addEventListener("click", () => { q.value = ""; apply(); q.focus(); });
+addEventListener("hashchange", fromHash); fromHash();
+}
+</script>
+</body>
+</html>

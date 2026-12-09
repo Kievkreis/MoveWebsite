@@ -6,11 +6,17 @@ The name is a working title.
 
 ## What is here
 
-- `public/home.html` — the homepage prototype (static HTML, served at `/`). All motion runs on the spring engine from `studio/hospital`.
+- `public/*.html` — the pages, static for now: `home` (served at `/`), `motion`, `landings`, `skills`, `mcp`.
+- `public/site.css`, `public/site.js` — shared styles and runtime: the spring engine from Hospital.com, nav, footer, and helpers (rubber pill, tilt and foil, dot field, magnet).
+- `public/moves.js`, `public/moves.css` — every move. Each block between `/*@move*/` and `/*@end*/` is one move; the MCP server reads the same file.
+- `public/library.json` — landings, graphics and skills. The pages and the MCP server both read it.
 - `app/api/mcp/route.ts` — the MCP endpoint (`/api/mcp`, Streamable HTTP, built on `mcp-handler`). Tools: `find_moves`, `get_move`, `list_sets`, `list_landings`, `recommend_skill`.
-- `data/library.json` — seed data for the prototype.
-- `studio/hospital/` — the studio's own motion components from Hospital.com.
+- `studio/hospital/` — the studio's original motion components from Hospital.com.
 - `PRODUCT.md` — product context for design work.
+
+## Add a move
+
+Copy a block in `public/moves.js`, change the JSON on its first line, the markup and the `init` function. It shows up on the Motion page and in the MCP tools with no other change.
 
 ## Run
 
@@ -27,6 +33,6 @@ npm run dev
 
 ## Not done yet
 
-- The homepage is a static prototype, not React components.
-- Only the Studio moves return code; the import from React Bits, Magic UI, Motion Primitives, cult/ui, Eldora UI and Animate UI is not written.
-- The landings list is a placeholder pick.
+- Pages are static HTML, not React components.
+- Moves are written for this site; the import from React Bits, Magic UI, Motion Primitives, cult/ui, Eldora UI and Animate UI is not written.
+- The landings list is a provisional pick, and its sketches are reconstructions of the idea, not the sites' code.

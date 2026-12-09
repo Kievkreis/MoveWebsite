@@ -1,10 +1,11 @@
 /** @type {import('next').NextConfig} */
+const pages = ["motion", "landings", "skills", "mcp"];
 const nextConfig = {
-  // get_move reads the studio engine files at runtime.
-  outputFileTracingIncludes: { "/api/mcp": ["./studio/hospital/*"] },
-  // The homepage is still the static prototype in public/home.html.
+  // The MCP route reads the moves and their styles at runtime.
+  outputFileTracingIncludes: { "/api/mcp": ["./public/moves.js", "./public/moves.css", "./public/site.js"] },
+  // Pages are static HTML in public/ for now.
   async rewrites() {
-    return { beforeFiles: [{ source: "/", destination: "/home.html" }] };
+    return { beforeFiles: [{ source: "/", destination: "/home.html" }, ...pages.map((p) => ({ source: `/${p}`, destination: `/${p}.html` }))] };
   },
 };
 export default nextConfig;

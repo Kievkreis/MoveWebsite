@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{document.documentElement.dataset.theme=localStorage.ms_theme||"dark"}catch(e){document.documentElement.dataset.theme="dark"}</script>
+<link rel="stylesheet" href="/site.css">
+<title>Skills — Moveset</title>
+<meta name="description" content="The design skills the studio recommends for Claude, and when to reach for each one.">
+<style>
+.sk{border-top:1px solid var(--rule);margin-top:28px}
+.skill{border-bottom:1px solid var(--rule)}
+.skill>button{position:relative;isolation:isolate;width:100%;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,5fr) auto 56px;gap:24px;align-items:center;padding:clamp(18px,2.2vw,30px) max(4vw,16px);border:0;background:none;text-align:left;cursor:pointer;overflow:hidden;transition:color .35s}
+.skill .nm{font-size:clamp(38px,6.4vw,96px);font-weight:620;letter-spacing:-.05em;line-height:.95;transition:transform .7s var(--spring)}
+.skill .ln{color:var(--mut);max-width:38ch;transition:color .35s}
+.skill .kd{font-size:13px;padding:6px 12px;border-radius:999px;box-shadow:inset 0 0 0 1px currentColor}
+.skill .pl{width:56px;height:56px;border-radius:28px;display:grid;place-items:center;box-shadow:inset 0 0 0 1px var(--rule);transition:transform .6s var(--spring),background .3s,color .3s}
+.skill .rf{position:absolute;inset:0;z-index:-1;transform:scaleY(0);transform-origin:50% 100%;transition:transform .55s var(--ease)}
+.skill>button:hover,.skill.open>button{color:#0B0B0C}
+.skill>button:hover .rf,.skill.open .rf{transform:none}
+.skill>button:hover .ln,.skill.open .ln{color:#0B0B0C}
+.skill>button:hover .nm{transform:translateX(18px)}
+.skill.open .pl{transform:rotate(45deg);background:#0B0B0C;color:#fff}
+.body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .6s var(--ease)}
+.skill.open .body{grid-template-rows:1fr}
+.body>div{overflow:hidden}
+.in{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:28px 24px;padding:clamp(24px,3vw,44px) max(4vw,16px)}
+.in section{grid-column:span 4}
+.in section.w{grid-column:span 4}
+.in h3{font-size:13px;font-weight:400;color:var(--mut);letter-spacing:0;margin-bottom:10px}
+.in p{font-size:19px;line-height:1.4;letter-spacing:-.01em}
+.in ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.in li button{width:100%;text-align:left;padding:12px 14px;border-radius:12px;border:0;background:var(--cell);cursor:pointer;font-size:15px;display:flex;justify-content:space-between;gap:12px;transition:transform .5s var(--spring)}
+.in li button:hover{transform:translateX(6px)}
+.in li small{color:var(--mut);flex:none}
+.in .ins{display:flex;flex-direction:column;gap:12px;align-items:start}
+@media(max-width:900px){.skill>button{grid-template-columns:minmax(0,1fr) 56px}.skill .ln{grid-column:1;grid-row:2}.skill .kd{display:none}.skill .pl{grid-row:1/3}.in section,.in section.w{grid-column:1/-1}}
+</style>
+</head>
+<body id="top">
+<header id="nav"></header>
+<main>
+<section class="ph"><div class="wrap">
+ <h1>Skills</h1>
+ <p>A skill is a set of instructions Claude loads for one kind of job. These are the ones we keep installed for design work. Open one to see when to reach for it and what to say.</p>
+</div></section>
+<div class="wrap"><div class="tabs" id="tabs" role="group" aria-label="Kind"><span class="pill"></span><button type="button" data-k="all" aria-pressed="true">All</button><button type="button" data-k="Design" aria-pressed="false">Design</button><button type="button" data-k="Research" aria-pressed="false">Research</button><button type="button" data-k="Quality" aria-pressed="false">Quality</button></div></div>
+<div class="sk" id="sk"></div>
+</main>
+<footer id="foot"></footer>
+<script src="/site.js"></script>
+<script>
+{
+const { $, $$, esc } = MS, sk = $("#sk");
+const PLUS = '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>';
+fetch("/library.json").then(r => r.json()).then(d => {
+  sk.innerHTML = d.skills.map((s, i) => `<article class="skill" data-k="${esc(s.kind)}">
+    <button type="button" aria-expanded="false" aria-controls="b-${esc(s.id)}"><span class="nm">${esc(s.name)}</span><span class="ln">${esc(s.line)}</span><span class="kd">${esc(s.kind)}</span><span class="pl">${PLUS}</span><i class="rf holo"></i></button>
+    <div class="body" id="b-${esc(s.id)}"><div><div class="in">
+      <section><h3>Reach for it when</h3><p>${esc(s.when)}</p></section>
+      <section><h3>Try saying</h3><ul>${s.say.map(t => `<li><button type="button" data-say="${esc(t)}"><span>${esc(t)}</span><small>Copy</small></button></li>`).join("")}</ul></section>
+      <section class="w ins"><h3>Get it</h3>${s.install ? `<pre class="code mono" style="width:100%;white-space:pre-wrap;overflow-wrap:anywhere">${esc(s.install)}</pre><button class="btn ghost" type="button" data-copy="${esc(s.install)}">Copy the command</button>` : ""}${s.url ? `<a class="btn ghost" href="${esc(s.url)}" target="_blank" rel="noopener"><span class="roll" data-roll>Open ${esc(new URL(s.url).hostname)}</span></a>` : ""}${!s.url && !s.install ? `<p class="mut" style="font-size:15px">Installed as a Claude plugin in our workspace. No public link recorded yet.</p>` : ""}</section>
+    </div></div></div></article>`).join("");
+  MS.roll(sk);
+  $$(".skill>button", sk).forEach(b => b.addEventListener("click", () => { const a = b.parentElement, on = !a.classList.contains("open"); a.classList.toggle("open", on); b.setAttribute("aria-expanded", on); }));
+  sk.addEventListener("click", e => { const s = e.target.closest("[data-say]"), c = e.target.closest("[data-copy]"); if (s) MS.copy(s.dataset.say, s.querySelector("small")); if (c) MS.copy(c.dataset.copy, c); });
+  const first = $(".skill>button", sk); first && first.click();
+}).catch(() => { sk.innerHTML = `<p style="padding:40px max(4vw,16px)" class="mut">The list didn't load. Refresh to try again.</p>`; });
+MS.rubber($("#tabs"), { pick: b => $$(".skill", sk).forEach(a => { a.hidden = b.dataset.k !== "all" && a.dataset.k !== b.dataset.k; }) });
+}
+</script>
+</body>
+</html>

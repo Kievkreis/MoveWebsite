@@ -1,0 +1,57 @@
+/* Moveset — styles for the move demos. Tokens (--ink, --bg, --acc, --rule, --mut) come from site.css. */
+.d-word{font-size:46px;font-weight:620;letter-spacing:-.04em;display:flex;line-height:1.1}
+.d-word i{font-style:normal;display:inline-block;will-change:transform}
+.d-rev{overflow:hidden}
+.d-rev i{animation:d-rev 2.6s var(--ease) infinite;animation-delay:calc(var(--i)*60ms)}
+@keyframes d-rev{0%{transform:translateY(110%)}25%,70%{transform:none}95%,100%{transform:translateY(-110%)}}
+.d-mq{position:absolute;inset:0;display:flex;align-items:center;-webkit-mask:linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent);mask:linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent)}
+.d-mq span{flex:none}
+.d-mq div{display:flex;gap:28px;white-space:nowrap;font-size:40px;font-weight:620;letter-spacing:-.04em;will-change:transform}
+.d-scr{font:500 26px "Geist Mono",monospace;letter-spacing:-.02em}
+.d-btn{height:52px;padding:0 24px;border-radius:26px;border:0;background:var(--ink);color:var(--bg);font-size:15px;font-weight:520;cursor:pointer;will-change:transform}
+.d-btn span{display:inline-block}
+.d-isl{--pill:var(--acc);padding:8px;border-radius:40px;background:var(--cell);box-shadow:inset 0 0 0 1px var(--rule);flex-wrap:nowrap;gap:8px}
+.d-isl button{width:48px;height:48px;padding:0;justify-content:center;border-radius:50%}
+.d-isl button[aria-pressed=true],.d-isl button:hover{color:var(--acc-ink)}
+.d-seg{padding:5px;border-radius:999px;background:var(--cell);box-shadow:inset 0 0 0 1px var(--rule);flex-wrap:nowrap}
+.d-steps{width:min(240px,70%);cursor:pointer}
+.d-steps-t{position:relative;height:4px;border-radius:2px;background:var(--rule)}
+.d-steps-t i{position:absolute;left:0;top:0;height:4px;border-radius:2px;background:var(--acc)}
+.d-steps-t b{position:absolute;top:2px;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font:500 13px Geist,sans-serif;background:var(--bg);box-shadow:inset 0 0 0 1px var(--rule)}
+.d-sw{transform:scale(1.8)}
+.d-otp{position:relative;width:270px;height:52px}
+.d-otp-b{position:absolute;top:0;height:52px;display:grid;place-items:center;background:var(--bg);box-shadow:inset 0 0 0 1px var(--rule);font-size:22px;font-variant-numeric:tabular-nums}
+.d-otp-b i{font-style:normal;display:block}
+.d-otp-ok{position:absolute;inset:0;display:grid;place-items:center;font-weight:520;color:var(--acc-ink);opacity:0;pointer-events:none}
+.d-ic{position:relative;width:68px;height:68px;border-radius:34px;border:0;box-shadow:inset 0 0 0 1px var(--rule);background:var(--bg);display:grid;place-items:center;cursor:pointer;color:var(--ink)}
+.d-ic svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+.d-ic .bu{position:absolute;left:50%;top:50%}.d-ic .bu i{position:absolute;left:-3px;top:-3px;width:6px;height:6px;border-radius:50%;opacity:0}
+.d-ic .ct{position:absolute;top:6px;right:4px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--acc);color:var(--acc-ink);font-size:11px;line-height:18px;text-align:center;font-weight:600}
+.d-fill{position:absolute;inset:0;width:100%;height:100%;color:var(--mut)}
+.d-hint{color:var(--mut);font-size:14px;pointer-events:none}
+.d-tr{position:absolute;left:0;top:0;border-radius:50%;background:var(--hi);pointer-events:none}
+.d-spot{position:absolute;inset:0;display:grid;place-items:center;background:var(--ink);color:var(--bg);font-size:22px;font-weight:600;letter-spacing:-.03em;-webkit-mask:radial-gradient(circle 64px at var(--x,50%) var(--y,50%),#000 55%,transparent);mask:radial-gradient(circle 64px at var(--x,50%) var(--y,50%),#000 55%,transparent)}
+.d-mo{width:96px;height:96px;background:var(--ink);will-change:transform,border-radius}
+.d-fan{position:relative;width:104px;height:136px}
+.d-fan i{position:absolute;inset:0;border-radius:10px;box-shadow:inset 0 0 0 1px var(--rule);background:var(--bg);transition:transform .7s var(--spring);transition-delay:calc(var(--i)*50ms)}
+.d-fan i:nth-child(3){background:var(--acc);box-shadow:none}
+.st:hover .d-fan i:nth-child(1){transform:translateX(-56px) rotate(-14deg)}
+.st:hover .d-fan i:nth-child(2){transform:translateY(-10px)}
+.st:hover .d-fan i:nth-child(3){transform:translateX(56px) rotate(14deg)}
+.d-holo{width:128px;height:176px;border-radius:14px;padding:14px;display:flex;flex-direction:column;justify-content:space-between;font-weight:650;letter-spacing:-.03em;box-shadow:0 18px 30px -14px rgb(0 0 0/.55)}
+.d-holo b{font-size:30px;line-height:1}.d-holo span{font:500 12px "Geist Mono",monospace;letter-spacing:0}
+.d-tk{display:flex;font-size:56px;font-weight:620;letter-spacing:-.04em;font-variant-numeric:tabular-nums;height:1.1em;overflow:hidden;line-height:1.1}
+.d-tk i{font-style:normal;display:flex;flex-direction:column;transition:transform 1s cubic-bezier(.34,1.3,.64,1)}
+.d-orb{position:relative;width:150px;height:150px;border-radius:50%;box-shadow:inset 0 0 0 1px var(--rule)}
+.d-orb i{position:absolute;left:50%;top:50%;width:14px;height:14px;margin:-7px;border-radius:50%;background:var(--ink)}
+.d-orb i:first-child{background:var(--acc);width:20px;height:20px;margin:-10px}
+.d-mesh{position:absolute;inset:0;overflow:hidden;filter:blur(26px) saturate(1.2)}
+.d-mesh i{position:absolute;width:60%;aspect-ratio:1;border-radius:50%;animation:d-mesh 9s ease-in-out infinite alternate}
+.d-mesh i:nth-child(1){background:#8E7BFF;left:-10%;top:-20%}
+.d-mesh i:nth-child(2){background:#FF7AE0;right:-15%;top:10%;animation-delay:-3s}
+.d-mesh i:nth-child(3){background:#7CF7FF;left:20%;bottom:-40%;animation-delay:-6s}
+@keyframes d-mesh{to{transform:translate(18%,14%) scale(1.25)}}
+.d-lights{position:absolute;top:26px;left:0;right:0;display:flex;justify-content:space-around;border-top:2px solid var(--mut)}
+.d-lights i{width:14px;height:24px;margin-top:8px;border-radius:7px 7px 9px 9px;transform-origin:50% -8px;animation:d-tw 1.6s ease-in-out infinite alternate;animation-delay:calc(var(--i)*-.37s)}
+.d-lights i:nth-child(5n+1){background:#FF7AE0}.d-lights i:nth-child(5n+2){background:#FFD36E}.d-lights i:nth-child(5n+3){background:#7CF7FF}.d-lights i:nth-child(5n+4){background:#B9FF6A}.d-lights i:nth-child(5n){background:#8E7BFF}
+@keyframes d-tw{from{opacity:.35}to{opacity:1}}

@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{document.documentElement.dataset.theme=localStorage.ms_theme||"dark"}catch(e){document.documentElement.dataset.theme="dark"}</script>
+<link rel="stylesheet" href="/site.css">
+<title>MCP — Moveset</title>
+<meta name="description" content="Connect the Moveset library to Claude, ChatGPT or any MCP client. How it works, how to set it up, and a live console for the tools.">
+<style>
+.ep{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:14px 14px 14px 22px;border-radius:999px;box-shadow:inset 0 0 0 1px var(--rule);margin-top:8px}
+.ep code{font-size:clamp(14px,1.5vw,18px);flex:1;overflow-wrap:anywhere}
+.ep i{width:10px;height:10px;border-radius:50%;background:var(--acc);animation:pulse 1.6s ease-in-out infinite;flex:none}
+@keyframes pulse{50%{transform:scale(.55);opacity:.5}}
+.two{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:28px 24px}
+.two>h2{grid-column:1/6}.two>div{grid-column:6/13}
+@media(max-width:900px){.two>h2,.two>div{grid-column:1/-1}}
+/* how it works */
+.flow{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--rule);border-left:1px solid var(--rule)}
+.flow article{border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:22px 22px 26px;display:flex;flex-direction:column;gap:10px;transition:background .4s}
+.flow article.on{background:var(--cell)}
+.flow .nb{width:44px;height:44px;border-radius:22px;display:grid;place-items:center;font-weight:600;box-shadow:inset 0 0 0 1px var(--rule);transition:background .3s,color .3s,transform .6s var(--spring)}
+.flow article.on .nb{background:var(--acc);color:var(--acc-ink);box-shadow:none;transform:scale(1.12)}
+.flow p{color:var(--mut)}
+.flow code{color:var(--hi)}
+.dot{position:absolute;left:0;top:-7px;width:14px;height:14px;border-radius:7px;background:var(--holo);pointer-events:none;will-change:transform}
+@media(max-width:900px){.flow{grid-template-columns:repeat(2,minmax(0,1fr))}.dot{display:none}}
+@media(max-width:520px){.flow{grid-template-columns:minmax(0,1fr)}}
+.panel{margin-top:14px}
+.panel ol{margin:0 0 14px;padding-left:20px;display:flex;flex-direction:column;gap:6px;max-width:62ch}
+.panel p{color:var(--mut);margin-top:10px;font-size:14px;max-width:62ch}
+.cb{position:relative}.cb button{position:absolute;right:8px;top:8px}
+/* tools */
+.tl{border-top:1px solid var(--rule)}
+.tl div{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,4fr) minmax(0,5fr);gap:8px 24px;padding:18px 0;border-bottom:1px solid var(--rule);align-items:baseline}
+.tl b{font:500 16px "Geist Mono",monospace}
+.tl span{color:var(--mut);font-size:14px}
+@media(max-width:800px){.tl div{grid-template-columns:minmax(0,1fr)}}
+/* console */
+.con{border-radius:20px;background:var(--cell);box-shadow:inset 0 0 0 1px var(--rule);overflow:hidden}
+.con-h{display:flex;flex-wrap:wrap;gap:10px;align-items:end;padding:16px}
+.con label{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--mut)}
+.con select,.con input{height:44px;padding:0 14px;border-radius:12px;border:0;box-shadow:inset 0 0 0 1px var(--rule);background:var(--bg);color:var(--ink);font-size:16px;min-width:150px}
+.con pre{margin:0;padding:18px 20px;border-top:1px solid var(--rule);max-height:420px;overflow:auto;font-size:13px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere;min-height:140px}
+.con .call{color:var(--hi)}
+.say{display:flex;flex-direction:column;gap:8px}
+.say button{text-align:left;padding:14px 16px;border-radius:14px;border:0;background:var(--cell);cursor:pointer;font-size:16px;display:flex;justify-content:space-between;gap:12px;transition:transform .5s var(--spring)}
+.say button:hover{transform:translateX(6px)}
+.say small{color:var(--mut);flex:none}
+</style>
+</head>
+<body id="top">
+<header id="nav"></header>
+<main>
+<section class="ph"><div class="wrap">
+ <h1>Your agent, in the library</h1>
+ <p>Moveset is also an MCP server. Add one address and Claude or ChatGPT can search the deck, read a move's code and drop it into your project without you opening this site.</p>
+ <div class="ep" style="grid-column:1/-1"><i aria-hidden="true"></i><code id="ep"></code><button class="btn acc" type="button" id="ep-c">Copy the address</button></div>
+</div></section>
+
+<section class="sec" style="padding-top:clamp(32px,4vw,64px)"><div class="wrap">
+ <div class="sec-h"><h2>How a request travels</h2><p>Four steps, in this order. The agent does all of them from one sentence of yours.</p></div>
+ <div class="flow" id="flow"><span class="dot" aria-hidden="true"></span>
+  <article><span class="nb">1</span><h3>You ask in plain words</h3><p>"Give this nav a pill that stretches between tabs." No tool names, no ids.</p></article>
+  <article><span class="nb">2</span><h3>The agent searches</h3><p>It calls <code>find_moves</code> with a set, a feel or a few words and gets back a short list.</p></article>
+  <article><span class="nb">3</span><h3>It reads the move</h3><p><code>get_move</code> returns the markup, the behaviour, the styles and the spring engine it runs on.</p></article>
+  <article><span class="nb">4</span><h3>It adapts the code</h3><p>The agent rewrites the move for your stack and your tokens, then puts it where you asked.</p></article>
+ </div>
+</div></section>
+
+<section class="sec"><div class="wrap two">
+ <h2>Connect it</h2>
+ <div>
+  <div class="tabs" id="ctabs" role="group" aria-label="Client"><span class="pill"></span><button type="button" data-p="claude" aria-pressed="true">Claude</button><button type="button" data-p="code" aria-pressed="false">Claude Code</button><button type="button" data-p="chatgpt" aria-pressed="false">ChatGPT</button><button type="button" data-p="cursor" aria-pressed="false">Cursor</button><button type="button" data-p="other" aria-pressed="false">Anything else</button></div>
+  <div class="panel" data-p="claude"><ol><li>Open Settings, then Connectors.</li><li>Choose Add custom connector.</li><li>Name it Moveset and paste the address above.</li><li>In a chat, switch the connector on and ask for a move.</li></ol><p>Custom connectors depend on your plan and workspace settings. If the option is missing, an admin has to allow it.</p></div>
+  <div class="panel" data-p="code" hidden><div class="cb"><pre class="code mono" data-t="claude mcp add --transport http moveset {URL}"></pre><button class="btn ghost" type="button">Copy</button></div><p>Run it once in your project folder. Check it with <code>claude mcp list</code>.</p></div>
+  <div class="panel" data-p="chatgpt" hidden><ol><li>Open Settings, then Connectors.</li><li>Turn on Developer mode under Advanced.</li><li>Create a connector, paste the address above and choose no authentication.</li><li>Enable it in the chat where you want to use it.</li></ol><p>Menu names shift between ChatGPT releases, and custom connectors are limited to some plans. Look for "connectors" or "apps" in Settings.</p></div>
+  <div class="panel" data-p="cursor" hidden><div class="cb"><pre class="code mono" data-t='// .cursor/mcp.json
+{
+  "mcpServers": {
+    "moveset": { "url": "{URL}" }
+  }
+}'></pre><button class="btn ghost" type="button">Copy</button></div><p>Restart Cursor after saving. The same JSON shape works in most editors that read an MCP config file.</p></div>
+  <div class="panel" data-p="other" hidden><div class="cb"><pre class="code mono" data-t='{
+  "mcpServers": {
+    "moveset": { "command": "npx", "args": ["-y", "mcp-remote", "{URL}"] }
+  }
+}'></pre><button class="btn ghost" type="button">Copy</button></div><p>For clients that only speak stdio, <code>mcp-remote</code> bridges to the address. The server is Streamable HTTP, stateless, read-only and needs no key.</p></div>
+ </div>
+</div></section>
+
+<section class="sec"><div class="wrap">
+ <div class="sec-h"><h2>The tools</h2><p>Five read-only tools. Your agent picks between them; you never call them by hand.</p></div>
+ <div class="tl">
+  <div><b>find_moves</b><span>category, feel, on, query</span><span>Search by what moves, how it moves, what triggers it, or free text.</span></div>
+  <div><b>get_move</b><span>id</span><span>One move in full: markup, behaviour, demo styles and the spring engine.</span></div>
+  <div><b>list_sets</b><span>none</span><span>The sets with their counts, and every filter value <code>find_moves</code> accepts.</span></div>
+  <div><b>list_landings</b><span>kind</span><span>The landings and graphics list with the trick each one runs on.</span></div>
+  <div><b>recommend_skill</b><span>kind</span><span>The design skills from the Skills page, with when to use each.</span></div>
+ </div>
+</div></section>
+
+<section class="sec"><div class="wrap two">
+ <h2>Try it here</h2>
+ <div>
+  <form class="con" id="con">
+   <div class="con-h">
+    <label>Tool<select id="tool"><option>find_moves</option><option>get_move</option><option>list_sets</option><option>list_landings</option><option>recommend_skill</option></select></label>
+    <label id="f-a">feel<select id="a-feel"><option value="">any</option><option>spring</option><option>stagger</option><option selected>rubber</option><option>trail</option><option>morph</option></select></label>
+    <label id="f-q">query<input id="a-q" placeholder="optional words"></label>
+    <label id="f-id" hidden>id<input id="a-id" value="rubber-island"></label>
+    <button class="btn acc" type="submit"><span class="roll" data-roll>Run the call</span></button>
+   </div>
+   <pre class="mono" id="out" aria-live="polite"><span class="mut">This sends a real request to the endpoint above and prints what your agent would receive.</span></pre>
+  </form>
+ </div>
+</div></section>
+
+<section class="sec"><div class="wrap two">
+ <h2>Things to say once it's connected</h2>
+ <div class="say" id="say">
+  <button type="button"><span>Find a rubber-feeling move for my tab bar and add it to the header.</span><small>Copy</small></button>
+  <button type="button"><span>What seasonal moves does Moveset have? Put the snow one behind our hero for December.</span><small>Copy</small></button>
+  <button type="button"><span>Use the Moveset spring engine to make our save button bounce like the Studio one.</span><small>Copy</small></button>
+  <button type="button"><span>Which landing pages in Moveset use scroll-driven motion, and how would we rebuild the idea?</span><small>Copy</small></button>
+ </div>
+</div></section>
+</main>
+<footer id="foot"></footer>
+<script src="/site.js"></script>
+<script>
+{
+const { S, step, add, clamp, $, $$, reduce } = MS, URL_ = location.origin + "/api/mcp";
+$("#ep").textContent = URL_;
+$("#ep-c").addEventListener("click", e => MS.copy(URL_, e.currentTarget));
+$$("pre[data-t]").forEach(p => { p.textContent = p.dataset.t.replace("{URL}", URL_); p.nextElementSibling.addEventListener("click", e => MS.copy(p.textContent, e.currentTarget)); });
+MS.rubber($("#ctabs"), { pick: b => $$(".panel").forEach(p => { p.hidden = p.dataset.p !== b.dataset.p; }) });
+$$("#say button").forEach(b => b.addEventListener("click", () => MS.copy(b.firstElementChild.textContent, b.querySelector("small"))));
+
+/* The travelling dot: one spring along the top rule, hopping step to step. Hover a step to send it there. */
+{ const flow = $("#flow"), dot = $(".dot", flow), arts = $$("article", flow), X = S(0, 90, 13); let cur = 0, held = false;
+  const go = i => { cur = i; arts.forEach((a, k) => a.classList.toggle("on", k === i)); X.t = arts[i].offsetLeft + 36; };
+  arts.forEach((a, i) => { a.addEventListener("pointerenter", () => { held = true; go(i); }); a.addEventListener("pointerleave", () => { held = false; }); });
+  new ResizeObserver(() => go(cur)).observe(flow); go(0);
+  if (!reduce) setInterval(() => { if (!held) go((cur + 1) % arts.length); }, 1900);
+  add({ frame(dt) { step(X, dt); }, render() { const k = clamp(Math.abs(X.v) / 900, 0, .6); dot.style.transform = `translateX(${X.x}px) scale(${1 + k},${1 - k * .6})`; } }); }
+
+/* Live console */
+const tool = $("#tool"), out = $("#out");
+const sync = () => { const t = tool.value; $("#f-a").hidden = $("#f-q").hidden = t !== "find_moves"; $("#f-id").hidden = t !== "get_move"; };
+tool.addEventListener("change", sync); sync();
+$("#con").addEventListener("submit", async e => {
+  e.preventDefault(); const t = tool.value, args = {};
+  if (t === "find_moves") { if ($("#a-feel").value) args.feel = $("#a-feel").value; if ($("#a-q").value.trim()) args.query = $("#a-q").value.trim(); }
+  if (t === "get_move") args.id = $("#a-id").value.trim();
+  out.textContent = ""; const call = document.createElement("span"); call.className = "call"; call.textContent = `→ ${t}(${JSON.stringify(args)})\n\n`; out.appendChild(call);
+  const body = document.createTextNode("Calling the server…"); out.appendChild(body);
+  try {
+    const r = await fetch("/api/mcp", { method: "POST", headers: { "content-type": "application/json", accept: "application/json, text/event-stream" }, body: JSON.stringify({ jsonrpc: "2.0", id: Date.now(), method: "tools/call", params: { name: t, arguments: args } }) });
+    const raw = await r.text(), line = raw.split("\n").find(l => l.startsWith("data:")), msg = JSON.parse(line ? line.slice(5) : raw);
+    if (msg.error) throw new Error(msg.error.message);
+    body.textContent = msg.result.content.map(c => c.text).join("\n");
+  } catch (err) { body.textContent = "The call failed: " + err.message + "\nIf you opened this page as a local file, run the site with `npm run dev` so /api/mcp exists."; }
+});
+}
+</script>
+</body>
+</html>
