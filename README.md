@@ -22,7 +22,7 @@ npm run dev
 ## Connect an agent
 
 ```json
-{ "mcpServers": { "moveset": { "url": "https://<your-domain>/api/mcp" } } }
+{ "mcpServers": { "moveset": { "url": "https://moveset-eta.vercel.app/api/mcp" } } }
 ```
 
 ## Not done yet
