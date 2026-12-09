@@ -14,6 +14,15 @@
         "value": "geist mono",
         "createdAt": "2026-12-09T15:46:36.820Z",
         "reason": "brief: Geist family specified; mono is used only for code, config and queries"
+      },
+      {
+        "rule": "dark-glow",
+        "value": "*",
+        "files": [
+          "public/landings.html"
+        ],
+        "createdAt": "2026-12-09T18:05:41.305Z",
+        "reason": "agent: the only coloured shadow is the inset cyan reflection inside the snow-globe glass (moves.css .g-ball), a literal light-on-glass effect, not an accent glow"
       }
     ]
   }
