@@ -1,82 +1,122 @@
 {
-  "note": "Landings and graphics are a provisional pick, not yet approved by the studio.",
+  "note": "Heroes, landings and graphics are a provisional pick, not yet approved by the studio.",
   "landings": [
+    {
+      "id": "st-nicholas",
+      "name": "St Nicholas",
+      "kind": "Hero",
+      "url": "",
+      "studio": true,
+      "idea": "A snow globe you grab and shake",
+      "how": "Our St Nicholas page. The hero is a snow globe: the glass lags behind the cursor on a spring, snow lifts off the drift and settles again, and stars burst from the rim. Shaking it fills a magic meter that opens the next step.",
+      "tags": [
+        "Drag",
+        "Physics",
+        "Particles"
+      ]
+    },
+    {
+      "id": "raycast",
+      "name": "Raycast",
+      "kind": "Hero",
+      "url": "https://www.raycast.com",
+      "how": "The product is a keyboard tool, so the hero leans on keycaps. A physical object you already know how to touch invites the first interaction before any copy is read.",
+      "tags": [
+        "Hover",
+        "3D",
+        "Press"
+      ],
+      "idea": "A hero built from keys you want to press"
+    },
+    {
+      "id": "stripe",
+      "name": "Stripe",
+      "kind": "Hero",
+      "url": "https://stripe.com",
+      "how": "A slow, blurred colour field moves behind the hero. It never loops visibly, so the page feels alive without anything demanding attention.",
+      "tags": [
+        "WebGL",
+        "Background",
+        "Loop"
+      ],
+      "idea": "A mesh gradient that breathes"
+    },
+    {
+      "id": "spline",
+      "name": "Spline",
+      "kind": "Hero",
+      "url": "https://spline.design",
+      "idea": "A 3D object you can pick up and spin",
+      "how": "The hero object is not a picture of the product, it is something to handle. Dragging it and letting go with a flick is the first interaction, and it keeps spinning with your momentum.",
+      "tags": [
+        "3D",
+        "Drag",
+        "Inertia"
+      ]
+    },
     {
       "id": "quang",
       "name": "Quang Studio",
       "kind": "Landing",
       "url": "https://quang.studio",
-      "steal": "Stickers you drag onto matching outlines",
       "how": "Each capability is a physical sticker on a dashed grid. Dropping it on its outline is the interaction, so reading the list becomes a small game.",
       "tags": [
         "Drag and drop",
         "Snap",
         "Grid"
-      ]
+      ],
+      "idea": "Stickers you drag onto matching outlines"
     },
     {
       "id": "linear",
       "name": "Linear",
       "kind": "Landing",
       "url": "https://linear.app",
-      "steal": "Light that runs along a border",
       "how": "A thin highlight travels around card edges. One moving pixel of light does the work of a whole illustration.",
       "tags": [
         "Border",
         "Light",
         "Loop"
-      ]
+      ],
+      "idea": "Light that runs along a border"
     },
     {
       "id": "airpods",
       "name": "Apple AirPods Pro",
       "kind": "Landing",
       "url": "https://www.apple.com/airpods-pro/",
-      "steal": "A frame sequence scrubbed by scroll",
       "how": "The product turns as you scroll because scroll position picks the frame. Stop scrolling and the object stops with you.",
       "tags": [
         "Scroll",
         "Sequence",
         "Product"
-      ]
-    },
-    {
-      "id": "raycast",
-      "name": "Raycast",
-      "kind": "Landing",
-      "url": "https://www.raycast.com",
-      "steal": "A hero built from keys you want to press",
-      "how": "The product is a keyboard tool, so the hero leans on keycaps. A physical object you already know how to touch invites the first interaction before any copy is read.",
-      "tags": [
-        "Hover",
-        "3D",
-        "Press"
-      ]
+      ],
+      "idea": "A frame sequence scrubbed by scroll"
     },
     {
       "id": "family",
       "name": "Family",
       "kind": "Landing",
       "url": "https://family.co",
-      "steal": "A button that grows into the sheet it opens",
       "how": "Nothing cuts to a new screen. The control you pressed stretches into the panel, so you never lose track of where you are.",
       "tags": [
         "Morph",
         "Spring",
         "Click"
-      ]
+      ],
+      "idea": "A button that grows into the sheet it opens"
     },
     {
-      "id": "stripe",
-      "name": "Stripe",
+      "id": "gsap",
+      "name": "GSAP showcase",
       "kind": "Landing",
-      "url": "https://stripe.com",
-      "steal": "A mesh gradient that breathes",
-      "how": "A slow, blurred colour field moves behind the hero. It never loops visibly, so the page feels alive without anything demanding attention.",
+      "url": "https://gsap.com/showcase/",
+      "idea": "Split text with a staggered entrance",
+      "how": "Words are split into characters and each one arrives a beat after the last. The stagger is the whole effect, and it works on any headline.",
       "tags": [
-        "WebGL",
-        "Background",
-        "Loop"
+        "Text",
+        "Stagger",
+        "Scroll"
       ]
     },
     {
@@ -84,38 +124,77 @@
       "name": "Locomotive",
       "kind": "Landing",
       "url": "https://locomotive.ca",
-      "steal": "Layers that move at different speeds",
       "how": "Foreground, middle and background drift at different rates as you scroll or move the cursor, so a flat page gains depth.",
       "tags": [
         "Parallax",
         "Scroll",
         "Depth"
-      ]
+      ],
+      "idea": "Layers that move at different speeds"
     },
     {
       "id": "igloo",
       "name": "Igloo Inc",
       "kind": "Graphics",
       "url": "https://www.igloo.inc",
-      "steal": "A crystal object that turns with you",
       "how": "One rendered object carries the page. It rotates and catches light as you move, and the copy sits around it like museum captions.",
       "tags": [
         "3D",
         "Scroll",
         "Object"
-      ]
+      ],
+      "idea": "A crystal object that turns with you"
     },
     {
       "id": "lusion",
       "name": "Lusion",
       "kind": "Graphics",
       "url": "https://lusion.co",
-      "steal": "A 3D scene that answers the cursor",
       "how": "Objects lean, squash and scatter as the pointer passes. The cursor has weight in the scene instead of floating above it.",
       "tags": [
         "WebGL",
         "Cursor",
         "Physics"
+      ],
+      "idea": "A 3D scene that answers the cursor"
+    },
+    {
+      "id": "rive",
+      "name": "Rive",
+      "kind": "Graphics",
+      "url": "https://rive.app",
+      "idea": "Graphics that know which state they are in",
+      "how": "Characters and icons are state machines, not loops: they look at the cursor, react to a click and settle back. The graphic feels like it is paying attention.",
+      "tags": [
+        "State machine",
+        "Cursor",
+        "Character"
+      ]
+    },
+    {
+      "id": "unicorn",
+      "name": "Unicorn Studio",
+      "kind": "Graphics",
+      "url": "https://www.unicorn.studio",
+      "idea": "Shader effects with a printed texture",
+      "how": "Gradients rendered through a dither pattern read as print rather than screen, and the pattern ripples where the cursor passes.",
+      "tags": [
+        "WebGL",
+        "Dither",
+        "Cursor"
+      ]
+    },
+    {
+      "id": "codrops",
+      "name": "Codrops",
+      "kind": "Graphics",
+      "url": "https://tympanus.net/codrops/",
+      "idea": "Type that breaks apart and comes back",
+      "how": "Experimental text effects, each one explained step by step. Letters scatter away from the pointer and spring back into the word, so the headline becomes something to play with.",
+      "tags": [
+        "Text",
+        "Cursor",
+        "Spring"
       ]
     },
     {
@@ -123,13 +202,13 @@
       "name": "LottieFiles",
       "kind": "Graphics",
       "url": "https://lottiefiles.com",
-      "steal": "Vector animation as a drop-in asset",
       "how": "Icons and illustrations ship as small vector files that play anywhere. Good for the moments code would overcomplicate.",
       "tags": [
         "Vector",
         "Icons",
         "Loop"
-      ]
+      ],
+      "idea": "Vector animation as a drop-in asset"
     }
   ],
   "skills": [

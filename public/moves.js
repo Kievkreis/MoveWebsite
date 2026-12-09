@@ -250,7 +250,7 @@ globeHTML(),
 (el, MS) => snowGlobe(el.querySelector(".globe"), MS));
 
 function globeHTML() {
-  return `<div class="globe" tabindex="0" role="button" aria-label="Snow globe. Drag it to shake it, or press Enter."><div class="g-in"><div class="g-base"><span>moveset</span></div><div class="g-ball"><div class="g-scene"><i class="g-card"></i><i class="g-card"></i><i class="g-card"></i></div><canvas aria-hidden="true"></canvas><i class="g-shine"></i></div></div></div>`;
+  return `<div class="globe" tabindex="0" role="button" aria-label="Snow globe. Drag it to shake it, or press Enter."><div class="g-in"><div class="g-base"></div><div class="g-ball"><div class="g-scene"><i class="g-card"></i><i class="g-card"></i><i class="g-card"></i></div><canvas aria-hidden="true"></canvas><i class="g-shine"></i></div></div></div>`;
 }
 /* The glass is a spring that follows a softened drag offset. Its change in velocity kicks the snow:
    flakes resting on the drift lift off, float on a little turbulence, and land again on the mound. */
@@ -354,7 +354,7 @@ M({"id":"confetti-pop","name":"Confetti pop","cat":"seasonal","feel":"spring","o
 function moveCell(m, n = 0) {
   const cat = (CATS.find(c => c[0] === m.cat) || [, m.cat])[1], on = { hover: "Hover", click: "Click", scroll: "Scroll", loop: "Always on" }[m.on];
   const c = document.createElement("article"); c.className = "cell in"; c.style.setProperty("--n", n); c.dataset.id = m.id; c.dataset.cat = m.cat;
-  c.innerHTML = `${m.by === "Studio" ? '<span class="by">Studio</span>' : ""}<div class="st">${m.html}</div><div class="cap"><b>${m.name}</b><small>${cat} · ${on}</small><button type="button" data-code="${m.id}">Code</button></div>`;
+  c.innerHTML = `<div class="st">${m.html}</div><div class="cap"><b>${m.name}</b><small>${cat} · ${on}</small><button type="button" data-code="${m.id}">Code</button></div>`;
   m.init(c.querySelector(".st"), MS);
   return c;
 }

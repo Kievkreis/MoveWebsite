@@ -138,7 +138,7 @@ const MS = (() => {
     if (ft) {
       ft.className = "ft";
       ft.innerHTML = `<div class="wrap"><div class="ft-grid">
-        <p>A studio deck of moves worth stealing. Open to the team now, to everyone later.</p>
+        <p>A studio deck of moves that inspire. Open to the team now, to everyone later.</p>
         <div class="ft-col"><b>Library</b><a href="/motion">Motion</a><a href="/landings">Landings &amp; graphics</a></div>
         <div class="ft-col"><b>For agents</b><a href="/skills">Skills</a><a href="/mcp">MCP</a></div>
         <a class="btn ghost ft-top" href="#top" id="totop"><span class="roll" data-roll>Back to top</span></a></div>

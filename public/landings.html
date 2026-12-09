@@ -5,15 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script>try{document.documentElement.dataset.theme=localStorage.ms_theme||"dark"}catch(e){document.documentElement.dataset.theme="dark"}</script>
 <link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="/moves.css">
 <title>Landings & graphics — Moveset</title>
-<meta name="description" content="Sites worth taking apart, each with the one trick to steal and a live sketch of how it works.">
+<meta name="description" content="Heroes, landings and graphics worth taking apart, each with the idea behind it and a live sketch.">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#09090A">
 <meta property="og:site_name" content="Moveset">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Landings & graphics — Moveset">
-<meta property="og:description" content="Sites worth taking apart, each with the one trick to steal and a live sketch of how it works.">
+<meta property="og:description" content="Heroes, landings and graphics worth taking apart, each with the idea behind it and a live sketch.">
 <meta property="og:image" content="https://moveset-eta.vercel.app/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -31,7 +32,7 @@
 .site p{grid-column:1/-1;color:var(--mut);max-width:58ch}
 .site ul{grid-column:1/-1;list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0;padding:0}
 .site li{font-size:13px;padding:5px 11px;border-radius:999px;box-shadow:inset 0 0 0 1px var(--rule)}
-.site .lab{position:absolute;left:12px;bottom:10px;font-size:12px;color:var(--mut);pointer-events:none}
+.site .lab{position:absolute;left:10px;bottom:10px;z-index:4;font-size:12px;color:var(--mut);pointer-events:none;background:var(--bg);padding:4px 9px;border-radius:999px}
 @media(max-width:860px){.lg{grid-template-columns:minmax(0,1fr)}}
 /* sketches */
 .k-zone{position:absolute;right:16%;top:50%;width:150px;height:92px;margin-top:-46px;border-radius:14px;border:1.5px dashed var(--mut);display:grid;place-items:center;color:var(--mut);font-size:13px;transition:border-color .3s,color .3s}
@@ -60,6 +61,26 @@
 .k-par i:nth-child(1){width:46%;aspect-ratio:1;left:8%;top:18%;background:var(--rule)}
 .k-par i:nth-child(2){width:26%;aspect-ratio:1;right:16%;top:12%;background:var(--holo)}
 .k-par i:nth-child(3){width:18%;aspect-ratio:1;left:42%;bottom:14%;background:var(--acc)}
+.site .stu{font-size:13px;color:var(--mut);padding:8px 14px;border-radius:999px;box-shadow:inset 0 0 0 1px var(--rule)}
+.k-g .globe{--gs:clamp(150px,15vw,200px)}
+.k-cube{width:110px;height:110px;position:relative;transform-style:preserve-3d;cursor:grab;touch-action:none}
+.k-cube:active{cursor:grabbing}
+.k-cube i{position:absolute;inset:0;border-radius:14px;box-shadow:inset 0 0 0 1.5px rgb(0 0 0/.15)}
+.k-cube i:nth-child(1){transform:translateZ(55px);background:var(--holo);background-size:300% 300%}
+.k-cube i:nth-child(2){transform:rotateY(180deg) translateZ(55px);background:var(--acc)}
+.k-cube i:nth-child(3){transform:rotateY(90deg) translateZ(55px);background:var(--ink)}
+.k-cube i:nth-child(4){transform:rotateY(-90deg) translateZ(55px);background:var(--holo);background-size:300% 300%;background-position:100% 0}
+.k-cube i:nth-child(5){transform:rotateX(90deg) translateZ(55px);background:var(--mut)}
+.k-cube i:nth-child(6){transform:rotateX(-90deg) translateZ(55px);background:var(--acc)}
+.k-eyes{display:flex;gap:18px;cursor:pointer}
+.k-eyes b{position:relative;width:78px;height:78px;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 3px #0B0B0C;overflow:hidden}
+.k-eyes b i{position:absolute;left:50%;top:50%;width:30px;height:30px;margin:-15px;border-radius:50%;background:#0B0B0C}
+.k-eyes b i::after{content:"";position:absolute;left:6px;top:6px;width:8px;height:8px;border-radius:50%;background:#fff}
+.k-dith{position:absolute;inset:0;width:100%;height:100%}
+.k-sc{display:flex;font-size:clamp(40px,4.6vw,64px);font-weight:680;letter-spacing:-.04em}
+.k-sc i{font-style:normal;display:inline-block;will-change:transform}
+.k-split{font-size:clamp(28px,3vw,42px);font-weight:620;letter-spacing:-.03em;line-height:1.1;text-align:center;cursor:pointer}
+.k-split i{font-style:normal;display:inline-block;white-space:pre;will-change:transform}
 .k-blob{width:120px;height:120px;border-radius:50%;background:var(--holo);will-change:transform;pointer-events:none}
 .k-vec{width:120px;height:120px}
 .k-vec path{fill:none;stroke:var(--ink);stroke-width:5;stroke-linecap:round;stroke-dasharray:300;animation:kv 3s var(--ease) infinite alternate}
@@ -73,21 +94,49 @@
 <main>
 <section class="ph"><div class="wrap">
  <h1>Landings &amp; graphics</h1>
- <p>Sites worth taking apart. For each one: the single trick to steal, why it works, and a live sketch of the idea you can play with before you open the real thing.</p>
+ <p>Heroes, landings and graphics worth taking apart. For each one: the idea, why it works, and a live sketch you can play with before you open the real thing.</p>
 </div></section>
 <div class="wrap">
- <div class="tabs" id="tabs" role="group" aria-label="Kind"><span class="pill"></span><button type="button" data-k="all" aria-pressed="true">All</button><button type="button" data-k="Landing" aria-pressed="false">Landings</button><button type="button" data-k="Graphics" aria-pressed="false">Graphics</button></div>
+ <div class="tabs" id="tabs" role="group" aria-label="Kind"><span class="pill"></span><button type="button" data-k="all" aria-pressed="true">All</button><button type="button" data-k="Hero" aria-pressed="false">Heroes</button><button type="button" data-k="Landing" aria-pressed="false">Landings</button><button type="button" data-k="Graphics" aria-pressed="false">Graphics</button></div>
  <div class="lg" id="lg"></div>
  <p class="mut" style="font-size:13px;margin-top:14px">A provisional pick. Sketches are our own reconstructions of the idea, not the sites' code.</p>
 </div>
 </main>
 <footer id="foot"></footer>
 <script src="/site.js"></script>
+<script src="/moves.js"></script>
 <script>
 {
-const { S, tune, step, clamp, add, $, $$, esc, reduce } = MS;
+const { S, tune, step, clamp, add, after, $, $$, esc, reduce } = MS;
 /* One live sketch per site: [markup, behaviour, label]. */
 const SK = {
+  "st-nicholas": [`<div class="k-g">${globeHTML()}</div>`, st => snowGlobe(st.querySelector(".globe"), MS), "Grab the globe and shake it"],
+  spline: [`<div style="perspective:700px"><div class="k-cube"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>`, st => { const cb = $(".k-cube", st); let rx = -18, ry = 28, drag = null, vx = 0, vy = 18;
+    cb.addEventListener("pointerdown", e => { drag = { x: e.clientX, y: e.clientY }; cb.setPointerCapture(e.pointerId); vx = vy = 0; });
+    cb.addEventListener("pointermove", e => { if (!drag) return; const dx = e.clientX - drag.x, dy = e.clientY - drag.y; drag = { x: e.clientX, y: e.clientY }; ry += dx * .6; rx -= dy * .6; vy = dx * 36; vx = -dy * 36; });
+    const up = () => { drag = null; }; cb.addEventListener("pointerup", up); cb.addEventListener("pointercancel", up);
+    add({ frame(dt) { if (drag) return; ry += vy * dt; rx += vx * dt; const k = Math.exp(-dt * 1.6); vy = vy * k + (reduce ? 0 : 18) * (1 - k); vx *= k; }, render() { cb.style.transform = `rotateX(${rx.toFixed(1)}deg) rotateY(${ry.toFixed(1)}deg)`; } }); }, "Drag the cube and flick it"],
+  rive: [`<div class="k-eyes"><b><i></i></b><b><i></i></b></div>`, st => { const eyes = $$(".k-eyes b", st).map(e => ({ e, p: $("i", e), x: S(0, 260, 18), y: S(0, 260, 18) })), B = S(1, 600, 22); let t = 0;
+    st.addEventListener("pointermove", ev => eyes.forEach(o => { const r = o.e.getBoundingClientRect(), dx = ev.clientX - r.left - r.width / 2, dy = ev.clientY - r.top - r.height / 2, d = Math.hypot(dx, dy) || 1, m = Math.min(18, d * .15); o.x.t = dx / d * m; o.y.t = dy / d * m; }));
+    st.addEventListener("pointerleave", () => eyes.forEach(o => { o.x.t = o.y.t = 0; }));
+    const blink = () => { B.t = .05; after(.12, () => { B.t = 1; }); };
+    st.addEventListener("click", () => { blink(); eyes.forEach(o => { o.x.v += (Math.random() - .5) * 600; }); });
+    add({ frame(dt) { eyes.forEach(o => { step(o.x, dt); step(o.y, dt); }); step(B, dt); if (!reduce && (t += dt) > 3.4) { t = 0; blink(); } }, render() { eyes.forEach(o => { o.p.style.transform = `translate(${o.x.x.toFixed(1)}px,${o.y.x.toFixed(1)}px)`; o.e.style.transform = `scaleY(${clamp(B.x, .05, 1.1).toFixed(3)})`; }); } }); }, "The eyes follow you. Click to make them blink"],
+  unicorn: [`<canvas class="k-dith" aria-hidden="true"></canvas>`, st => { const cv = $("canvas", st), o = MS.fit(cv), M = [[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13, 5]], R = S(0, 120, 16); let mx = -1e3, my = -1e3, t = 0, vis = false;
+    new IntersectionObserver(es => { vis = es[0].isIntersecting; }).observe(st);
+    st.addEventListener("pointermove", e => { const r = st.getBoundingClientRect(); mx = e.clientX - r.left; my = e.clientY - r.top; R.t = 1; });
+    st.addEventListener("pointerleave", () => { R.t = 0; });
+    add({ frame(dt) { if (!reduce) t += dt; step(R, dt); }, render() { if (!vis) return; const c = o.c, P = 6, dark = document.documentElement.dataset.theme !== "light"; c.clearRect(0, 0, o.W, o.H); c.fillStyle = dark ? "#D7FF3F" : "#5232F0";
+      for (let y = 0; y < o.H; y += P) for (let x = 0; x < o.W; x += P) { const d = Math.hypot(x - mx, y - my), w = Math.sin(d * .06 - t * 6) * .5 * Math.max(0, 1 - d / 220) * R.x;
+        const v = .5 + .45 * Math.sin(x / o.W * 3 + t * .6) * Math.cos(y / o.H * 2.4 - t * .4) + w; if (v > (M[(y / P) % 4][(x / P) % 4] + .5) / 16) c.fillRect(x, y, P - 1, P - 1); } } }); }, "Move the cursor to ripple the dither"],
+  codrops: [`<div class="k-sc">${[..."Scatter"].map(c => `<i>${c}</i>`).join("")}</div>`, st => { const ls = $$(".k-sc i", st).map(e => ({ e, x: S(0, 140, 9), y: S(0, 140, 9), r: S(0, 120, 8) }));
+    st.addEventListener("pointermove", ev => ls.forEach(o => { const b = o.e.getBoundingClientRect(), dx = b.left + b.width / 2 - ev.clientX, dy = b.top + b.height / 2 - ev.clientY, d = Math.hypot(dx, dy) || 1, f = Math.max(0, 1 - d / 120); o.x.t = dx / d * f * 70; o.y.t = dy / d * f * 70; o.r.t = dx / d * f * 40; }));
+    st.addEventListener("pointerleave", () => ls.forEach(o => { o.x.t = o.y.t = o.r.t = 0; }));
+    add({ frame(dt) { ls.forEach(o => { step(o.x, dt); step(o.y, dt); step(o.r, dt); }); }, render() { ls.forEach(o => o.e.style.transform = `translate(${o.x.x.toFixed(1)}px,${o.y.x.toFixed(1)}px) rotate(${o.r.x.toFixed(1)}deg)`); } }); }, "Push the letters with the cursor"],
+  gsap: [`<div class="k-split">${[..."Split, stagger,\nland softly."].map(c => c === "\n" ? "<br>" : `<i>${c}</i>`).join("")}</div>`, st => { const ls = $$(".k-split i", st).map(e => ({ e, y: S(0, 320, 16), o: S(1, 320, 26) }));
+    const play = () => ls.forEach((l, i) => { l.y.x = 44; l.y.v = 0; l.y.t = 44; l.o.x = l.o.t = 0; after(reduce ? 0 : .05 + i * .028, () => { l.y.t = 0; l.o.t = 1; }); });
+    st.addEventListener("click", play); new IntersectionObserver((es, ob) => { if (es[0].isIntersecting) { play(); ob.disconnect(); } }, { threshold: .5 }).observe(st);
+    add({ frame(dt) { ls.forEach(l => { step(l.y, dt); step(l.o, dt); }); }, render() { ls.forEach(l => { l.e.style.transform = `translateY(${l.y.x.toFixed(1)}px)`; l.e.style.opacity = clamp(l.o.x, 0, 1).toFixed(3); }); } }); }, "Click to play the entrance again"],
   quang: [`<div class="k-zone">Drop it here</div><div class="k-st holo">Motion</div>`, st => {
     const z = $(".k-zone", st), s = $(".k-st", st), X = S(40, 260, 18), Y = S(40, 260, 18), R = S(-8, 200, 12); let drag = false, sx, sy, ox, oy, home = { x: 40, y: 40 };
     const place = () => { home = { x: st.clientWidth * .12, y: st.clientHeight / 2 - 46 }; if (!drag && !z.classList.contains("on")) { X.t = home.x; Y.t = home.y; } }; new ResizeObserver(place).observe(st);
@@ -130,7 +179,7 @@ const SK = {
 const lg = $("#lg"); let items = [];
 fetch("/library.json").then(r => r.json()).then(d => {
   items = d.landings;
-  lg.innerHTML = items.map(s => `<article class="site" data-k="${esc(s.kind)}"><div class="st" data-s="${esc(s.id)}"></div><div class="tx"><span class="k">${esc(s.kind)}</span><h2>${esc(s.name)}</h2><a class="btn ghost go" href="${esc(s.url)}" target="_blank" rel="noopener"><span class="roll" data-roll>Visit the site</span></a><h3>Steal this: ${esc(s.steal)}</h3><p>${esc(s.how)}</p><ul>${s.tags.map(t => `<li>${esc(t)}</li>`).join("")}</ul></div></article>`).join("");
+  lg.innerHTML = items.map(s => `<article class="site" data-k="${esc(s.kind)}"><div class="st" data-s="${esc(s.id)}"></div><div class="tx"><span class="k">${esc(s.kind)}</span><h2>${esc(s.name)}</h2>${s.url ? `<a class="btn ghost go" href="${esc(s.url)}" target="_blank" rel="noopener"><span class="roll" data-roll>Visit the site</span></a>` : `<span class="go stu">Studio project</span>`}<h3>The idea: ${esc(s.idea)}</h3><p>${esc(s.how)}</p><ul>${s.tags.map(t => `<li>${esc(t)}</li>`).join("")}</ul></div></article>`).join("");
   $$(".st", lg).forEach(st => { const k = SK[st.dataset.s]; if (!k) return; st.innerHTML = k[0] + `<span class="lab">${k[2]}</span>`; k[1](st); });
   MS.roll(lg);
 }).catch(() => { lg.innerHTML = `<p style="padding:40px" class="mut">The list didn't load. Refresh to try again.</p>`; });

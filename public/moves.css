@@ -64,9 +64,7 @@
 .g-card:nth-child(3){transform:translateX(50%) rotate(15deg);background-position:90% 40%}
 .g-ball canvas{position:absolute;inset:0;width:100%;height:100%;z-index:2}
 .g-shine{position:absolute;z-index:3;left:15%;top:9%;width:36%;height:20%;border-radius:50%;background:radial-gradient(closest-side,rgb(255 255 255/.55),transparent);transform:rotate(-30deg);pointer-events:none}
-.g-base{position:absolute;left:9%;right:9%;top:calc(var(--gs) * .84);height:calc(var(--gs) * .32);border-radius:18% 18% 26% 26% / 30% 30% 46% 46%;background:linear-gradient(#2a2a32,#0c0c10 70%);box-shadow:inset 0 2px 0 rgb(255 255 255/.16),0 18px 28px -14px rgb(0 0 0/.75);display:grid;place-items:end center;padding-bottom:calc(var(--gs) * .07)}
-.g-base::before{content:"";position:absolute;left:6%;right:6%;top:42%;height:3px;border-radius:2px;background:var(--holo)}
-.g-base span{font:620 calc(var(--gs) * .075)/1 Geist,sans-serif;letter-spacing:-.04em;color:#F3F2EC}
+.g-base{position:absolute;left:10%;right:10%;top:calc(var(--gs) * .84);height:calc(var(--gs) * .3);border-radius:16% 16% 24% 24% / 28% 28% 44% 44%;background:linear-gradient(180deg,#3a3a44 0%,#1b1b21 38%,#0c0c10 100%);box-shadow:inset 0 2px 0 rgb(255 255 255/.18),inset 0 -6px 12px rgb(0 0 0/.5),0 18px 28px -14px rgb(0 0 0/.75)}
 .globe:focus-visible{outline:2px solid var(--hi)}
 /* garland (studio, St Nicholas site) */
 .d-gar{position:absolute;left:0;right:0;top:22%;height:40px}

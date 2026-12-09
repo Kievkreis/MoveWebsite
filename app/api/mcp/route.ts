@@ -75,7 +75,7 @@ const handler = createMcpHandler(
 
     server.registerTool(
       "list_landings",
-      { title: "List landings and graphics", description: "Landing pages and graphics worth studying, with the technique each one runs on.", inputSchema: z.object({ kind: z.enum(["Landing", "Graphics"]).optional() }) },
+      { title: "List landings and graphics", description: "Heroes, landing pages and graphics worth studying, with the idea each one runs on.", inputSchema: z.object({ kind: z.enum(["Hero", "Landing", "Graphics"]).optional() }) },
       async ({ kind }) => text(library.landings.filter((l) => !kind || l.kind === kind)),
     );
 
