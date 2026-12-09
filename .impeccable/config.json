@@ -1,0 +1,20 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "geist",
+        "createdAt": "2026-12-09T15:46:36.807Z",
+        "reason": "brief: the project's stack summary specifies the Geist font"
+      },
+      {
+        "rule": "overused-font",
+        "value": "geist mono",
+        "createdAt": "2026-12-09T15:46:36.820Z",
+        "reason": "brief: Geist family specified; mono is used only for code, config and queries"
+      }
+    ]
+  }
+}
