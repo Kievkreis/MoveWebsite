@@ -13,6 +13,7 @@ The name is a working title.
 - `app/api/mcp/route.ts` — the MCP endpoint (`/api/mcp`, Streamable HTTP, built on `mcp-handler`). Tools: `find_moves`, `get_move`, `list_sets`, `list_landings`, `recommend_skill`.
 - `studio/hospital/` — the studio's original motion components from Hospital.com.
 - The Christmas set (snow globe, garland, peppermint switch, star trail) is ported from the studio's St Nicholas site. The peppermint stripes and swirl are adapted from Jon Kantner's Peppermint Range Slider (codepen.io/jkantner/details/yLqydxv).
+- `public/wireframes.html` (served at `/skills/wireframes`) — the wireframe skill with three example pages built to its rules; `public/skills/sigma-wireframes.skill` is the downloadable skill.
 - `public/og.png`, `favicon.svg`, `logo.svg`, `icon-*.png`, `apple-touch-icon.png` — share image and logo files.
 - `PRODUCT.md` — product context for design work.
 

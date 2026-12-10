@@ -127,7 +127,7 @@ const MS = (() => {
       top.className = "top";
       top.innerHTML = `<div class="wrap">
         <a class="logo" href="/" aria-label="Moveset home"><svg width="36" height="30" viewBox="0 -2 36 30" aria-hidden="true" style="overflow:visible"><path d="M3 23 Q9 -17 15 23 Q20 -2 25 23" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><circle class="lm-ball" r="3.6"/></svg>moveset</a>
-        <nav class="tabs navtabs" aria-label="Sections"><span class="pill"></span>${NAV.map(([h, l]) => `<a href="${h}"${here === h ? ' aria-current="page"' : ""}>${l}</a>`).join("")}</nav>
+        <nav class="tabs navtabs" aria-label="Sections"><span class="pill"></span>${NAV.map(([h, l]) => `<a href="${h}"${here === h || here.startsWith(h + "/") ? ' aria-current="page"' : ""}>${l}</a>`).join("")}</nav>
         <div class="end"><button class="sw" id="theme" role="switch" aria-label="Light theme"><i></i></button>
         <a class="btn acc" href="/mcp"><span class="roll" data-roll>Connect agent</span></a></div></div>`;
       rubber($(".navtabs", top), { hover: true });
@@ -174,8 +174,8 @@ const MS = (() => {
     const hs = $$("main h1, main h2").filter(h => !h.closest("#hero,.cell,.site,.agent-ui") && !h.children.length);
     hs.forEach(h => { const words = h.textContent.trim().split(/\s+/); h.setAttribute("aria-label", h.textContent.trim()); h.classList.add("rv");
       h.innerHTML = words.map((w, i) => `<span class="w" aria-hidden="true"><span style="--i:${i}">${esc(w)}</span></span>`).join(" "); });
-    if (reduce) hs.forEach(h => h.classList.add("in"));
-    else { const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } }), { threshold: .2 }); hs.forEach(h => io.observe(h)); }
+    if (reduce) hs.forEach(h => h.classList.add("rv-in"));
+    else { const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add("rv-in"); io.unobserve(en.target); } }), { threshold: .2 }); hs.forEach(h => io.observe(h)); }
   }
 
   /* Footer wordmark: every letter is a body on four springs. The cursor shoves them, a drag carries one away,

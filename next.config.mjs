@@ -5,7 +5,7 @@ const nextConfig = {
   outputFileTracingIncludes: { "/api/mcp": ["./public/moves.js", "./public/moves.css", "./public/site.js"] },
   // Pages are static HTML in public/ for now.
   async rewrites() {
-    return { beforeFiles: [{ source: "/", destination: "/home.html" }, ...pages.map((p) => ({ source: `/${p}`, destination: `/${p}.html` }))] };
+    return { beforeFiles: [{ source: "/", destination: "/home.html" }, { source: "/skills/wireframes", destination: "/wireframes.html" }, ...pages.map((p) => ({ source: `/${p}`, destination: `/${p}.html` }))] };
   },
 };
 export default nextConfig;

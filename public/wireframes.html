@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{document.documentElement.dataset.theme=localStorage.ms_theme||"dark"}catch(e){document.documentElement.dataset.theme="dark"}</script>
+<link rel="stylesheet" href="/site.css">
+<title>Wireframes — Moveset</title>
+<meta name="description" content="The studio's wireframe skill: editorial wireframes with bold type, rounded section cards and grey shapes. Live example pages, the style system and how to use it with Claude.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#09090A">
+<meta property="og:site_name" content="Moveset">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Wireframes — Moveset">
+<meta property="og:description" content="The studio's wireframe skill: editorial wireframes with bold type, rounded section cards and grey shapes. Live example pages, the style system and how to use it with Claude.">
+<meta property="og:image" content="https://moveset-eta.vercel.app/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://moveset-eta.vercel.app/og.png">
+<style>
+.crumb{display:flex;gap:8px;font-size:14px;color:var(--mut);margin-bottom:18px;grid-column:1/-1}
+.crumb a:hover{color:var(--ink)}
+/* viewer */
+.vw{display:grid;grid-template-columns:260px minmax(0,1fr);gap:24px;align-items:start}
+.side{position:sticky;top:88px;display:flex;flex-direction:column;gap:22px}
+.side h3{font-size:13px;font-weight:400;color:var(--mut);letter-spacing:0;margin-bottom:10px}
+.pages{--pill:var(--ink);flex-direction:column;align-items:stretch;gap:2px}
+.pages button{justify-content:space-between;height:48px;border-radius:14px!important}
+.pages button small{font-size:12px;opacity:.7}
+.pages .pill{border-radius:14px!important}
+.sl{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.sl button{width:100%;display:flex;gap:10px;align-items:baseline;text-align:left;padding:8px 10px;border:0;background:none;border-radius:10px;cursor:pointer;font-size:14px;color:var(--mut);transition:background .25s,color .25s}
+.sl button:hover,.sl button.on{background:var(--cell);color:var(--ink)}
+.sl button i{font-style:normal;font:500 12px "Geist Mono",monospace;width:22px;flex:none}
+.sl button em{font-style:normal;margin-left:auto;font-size:12px;opacity:.7;white-space:nowrap}
+.opts{display:flex;flex-direction:column;gap:12px}
+.opt{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:14px}
+.stage{position:relative;border-radius:22px;background:var(--cell);box-shadow:inset 0 0 0 1px var(--rule);padding:clamp(12px,2vw,28px);overflow:hidden}
+.stage-h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px;font-size:13px;color:var(--mut)}
+.stage-h b{color:var(--ink);font-weight:520;font-size:15px}
+.zoom{--pill:var(--ink);padding:4px;border-radius:999px;box-shadow:inset 0 0 0 1px var(--rule)}
+.zoom button{height:34px;font-size:13px}
+.sc{position:relative;overflow:hidden;border-radius:12px;box-shadow:0 30px 60px -36px rgb(0 0 0/.6);transition:height .5s var(--ease)}
+.sc.real{overflow-x:auto}
+.sc .wf{position:absolute;left:0;top:0;transform-origin:0 0}
+.sc.real .wf{position:relative}
+.pat{position:fixed;left:0;top:0;z-index:70;pointer-events:none;padding:6px 12px;border-radius:999px;background:var(--ink);color:var(--bg);font-size:13px;font-weight:500;white-space:nowrap;opacity:0;will-change:transform}
+@media(max-width:1000px){.vw{grid-template-columns:minmax(0,1fr)}.side{position:static;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}}
+/* system */
+.sys{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px}
+.sys .bx{border-radius:20px;box-shadow:inset 0 0 0 1px var(--rule);padding:26px}
+.sys .ty{grid-column:1/8}.sys .shp{grid-column:8/13}.sys .tk{grid-column:1/7}.sys .ct{grid-column:7/13}
+.sys h3{margin-bottom:18px}
+.tyr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;align-items:baseline;padding:12px 0;border-top:1px solid var(--rule)}
+.tyr small{color:var(--mut);font-size:12px;white-space:nowrap}
+.shps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.shps div{display:flex;flex-direction:column;gap:8px;font-size:13px;color:var(--mut)}
+.shps i{display:block;height:90px;background:#D6D6D3;transition:transform .6s var(--spring)}
+:root[data-theme=dark] .shps i{background:#2A2A28}
+.shps div:hover i{transform:scale(1.06) rotate(-3deg)}
+.tkr{display:flex;align-items:center;gap:12px;padding:9px 0;border-top:1px solid var(--rule);font-size:14px}
+.tkr i{width:28px;height:28px;border-radius:8px;flex:none;box-shadow:inset 0 0 0 1px var(--rule)}
+.tkr code{margin-left:auto;color:var(--mut);font-size:13px}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+@media(max-width:900px){.sys .ty,.sys .shp,.sys .tk,.sys .ct{grid-column:1/-1}}
+.use{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px}
+.use>h2{grid-column:1/6}.use>div{grid-column:6/13;display:flex;flex-direction:column;gap:14px}
+.say button{width:100%;text-align:left;padding:14px 16px;border-radius:14px;border:0;background:var(--cell);cursor:pointer;font-size:16px;display:flex;justify-content:space-between;gap:12px;transition:transform .5s var(--spring);margin-bottom:8px}
+.say button:hover{transform:translateX(6px)}
+.say small{color:var(--mut);flex:none}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+@media(max-width:900px){.use>h2,.use>div{grid-column:1/-1}}
+
+/* ---------- the wireframe style (tokens from the sigma-wireframes skill) ---------- */
+.wf{--ink:#0A0A0A;--bgc:#fff;--card:transparent;--f1:#F0F0EE;--f2:#E4E4E2;--ph:#D6D6D3;--hl:rgb(10 10 10/.14);--fl:rgb(10 10 10/.25);--acc:#5232F0;
+  width:1440px;background:var(--bgc);color:var(--ink);padding:16px;display:flex;flex-direction:column;gap:16px;font-family:Geist,system-ui,sans-serif;font-size:15px;line-height:22px;-webkit-font-smoothing:antialiased;text-align:left}
+.wf.dk{--ink:#fff;--bgc:#0A0A0A;--card:#141414;--f1:#1C1C1B;--f2:#1C1C1B;--ph:#2A2A28;--hl:rgb(255 255 255/.1);--fl:rgb(255 255 255/.25)}
+.wf.ink{--acc:var(--ink)}
+.wf *{box-sizing:border-box}
+.wf .hd{display:flex;align-items:center;gap:28px;padding:14px 24px}
+.wf .hd .lg{font-size:20px;font-weight:600;letter-spacing:-.04em;display:flex;align-items:center;gap:8px}
+.wf .hd .lg i{width:22px;height:22px;border-radius:50%;background:var(--ph)}
+.wf .hd nav{display:flex;gap:6px;margin-left:auto}
+.wf .c{position:relative;border-radius:24px;background:var(--card);box-shadow:inset 0 0 0 1px var(--hl);padding:64px;transition:box-shadow .3s}
+.wf .c.hero{padding:56px 56px 40px}
+.wf .c.big{padding:96px 64px}
+.wf .c.f1{background:var(--f1);box-shadow:none}
+.wf .c.f2{background:var(--f2);box-shadow:none}
+.wf .c.hov{box-shadow:inset 0 0 0 2px var(--acc)!important}
+.wf .tag{display:flex;align-items:center;gap:10px;font-size:12px;line-height:17px;margin-bottom:40px}
+.wf .tag span{opacity:.5;white-space:pre}
+.wf .tag i{width:8px;height:8px;background:var(--acc)}
+.wf.notags .tag{display:none}
+.wf .ph{background:var(--ph);display:grid;place-items:center;text-align:center;font-size:12px;line-height:17px;padding:12px;color:var(--ink)}
+.wf .ph span{opacity:.5;max-width:30ch}
+.wf .pl{border-radius:999px}.wf .ci{border-radius:50%}.wf .rr{border-radius:16px}
+.wf .d{font-size:150px;line-height:.88;font-weight:500;letter-spacing:-.05em}
+.wf .dl{font-size:120px;line-height:110px;font-weight:300;letter-spacing:-.05em}
+.wf .h{font-size:64px;line-height:66px;font-weight:300;letter-spacing:-.04em}
+.wf .s{font-size:40px;line-height:46px;font-weight:300;letter-spacing:-.03em}
+.wf .sh{font-size:28px;line-height:32px;font-weight:500;letter-spacing:-.02em}
+.wf .sl2{font-size:21px;line-height:28px;font-weight:300;letter-spacing:-.015em}
+.wf .ld{font-size:18px;line-height:28px}
+.wf .m{font-size:13px;line-height:18px}
+.wf .o6{opacity:.6}.wf .o5{opacity:.5}.wf .t2{opacity:.4}
+.wf .bt{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:12px 20px;font-size:14px;line-height:20px;font-weight:500;background:var(--ink);color:var(--bgc);white-space:nowrap}
+.wf .bt.sec{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--fl)}
+.wf .bt svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.wf .ch{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:10px 16px;font-size:13px;line-height:18px;box-shadow:inset 0 0 0 1px var(--hl);white-space:nowrap}
+.wf .ch.on{background:var(--ink);color:var(--bgc);box-shadow:none}
+.wf .ch svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:2}
+.wf .srch{display:flex;align-items:center;gap:10px;border-radius:999px;padding:10px 18px;background:var(--f1);font-size:13px;width:280px}
+.wf .srch span{opacity:.5}
+.wf .fx{display:flex}.wf .col{display:flex;flex-direction:column}
+.wf .hr{border-top:1px solid var(--hl)}
+.wf .dash{width:14px;height:2px;background:var(--acc);display:inline-block;vertical-align:middle;margin-right:12px}
+.wf .fld{border-bottom:1px solid var(--fl);padding:0 0 14px;font-size:13px;line-height:18px}
+.wf .fld span{opacity:.6}
+.wf .num{font-size:96px;line-height:.9;font-weight:300;letter-spacing:-.05em}
+.wf .wm{font-size:300px;line-height:.8;font-weight:500;letter-spacing:-.06em;margin-top:56px}
+</style>
+</head>
+<body id="top">
+<header id="nav"></header>
+<main>
+<section class="ph"><div class="wrap">
+ <nav class="crumb" aria-label="Breadcrumb"><a href="/skills">Skills</a><span aria-hidden="true">/</span><span>Wireframes</span></nav>
+ <h1>Wireframes</h1>
+ <p>A studio skill that makes Claude draw wireframes the client can already feel: real type at a strong scale, rounded section cards and grey shapes where media will go. Below are three pages drawn to its rules.</p>
+</div></section>
+
+<section class="wrap">
+ <div class="vw">
+  <aside class="side">
+   <div><h3>Pages</h3><div class="tabs pages" id="pages" role="group" aria-label="Example page"><span class="pill"></span></div></div>
+   <div><h3 id="sl-h">Sections</h3><ul class="sl" id="sl"></ul></div>
+   <div class="opts"><h3>Options from the skill</h3>
+    <label class="opt">Section tags<button class="sw" id="o-tags" role="switch" aria-label="Section tags"><i></i></button></label>
+    <label class="opt">Dark mode<button class="sw" id="o-dark" role="switch" aria-label="Dark mode"><i></i></button></label>
+    <label class="opt">Accent colour<button class="sw" id="o-acc" role="switch" aria-label="Accent colour"><i></i></button></label>
+   </div>
+  </aside>
+  <div class="stage">
+   <div class="stage-h"><span><b id="st-t"></b> · <span id="st-n"></span></span><div class="tabs zoom" id="zoom" role="group" aria-label="Zoom"><span class="pill"></span><button type="button" aria-pressed="true" data-z="fit">Fit</button><button type="button" aria-pressed="false" data-z="real">100%</button></div></div>
+   <div class="sc" id="sc"></div>
+   <p class="mut" style="font-size:13px;margin-top:12px">Example wireframes of this site, Moveset. Placeholder copy; the numbers come from the live library. Hover a section to see its pattern.</p>
+  </div>
+ </div>
+</section>
+<div class="pat" id="pat" aria-hidden="true"></div>
+
+<section class="sec"><div class="wrap">
+ <div class="sec-h"><h2>The system</h2><p>Everything in the examples comes from these tokens. The skill keeps them fixed so every project's wireframes read the same way.</p></div>
+ <div class="sys">
+  <div class="bx ty"><h3>Type scale</h3>
+   <div class="tyr"><span style="font-size:64px;line-height:.9;font-weight:500;letter-spacing:-.05em">Display</span><small>120–158 · Medium · −5%</small></div>
+   <div class="tyr"><span style="font-size:44px;line-height:1;font-weight:300;letter-spacing:-.04em">Section heading</span><small>64/66 · Light · −4%</small></div>
+   <div class="tyr"><span style="font-size:28px;line-height:1.15;font-weight:300;letter-spacing:-.03em">Statement <span style="opacity:.4">with a quiet tail</span></span><small>40/46 · Light · −3%</small></div>
+   <div class="tyr"><span style="font-size:18px">Lead body for the intro line</span><small>18/28 · Regular</small></div>
+   <div class="tyr"><span style="font-size:13px;opacity:.6">Meta, captions and tags</span><small>12–13 · Regular</small></div>
+  </div>
+  <div class="bx shp"><h3>Shapes</h3>
+   <div class="shps"><div><i style="border-radius:999px"></i>Pill, the signature</div><div><i style="border-radius:999px 999px 16px 16px;width:90px;margin:0 auto"></i>Arch</div><div><i style="border-radius:50%;width:90px;margin:0 auto"></i>Circle, for people and logos</div><div><i style="border-radius:16px"></i>Rounded 16, for cards</div></div>
+  </div>
+  <div class="bx tk"><h3>Surfaces</h3>
+   <div class="tkr"><i style="background:#fff"></i>Page<code>#FFFFFF</code></div>
+   <div class="tkr"><i style="background:#F0F0EE"></i>Filled card<code>#F0F0EE</code></div>
+   <div class="tkr"><i style="background:#E4E4E2"></i>Deeper card, once per page<code>#E4E4E2</code></div>
+   <div class="tkr"><i style="background:#D6D6D3"></i>Placeholder<code>#D6D6D3</code></div>
+   <div class="tkr"><i style="background:#0A0A0A"></i>Ink<code>#0A0A0A</code></div>
+  </div>
+  <div class="bx ct"><h3>Controls</h3>
+   <div class="wf" style="width:auto;padding:22px;border-radius:14px;gap:18px">
+    <div class="ctl"><span class="bt">Primary <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span class="bt sec">Secondary <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+    <div class="ctl"><span class="ch on">Selected</span><span class="ch">Chip</span><span class="ch">Dropdown <svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span></div>
+    <div class="fld" style="max-width:320px"><span>Field label, line underneath, no box</span></div>
+   </div>
+  </div>
+ </div>
+</div></section>
+
+<section class="sec"><div class="wrap use">
+ <h2>Use it with Claude</h2>
+ <div>
+  <p class="mut" style="font-size:17px;max-width:52ch">The skill asks a few questions first: the brief, the pages, how to handle copy, tags, light or dark, accent and density. Then it drafts a sitemap and builds the pages in Figma with auto layout and components.</p>
+  <div class="say" id="say">
+   <button type="button"><span>Wireframe our new landing page in the Sigma style.</span><small>Copy</small></button>
+   <button type="button"><span>Draft a sitemap first, then wireframe the home and contact pages, light and dark.</span><small>Copy</small></button>
+   <button type="button"><span>Redesign wireframes for our current site at this URL. Keep the existing wording.</span><small>Copy</small></button>
+  </div>
+  <div class="row"><a class="btn acc" href="/skills/sigma-wireframes.skill" download><span class="roll" data-roll>Download the skill</span></a><a class="btn ghost" href="/skills"><span class="roll" data-roll>All skills</span></a></div>
+  <p class="mut" style="font-size:14px">Add it in Claude under Settings, then Skills. It needs the Figma connector to draw the pages.</p>
+ </div>
+</div></section>
+</main>
+<footer id="foot"></footer>
+
+<!-- Example pages. Built from the sigma-wireframes rules: 1440 frame, 16 padding and gap, cards radius 24, section padding 64. -->
+<template id="wf-pages">
+<div class="wf" data-page="Home" data-kind="Landing · Calm">
+ <div class="hd"><span class="lg"><i></i>moveset</span><nav><span class="ch">Motion</span><span class="ch">Landings</span><span class="ch">Skills</span><span class="ch">MCP</span></nav><span class="bt">Connect agent <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+ <div class="c hero" data-sec="Hero" data-pat="Hero, wordmark">
+  <div class="tag"><i></i><span>01  Hero</span></div>
+  <div class="fx" style="justify-content:space-between;align-items:flex-start;gap:40px">
+   <div class="d">Moves that<br>inspire.</div>
+   <div class="col" style="width:260px;gap:0;margin-top:14px">
+    <div class="fx hr m" style="justify-content:space-between;padding:12px 0"><span class="o5">Moves</span><span data-live="moves"></span></div>
+    <div class="fx hr m" style="justify-content:space-between;padding:12px 0"><span class="o5">Sets</span><span data-live="sets"></span></div>
+    <div class="fx hr m" style="justify-content:space-between;padding:12px 0"><span class="o5">References</span><span data-live="refs"></span></div>
+    <div class="fx hr m" style="justify-content:space-between;padding:12px 0"><span class="o5">Access</span><span>Web and MCP</span></div>
+   </div>
+  </div>
+  <div class="ph pl" style="height:300px;margin-top:48px"><span>Hand of holographic set cards, fanned, one lifted</span></div>
+  <div class="fx" style="justify-content:space-between;align-items:center;margin-top:32px"><p class="ld o6" style="max-width:520px;margin:0">A hand-picked deck of motion, landing pages and graphics, searchable by people and by agents.</p><div class="fx" style="gap:10px"><span class="bt">Open the library <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span class="bt sec">How MCP works</span></div></div>
+ </div>
+ <div class="c" data-sec="Why it exists" data-pat="Centred statement" style="text-align:center">
+  <div class="tag"><i></i><span>02  Why it exists</span></div>
+  <p class="s" style="max-width:900px;margin:0 auto">Fewer moves, chosen by hand. <span class="t2">Every one is live, and every one hands you its code.</span></p>
+  <div class="fx" style="justify-content:center;gap:96px;margin-top:64px">
+   <div class="col" style="gap:8px"><span class="num" data-live="moves"></span><span class="m o5">live moves</span></div>
+   <div class="col" style="gap:8px"><span class="num" data-live="sets"></span><span class="m o5">sets</span></div>
+   <div class="col" style="gap:8px"><span class="num" data-live="tools"></span><span class="m o5">MCP tools</span></div>
+  </div>
+ </div>
+ <div class="c" data-sec="Sets" data-pat="Index list">
+  <div class="tag"><i></i><span>03  Sets</span></div>
+  <div class="fx" style="gap:64px">
+   <div style="width:420px;flex:none"><p class="h" style="margin:0">Browse by<br>what moves</p><p class="b o6" style="margin:24px 0 0;max-width:320px">Each set is a page of live examples with code.</p></div>
+   <div class="col" style="flex:1" data-live-list="sets"></div>
+  </div>
+ </div>
+ <div class="c" data-sec="Fresh moves" data-pat="Card row">
+  <div class="tag"><i></i><span>04  Fresh moves</span></div>
+  <div class="fx" style="justify-content:space-between;align-items:flex-end;margin-bottom:40px"><p class="h" style="margin:0">Fresh off the deck</p><div class="fx" style="gap:8px"><span class="ch on">All</span><span class="ch">Navigation</span><span class="ch">Cards</span><span class="ch">Christmas</span></div></div>
+  <div class="fx" style="gap:24px">
+   <div class="col" style="flex:1;gap:14px"><div class="ph rr" style="height:300px"><span>Live demo: rubber island</span></div><span class="m o5">Navigation · Hover</span><span class="sh" style="font-size:22px;line-height:28px">Rubber island</span><span class="m">Open the move</span></div>
+   <div class="col" style="flex:1;gap:14px"><div class="ph rr" style="height:300px"><span>Live demo: holographic card</span></div><span class="m o5">Cards · Hover</span><span class="sh" style="font-size:22px;line-height:28px">Holographic card</span><span class="m">Open the move</span></div>
+   <div class="col" style="flex:1;gap:14px"><div class="ph rr" style="height:300px"><span>Live demo: snow with wind</span></div><span class="m o5">Christmas · Hover</span><span class="sh" style="font-size:22px;line-height:28px">Snow with wind</span><span class="m">Open the move</span></div>
+  </div>
+ </div>
+ <div class="c f1" data-sec="For agents" data-pat="Bento">
+  <div class="tag"><i></i><span>05  For agents</span></div>
+  <p class="h" style="margin:0 0 40px">Your agent pulls<br><span class="t2">from the same deck</span></p>
+  <div class="fx" style="gap:16px">
+   <div class="ph rr" style="flex:2;height:420px"><span>Agent conversation: request, two tool calls, the move running live</span></div>
+   <div class="col" style="flex:1;gap:16px">
+    <div class="rr col" style="flex:1;background:var(--bgc);padding:28px;justify-content:space-between"><span class="m o5">Tools</span><span class="num" style="font-size:72px" data-live="tools"></span></div>
+    <div class="rr col" style="flex:1;background:var(--bgc);padding:28px;justify-content:space-between"><span class="m o5">Works with</span><span class="sl2">Claude, ChatGPT, Cursor and any MCP client</span></div>
+   </div>
+  </div>
+ </div>
+ <div class="c" data-sec="How it works" data-pat="Stepped list">
+  <div class="tag"><i></i><span>06  How it works</span></div>
+  <p class="h" style="text-align:center;margin:0 0 56px">One sentence, three steps</p>
+  <div class="col" style="gap:32px;max-width:900px;margin:0 auto">
+   <div style="padding-left:0"><span class="dash"></span><span class="sh" style="font-size:22px">You ask in plain words</span><p class="b o6" style="margin:6px 0 0 26px">No tool names, no ids.</p></div>
+   <div style="padding-left:160px"><span class="dash"></span><span class="sh" style="font-size:22px">The agent finds and reads the move</span><p class="b o6" style="margin:6px 0 0 26px">Search, then the full code and the spring engine.</p></div>
+   <div style="padding-left:320px"><span class="dash"></span><span class="sh" style="font-size:22px">It adapts the code to your project</span><p class="b o6" style="margin:6px 0 0 26px">Your stack, your tokens, where you asked.</p></div>
+  </div>
+ </div>
+ <div class="c big" data-sec="Connect" data-pat="Oval call to action">
+  <div class="tag" style="position:absolute;top:64px;left:64px"><i></i><span>07  Connect</span></div>
+  <div class="ph pl" style="height:300px;position:relative"><div class="col" style="align-items:center;gap:20px"><span class="s" style="opacity:1">Connect your agent in a minute</span><span class="bt">Copy the address <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></div>
+ </div>
+ <div class="c" data-sec="Footer" data-pat="Footer" data-skip>
+  <div class="fx" style="justify-content:space-between;gap:40px"><p class="sl2" style="margin:0;max-width:420px">A studio deck of moves that inspire.</p><div class="fx m" style="gap:64px"><div class="col" style="gap:8px"><span class="o5">Library</span><span>Motion</span><span>Landings</span></div><div class="col" style="gap:8px"><span class="o5">For agents</span><span>Skills</span><span>MCP</span></div></div></div>
+  <div class="wm">moveset</div>
+ </div>
+</div>
+
+<div class="wf" data-page="Motion library" data-kind="Listing · Calm">
+ <div class="hd"><span class="lg"><i></i>moveset</span><nav><span class="ch on">Motion</span><span class="ch">Landings</span><span class="ch">Skills</span><span class="ch">MCP</span></nav><span class="bt">Connect agent <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+ <div class="c hero" data-sec="Hero" data-pat="Hero, headline and pill">
+  <div class="tag"><i></i><span>01  Hero</span></div>
+  <div class="fx" style="justify-content:space-between;align-items:flex-end;gap:40px"><div class="dl">Motion</div><div class="col" style="width:360px;gap:18px;margin-bottom:12px"><p class="ld o6" style="margin:0"><span data-live="moves"></span> live moves. Poke one, then take its code.</p><span class="bt" style="align-self:flex-start">Copy the MCP address <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></div>
+  <div class="ph pl" style="height:200px;margin-top:40px"><span>Strip of three moves playing at once</span></div>
+ </div>
+ <div class="c" data-sec="Library" data-pat="Listing">
+  <div class="tag"><i></i><span>02  Library</span></div>
+  <div class="fx" style="gap:10px;align-items:center;margin-bottom:16px"><span class="ch">Set <svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span><span class="ch">Feel <svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span><span class="ch">Trigger <svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span><span class="srch" style="margin-left:auto"><span>Find a move</span></span></div>
+  <div class="fx" style="gap:8px;margin-bottom:40px" data-live-chips></div>
+  <div class="fx rr" style="gap:40px;background:var(--f1);padding:24px;margin-bottom:24px;align-items:center"><div class="ph rr" style="width:520px;height:260px;background:var(--ph)"><span>Featured move, running live</span></div><div class="col" style="gap:12px"><span class="m o5">Featured · Christmas</span><span class="s">Snow globe</span><p class="b o6" style="margin:0;max-width:420px">Grab it and shake. The glass lags on a spring and the snow lifts off the drift.</p><span class="bt" style="align-self:flex-start;margin-top:8px">Copy for agent</span></div></div>
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:24px" data-live-grid></div>
+  <div class="fx" style="justify-content:center;margin-top:40px"><span class="bt sec">Show more</span></div>
+ </div>
+ <div class="c f2" data-sec="Engine" data-pat="Statement band">
+  <div class="tag"><i></i><span>03  Engine</span></div>
+  <p class="s" style="max-width:980px;margin:0 0 48px">Every move runs on one spring engine. <span class="t2">Stiffness and damping, nothing timed by hand.</span></p>
+  <div class="fx" style="gap:16px"><div class="rr" style="flex:1;background:var(--bgc);padding:28px"><span class="sh" style="font-size:22px">Springs</span><p class="b o6" style="margin:8px 0 0">Position, speed and target, stepped each frame.</p></div><div class="rr" style="flex:1;background:var(--bgc);padding:28px"><span class="sh" style="font-size:22px">Reduced motion</span><p class="b o6" style="margin:8px 0 0">Damping goes critical, nothing overshoots.</p></div><div class="rr" style="flex:1;background:var(--bgc);padding:28px"><span class="sh" style="font-size:22px">One file per move</span><p class="b o6" style="margin:8px 0 0">The page and the MCP read the same code.</p></div></div>
+ </div>
+ <div class="c" data-sec="Footer" data-pat="Footer" data-skip>
+  <div class="fx" style="justify-content:space-between;gap:40px"><p class="sl2" style="margin:0;max-width:420px">A studio deck of moves that inspire.</p><div class="fx m" style="gap:64px"><div class="col" style="gap:8px"><span class="o5">Library</span><span>Motion</span><span>Landings</span></div><div class="col" style="gap:8px"><span class="o5">For agents</span><span>Skills</span><span>MCP</span></div></div></div>
+ </div>
+</div>
+
+<div class="wf" data-page="Contact" data-kind="Contact · Calm">
+ <div class="hd"><span class="lg"><i></i>moveset</span><nav><span class="ch">Motion</span><span class="ch">Landings</span><span class="ch">Skills</span><span class="ch">MCP</span></nav><span class="bt">Connect agent <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+ <div class="c hero" data-sec="Suggest a move" data-pat="Contact block">
+  <div class="tag"><i></i><span>01  Suggest a move</span></div>
+  <div class="d" style="font-size:132px">Seen a move<br><span class="t2">worth keeping?</span></div>
+  <div class="fx" style="gap:96px;margin-top:64px">
+   <div class="col" style="width:380px;gap:18px;flex:none"><div class="fx" style="gap:16px;align-items:center"><div class="ph ci" style="width:72px;height:72px"><span>Portrait</span></div><div class="col"><span class="sh" style="font-size:20px;line-height:26px">Name Surname</span><span class="m o5">Curator, placeholder</span></div></div><p class="b o6" style="margin:0">Send a link or a screen recording. We answer within the week.</p></div>
+   <div class="col" style="flex:1;gap:36px">
+    <div class="fx" style="gap:40px"><div class="fld" style="flex:1"><span>Your name</span></div><div class="fld" style="flex:1"><span>Email</span></div></div>
+    <div class="fld"><span>Link to the site or recording</span></div>
+    <div class="fx" style="gap:8px"><span class="ch on">Motion</span><span class="ch">Landing</span><span class="ch">Graphics</span><span class="ch">Skill</span></div>
+    <div class="fld" style="padding-bottom:64px"><span>What makes it worth keeping?</span></div>
+    <div class="fx" style="justify-content:space-between;align-items:center"><span class="m o5">We only use this to reply to you.</span><span class="bt">Send the suggestion <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+   </div>
+  </div>
+ </div>
+ <div class="c" data-sec="Curators" data-pat="Circle grid">
+  <div class="tag"><i></i><span>02  Curators</span></div>
+  <div class="fx" style="gap:64px;align-items:center">
+   <div style="width:440px;flex:none"><p class="h" style="margin:0">Picked by<br><span class="t2">the studio</span></p><p class="b o6" style="margin:24px 0 0">Designers and developers who keep the library small.</p></div>
+   <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:24px;flex:1">
+    <div class="col" style="gap:10px;align-items:center"><div class="ph ci" style="width:150px;height:150px"><span>Portrait</span></div><span class="m">Name, role</span></div>
+    <div class="col" style="gap:10px;align-items:center"><div class="ph ci" style="width:150px;height:150px"><span>Portrait</span></div><span class="m">Name, role</span></div>
+    <div class="col" style="gap:10px;align-items:center"><div class="ph ci" style="width:150px;height:150px"><span>Portrait</span></div><span class="m">Name, role</span></div>
+    <div class="col" style="gap:10px;align-items:center"><div class="ph ci" style="width:150px;height:150px"><span>Portrait</span></div><span class="m">Name, role</span></div>
+   </div>
+  </div>
+ </div>
+ <div class="c f1" data-sec="Questions" data-pat="Tabs">
+  <div class="tag"><i></i><span>03  Questions</span></div>
+  <p class="h" style="margin:0 0 32px">Before you send</p>
+  <div class="fx" style="gap:8px;margin-bottom:40px"><span class="ch on">What we keep</span><span class="ch">Credit</span><span class="ch">Licences</span></div>
+  <div class="fx" style="gap:64px"><p class="sl2" style="margin:0;flex:1">Moves that teach one clear idea, run smoothly, and still feel good the tenth time.</p><div class="ph rr" style="flex:1;height:220px;background:var(--bgc)"><span>Two kept moves side by side, with a note on why</span></div></div>
+ </div>
+ <div class="c" data-sec="Footer" data-pat="Footer" data-skip>
+  <div class="fx" style="justify-content:space-between;gap:40px"><p class="sl2" style="margin:0;max-width:420px">A studio deck of moves that inspire.</p><div class="fx m" style="gap:64px"><div class="col" style="gap:8px"><span class="o5">Library</span><span>Motion</span><span>Landings</span></div><div class="col" style="gap:8px"><span class="o5">For agents</span><span>Skills</span><span>MCP</span></div></div></div>
+ </div>
+</div>
+</template>
+
+<script src="/site.js"></script>
+<script src="/moves.js"></script>
+<script>
+{
+const { S, step, add, clamp, $, $$, esc } = MS;
+const sc = $("#sc"), tpl = $("#wf-pages").content;
+const frames = [...tpl.children].map(f => f.cloneNode(true));
+
+/* Live numbers and lists come from the same library the site runs on. */
+const sets = CATS.filter(c => MOVES.some(m => m.cat === c[0]));
+const live = { moves: MOVES.length, sets: sets.length, tools: 5, refs: "" };
+fetch("/library.json").then(r => r.json()).then(d => { live.refs = d.landings.length; frames.forEach(f => $$('[data-live="refs"]', f).forEach(e => e.textContent = live.refs)); }).catch(() => {});
+frames.forEach(f => {
+  $$("[data-live]", f).forEach(e => { e.textContent = live[e.dataset.live]; });
+  $$("[data-live-list]", f).forEach(e => { e.innerHTML = sets.slice(0, 6).map((c, i) => `<div class="fx hr" style="justify-content:space-between;align-items:center;padding:22px 0;${i === 1 ? "padding-left:14px" : ""}"><span class="fx" style="gap:24px;align-items:baseline"><span class="m o5">${String(i + 1).padStart(2, "0")}</span><span class="sl2"${i === 1 ? ' style="font-weight:400"' : ""}>${i === 1 ? '<span class="dash"></span>' : ""}${esc(c[1])}</span></span><span class="m o5">${MOVES.filter(m => m.cat === c[0]).length} moves</span></div>`).join("") + '<div class="hr"></div>'; });
+  $$("[data-live-chips]", f).forEach(e => { e.innerHTML = '<span class="ch on">All</span>' + sets.slice(0, 7).map(c => `<span class="ch">${esc(c[1])}</span>`).join(""); });
+  $$("[data-live-grid]", f).forEach(e => { e.innerHTML = MOVES.slice(0, 6).map(m => `<div class="col" style="gap:12px"><div class="ph rr" style="height:220px"><span>Live demo: ${esc(m.name.toLowerCase())}</span></div><span class="m o5">${esc((CATS.find(c => c[0] === m.cat) || [, ""])[1])}</span><span class="sh" style="font-size:20px;line-height:26px">${esc(m.name)}</span></div>`).join(""); });
+});
+
+/* Viewer: pages, section list, options, zoom. */
+let cur = 0, mode = "fit", fr = null;
+const pagesEl = $("#pages"), sl = $("#sl");
+pagesEl.insertAdjacentHTML("beforeend", frames.map((f, i) => `<button type="button" aria-pressed="${i === 0}"><span>${String(i + 1).padStart(2, "0")} / ${esc(f.dataset.page)}</span><small>${esc(f.dataset.kind.split(" · ")[0])}</small></button>`).join(""));
+const opts = { tags: true, dark: false, acc: true };
+const applyOpts = () => frames.forEach(f => { f.classList.toggle("notags", !opts.tags); f.classList.toggle("dk", opts.dark); f.classList.toggle("ink", !opts.acc); });
+const scale = () => mode === "fit" ? sc.clientWidth / 1440 : 1;
+const fit = () => { if (!fr) return; const k = scale(); fr.style.transform = mode === "fit" ? `scale(${k})` : "none"; sc.style.height = fr.offsetHeight * k + "px"; };
+const show = i => {
+  cur = i; fr = frames[i]; sc.innerHTML = ""; sc.appendChild(fr); applyOpts(); fit();
+  const secs = $$(".c[data-sec]:not([data-skip])", fr);
+  $("#st-t").textContent = `${String(i + 1).padStart(2, "0")} / ${fr.dataset.page}`;
+  $("#st-n").textContent = `${secs.length} sections · ${fr.dataset.kind}`;
+  sl.innerHTML = secs.map((s, k) => `<li><button type="button" data-k="${k}"><i>${String(k + 1).padStart(2, "0")}</i>${esc(s.dataset.sec)}<em>${esc(s.dataset.pat)}</em></button></li>`).join("");
+  $$("button", sl).forEach(b => {
+    const s = secs[+b.dataset.k];
+    b.addEventListener("click", () => { const r = s.getBoundingClientRect(); scrollTo({ top: scrollY + r.top - 100, behavior: MS.reduce ? "auto" : "smooth" }); s.classList.add("hov"); setTimeout(() => s.classList.remove("hov"), 1400); });
+    b.addEventListener("pointerenter", () => s.classList.add("hov")); b.addEventListener("pointerleave", () => s.classList.remove("hov"));
+  });
+};
+MS.rubber(pagesEl, { pick: (b, i) => show(i) });
+MS.rubber($("#zoom"), { pick: b => { mode = b.dataset.z; sc.classList.toggle("real", mode === "real"); fit(); } });
+new ResizeObserver(fit).observe(sc);
+document.fonts && document.fonts.ready.then(fit);
+MS.stretchSwitch($("#o-tags"), true, on => { opts.tags = on; applyOpts(); fit(); show(cur); });
+MS.stretchSwitch($("#o-dark"), false, on => { opts.dark = on; applyOpts(); });
+MS.stretchSwitch($("#o-acc"), true, on => { opts.acc = on; applyOpts(); });
+show(0);
+
+/* Hovering a section in the wireframe outlines it and names its pattern in a label that follows the cursor. */
+{ const pat = $("#pat"), X = S(0, 320, 26), Y = S(0, 320, 26), O = S(0, 300, 28); let last = null;
+  sc.addEventListener("pointermove", e => { const c = e.target.closest(".c[data-pat]"); X.t = e.clientX + 16; Y.t = e.clientY + 18;
+    if (c !== last) { last && last.classList.remove("hov"); last = c; if (c) { c.classList.add("hov"); pat.textContent = c.dataset.pat; } O.t = c ? 1 : 0; } });
+  sc.addEventListener("pointerleave", () => { last && last.classList.remove("hov"); last = null; O.t = 0; });
+  add({ frame(dt) { step(X, dt); step(Y, dt); step(O, dt); }, render() { pat.style.opacity = clamp(O.x, 0, 1); pat.style.transform = `translate(${X.x}px,${Y.x}px) scale(${.8 + .2 * clamp(O.x, 0, 1)})`; } }); }
+
+$$("#say button").forEach(b => b.addEventListener("click", () => MS.copy(b.firstElementChild.textContent, b.querySelector("small"))));
+}
+</script>
+</body>
+</html>

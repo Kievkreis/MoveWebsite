@@ -124,9 +124,9 @@ pre.code{margin:0;padding:18px 20px;border-radius:14px;background:var(--cell);ov
 .ring.on{opacity:1}
 .ring.hot{background:color-mix(in srgb,var(--hi) 22%,transparent)}
 @media (hover:none),(pointer:coarse){.ring{display:none}}
-.rv .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em}
+.rv .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.2em;margin-bottom:-.2em}
 .rv .w>span{display:inline-block;transform:translateY(105%);transition:transform .9s var(--ease) calc(var(--i)*55ms)}
-.rv.in .w>span{transform:none}
+.rv.rv-in .w>span{transform:none}
 .cell::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .4s;background:radial-gradient(260px circle at var(--sx,50%) var(--sy,50%),color-mix(in srgb,var(--hi) 14%,transparent),transparent 70%)}
 .cell:hover::before{opacity:1}
 ::view-transition-old(root){animation:vt-out .35s var(--ease) both}

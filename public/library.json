@@ -213,6 +213,19 @@
   ],
   "skills": [
     {
+      "id": "sigma-wireframes",
+      "name": "Sigma wireframes",
+      "kind": "Wireframes",
+      "line": "Editorial wireframes for landing pages: bold type, rounded section cards, grey shapes.",
+      "when": "You have a brief and want the client to judge structure and content on something that already feels designed, before any visual design.",
+      "say": [
+        "Wireframe our new landing page in the Sigma style",
+        "Draft a sitemap, then wireframe the home and contact pages, light and dark"
+      ],
+      "page": "/skills/wireframes",
+      "download": "/skills/sigma-wireframes.skill"
+    },
+    {
       "id": "impeccable",
       "name": "Impeccable",
       "kind": "Design",

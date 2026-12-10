@@ -56,7 +56,7 @@
  <h1>Skills</h1>
  <p>A skill is a set of instructions Claude loads for one kind of job. These are the ones we keep installed for design work. Open one to see when to reach for it and what to say.</p>
 </div></section>
-<div class="wrap"><div class="tabs" id="tabs" role="group" aria-label="Kind"><span class="pill"></span><button type="button" data-k="all" aria-pressed="true">All</button><button type="button" data-k="Design" aria-pressed="false">Design</button><button type="button" data-k="Research" aria-pressed="false">Research</button><button type="button" data-k="Quality" aria-pressed="false">Quality</button></div></div>
+<div class="wrap"><div class="tabs" id="tabs" role="group" aria-label="Kind"><span class="pill"></span><button type="button" data-k="all" aria-pressed="true">All</button><button type="button" data-k="Wireframes" aria-pressed="false">Wireframes</button><button type="button" data-k="Design" aria-pressed="false">Design</button><button type="button" data-k="Research" aria-pressed="false">Research</button><button type="button" data-k="Quality" aria-pressed="false">Quality</button></div></div>
 <div class="sk" id="sk"></div>
 </main>
 <footer id="foot"></footer>
@@ -71,7 +71,7 @@ fetch("/library.json").then(r => r.json()).then(d => {
     <div class="body" id="b-${esc(s.id)}"><div><div class="in">
       <section><h3>Reach for it when</h3><p>${esc(s.when)}</p></section>
       <section><h3>Try saying</h3><ul>${s.say.map(t => `<li><button type="button" data-say="${esc(t)}"><span>${esc(t)}</span><small>Copy</small></button></li>`).join("")}</ul></section>
-      <section class="w ins"><h3>Get it</h3>${s.install ? `<pre class="code mono" style="width:100%;white-space:pre-wrap;overflow-wrap:anywhere">${esc(s.install)}</pre><button class="btn ghost" type="button" data-copy="${esc(s.install)}">Copy the command</button>` : ""}${s.url ? `<a class="btn ghost" href="${esc(s.url)}" target="_blank" rel="noopener"><span class="roll" data-roll>Open ${esc(new URL(s.url).hostname)}</span></a>` : ""}${!s.url && !s.install ? `<p class="mut" style="font-size:15px">Installed as a Claude plugin in our workspace. No public link recorded yet.</p>` : ""}</section>
+      <section class="w ins"><h3>Get it</h3>${s.page ? `<a class="btn acc" href="${esc(s.page)}"><span class="roll" data-roll>See example wireframes</span></a>` : ""}${s.download ? `<a class="btn ghost" href="${esc(s.download)}" download><span class="roll" data-roll>Download the skill</span></a>` : ""}${s.install ? `<pre class="code mono" style="width:100%;white-space:pre-wrap;overflow-wrap:anywhere">${esc(s.install)}</pre><button class="btn ghost" type="button" data-copy="${esc(s.install)}">Copy the command</button>` : ""}${s.url ? `<a class="btn ghost" href="${esc(s.url)}" target="_blank" rel="noopener"><span class="roll" data-roll>Open ${esc(new URL(s.url).hostname)}</span></a>` : ""}${!s.url && !s.install && !s.download ? `<p class="mut" style="font-size:15px">Installed as a Claude plugin in our workspace. No public link recorded yet.</p>` : ""}</section>
     </div></div></div></article>`).join("");
   MS.roll(sk);
   $$(".skill>button", sk).forEach(b => b.addEventListener("click", () => { const a = b.parentElement, on = !a.classList.contains("open"); a.classList.toggle("open", on); b.setAttribute("aria-expanded", on); }));

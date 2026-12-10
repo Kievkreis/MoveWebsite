@@ -81,7 +81,7 @@ const handler = createMcpHandler(
 
     server.registerTool(
       "recommend_skill",
-      { title: "Recommend a design skill", description: "Design skills worth installing, optionally filtered by kind, with when to reach for each.", inputSchema: z.object({ kind: z.enum(["Design", "Research", "Quality"]).optional() }) },
+      { title: "Recommend a design skill", description: "Design skills worth installing, optionally filtered by kind, with when to reach for each.", inputSchema: z.object({ kind: z.enum(["Design", "Research", "Quality", "Wireframes"]).optional() }) },
       async ({ kind }) => text(library.skills.filter((s) => !kind || s.kind === kind)),
     );
   },
