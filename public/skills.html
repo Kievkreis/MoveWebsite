@@ -33,6 +33,32 @@
 .skill>button:hover .ln,.skill.open .ln{color:#0B0B0C}
 .skill>button:hover .nm{transform:translateX(18px)}
 .skill.open .pl{transform:rotate(45deg);background:#0B0B0C;color:#fff}
+.tl .grp{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin:40px 0 14px;padding-bottom:12px;border-bottom:1px solid var(--rule)}
+.tl .grp:first-child{margin-top:0}
+.tl .grp h3{font-size:22px}
+.tl .grp span{font-size:14px;color:var(--mut)}
+.tcards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.tc{position:relative;display:flex;flex-direction:column;gap:14px;padding:22px;border-radius:20px;box-shadow:inset 0 0 0 1px var(--rule);transition:background .4s var(--ease),transform .6s var(--spring)}
+.tc:hover{background:var(--cell);transform:translateY(-4px)}
+.tc.wide{grid-column:span 2}
+.tc .ico{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;font-weight:680;font-size:20px;letter-spacing:-.04em;color:#0B0B0C;transition:transform .6s var(--spring)}
+.tc:hover .ico{transform:rotate(-8deg) scale(1.08)}
+.tc .hd{display:flex;align-items:center;gap:14px}
+.tc h4{margin:0;font-size:22px;font-weight:600;letter-spacing:-.03em}
+.tc .nx{font-size:12px;padding:3px 9px;border-radius:999px;background:var(--acc);color:var(--acc-ink);font-weight:520}
+.tc p{color:var(--mut);font-size:15px}
+.tc .nt{font-size:13px}
+.tc .ft{margin-top:auto;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.tc .ft .btn{height:40px;padding:0 16px;font-size:14px}
+.cn{display:flex;flex-direction:column;gap:10px}
+.cn .tabs{--pill:var(--ink);padding:4px;border-radius:999px;box-shadow:inset 0 0 0 1px var(--rule);align-self:flex-start}
+.cn .tabs button{height:34px;font-size:13px}
+.cn ol{margin:0;padding-left:18px;font-size:14px;color:var(--mut);display:flex;flex-direction:column;gap:4px}
+.cn .cb{position:relative}.cn .cb pre{margin:0;padding:14px 16px;border-radius:12px;background:var(--cell);font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}
+.tc.wide .cn .cb pre{background:var(--bg)}
+.cn .cb button{position:absolute;right:6px;top:6px;height:30px;padding:0 12px;border-radius:15px;border:0;background:var(--ink);color:var(--bg);font-size:12px;cursor:pointer}
+@media(max-width:1000px){.tc .cn{min-height:0}}
+@media(max-width:640px){.tcards{grid-template-columns:minmax(0,1fr)}.tc.wide{grid-column:auto}}
 .body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .6s var(--ease)}
 .skill.open .body{grid-template-rows:1fr}
 .body>div{overflow:hidden}
@@ -56,8 +82,12 @@
  <h1>Skills</h1>
  <p>A skill is a set of instructions Claude loads for one kind of job. These are the ones we keep installed for design work. Open one to see when to reach for it and what to say.</p>
 </div></section>
-<div class="wrap"><div class="tabs" id="tabs" role="group" aria-label="Kind"><span class="pill"></span><button type="button" data-k="all" aria-pressed="true">All</button><button type="button" data-k="Wireframes" aria-pressed="false">Wireframes</button><button type="button" data-k="Design" aria-pressed="false">Design</button><button type="button" data-k="Research" aria-pressed="false">Research</button><button type="button" data-k="Quality" aria-pressed="false">Quality</button></div></div>
+<div class="wrap"><div class="tabs" id="tabs" role="group" aria-label="Kind"><span class="pill"></span><button type="button" data-k="all" aria-pressed="true">All</button><button type="button" data-k="Wireframes" aria-pressed="false">Wireframes</button><button type="button" data-k="Design" aria-pressed="false">Design</button><button type="button" data-k="Research" aria-pressed="false">Research</button><button type="button" data-k="Quality" aria-pressed="false">Quality</button><button type="button" data-k="Tools" aria-pressed="false">3D &amp; graphics tools</button></div></div>
 <div class="sk" id="sk"></div>
+<section class="sec tl" id="tools" data-k="Tools"><div class="wrap">
+ <div class="sec-h"><h2>3D and graphics tools</h2><p>Not skills, but the tools we reach for next to them. Characters and motion for 3D scenes, and services that could plug into Moveset to make graphics on request.</p></div>
+ <div class="tg" id="tg"></div>
+</div></section>
 </main>
 <footer id="foot"></footer>
 <script src="/site.js"></script>
@@ -78,7 +108,31 @@ fetch("/library.json").then(r => r.json()).then(d => {
   sk.addEventListener("click", e => { const s = e.target.closest("[data-say]"), c = e.target.closest("[data-copy]"); if (s) MS.copy(s.dataset.say, s.querySelector("small")); if (c) MS.copy(c.dataset.copy, c); });
   const first = $(".skill>button", sk); first && first.click();
 }).catch(() => { sk.innerHTML = `<p style="padding:40px max(4vw,16px)" class="mut">The list didn't load. Refresh to try again.</p>`; });
-MS.rubber($("#tabs"), { pick: b => $$(".skill", sk).forEach(a => { a.hidden = b.dataset.k !== "all" && a.dataset.k !== b.dataset.k; }) });
+MS.rubber($("#tabs"), { pick: b => { const k = b.dataset.k; $$(".skill", sk).forEach(a => { a.hidden = k !== "all" && a.dataset.k !== k; }); $("#tools").hidden = k !== "all" && k !== "Tools"; } });
+
+/* 3D and graphics tools. Icons are monogram tiles drawn here, not the services' own logos. */
+{ const tg = $("#tg"), TINT = { mixamo: "#FF7AE0", tripo: "#7CF7FF", blender: "#FFD36E", magnific: "#B9FF6A", higgsfield: "#8E7BFF" };
+  const CONNECT = {
+    claude: ["Claude Code", "claude mcp add blender uvx mcp-for-blender", "Run once in your terminal, then start Claude Code."],
+    codex: ["Codex", "codex mcp add blender -- uvx mcp-for-blender", "Codex keeps it in ~/.codex/config.toml, shared with the Codex IDE extension."],
+    desktop: ["Claude Desktop", '{\n  "mcpServers": {\n    "blender": { "command": "uvx", "args": ["mcp-for-blender"] }\n  }\n}', "Paste into Settings, Developer, Edit Config, then restart the app."]
+  };
+  const card = t => `<article class="tc${t.connect ? " wide" : ""}"><div class="hd"><span class="ico" style="background:${TINT[t.id]}" aria-hidden="true">${esc(t.mono)}</span><h4>${esc(t.name)}</h4>${t.next ? '<span class="nx">Possible next</span>' : ""}</div>
+    <p>${esc(t.line)}</p>${t.note ? `<p class="nt">${esc(t.note)}</p>` : ""}
+    ${t.connect ? `<div class="cn"><ol><li>Install <code>uv</code>, then add the Blender MCP addon in Blender: Edit, Preferences, Add-ons.</li><li>In Blender press N, open the BlenderMCP tab and click Connect.</li><li>Add the server to your agent:</li></ol>
+      <div class="tabs" role="group" aria-label="Agent"><span class="pill"></span>${Object.entries(CONNECT).map(([k, v], i) => `<button type="button" data-c="${k}" aria-pressed="${i === 0}">${v[0]}</button>`).join("")}</div>
+      <div class="cb"><pre class="mono" id="cn-pre"></pre><button type="button" id="cn-cp">Copy</button></div><p class="nt" id="cn-nt"></p></div>` : ""}
+    ${t.next ? '<p class="nt">Both have MCP connectors for Claude. Plugged in, Moveset could make a hero image, a 3D prop or a short loop on request, next to the moves.</p>' : ""}
+    <div class="ft"><a class="btn ghost" href="${esc(t.url)}" target="_blank" rel="noopener"><span class="roll" data-roll>Open ${esc(new URL(t.url).hostname.replace(/^www\./, ""))}</span></a></div></article>`;
+  fetch("/library.json").then(r => r.json()).then(d => {
+    const grp = (g, title, sub) => `<div class="grp"><h3>${title}</h3><span>${sub}</span></div><div class="tcards">${d.tools.filter(t => t.group === g).map(card).join("")}</div>`;
+    tg.innerHTML = grp("3D", "3D", "Characters, motion and scenes") + grp("Graphics", "2D and 3D graphics", "Could connect to Moveset through MCP");
+    MS.roll(tg);
+    const pre = $("#cn-pre"), nt = $("#cn-nt"), set = k => { pre.textContent = CONNECT[k][1].replace(/\\n/g, "\n"); nt.textContent = CONNECT[k][2]; };
+    set("claude"); MS.rubber($(".cn .tabs", tg), { pick: b => set(b.dataset.c) });
+    $("#cn-cp").addEventListener("click", e => MS.copy(pre.textContent, e.currentTarget));
+  }).catch(() => {});
+}
 }
 </script>
 </body>

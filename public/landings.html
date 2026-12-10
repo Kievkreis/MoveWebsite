@@ -61,6 +61,19 @@
 .k-par i:nth-child(1){width:46%;aspect-ratio:1;left:8%;top:18%;background:var(--rule)}
 .k-par i:nth-child(2){width:26%;aspect-ratio:1;right:16%;top:12%;background:var(--holo)}
 .k-par i:nth-child(3){width:18%;aspect-ratio:1;left:42%;bottom:14%;background:var(--acc)}
+.site.feat{grid-column:1/-1}
+.site.feat .st{height:clamp(420px,42vw,600px)}
+.site .files{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.site .files .btn{height:38px;padding:0 14px;font-size:13px}
+.k-rb{position:absolute;inset:0;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:center;gap:24px;padding:0 clamp(16px,4vw,64px)}
+.k-rb-v{position:relative;height:100%;display:grid;place-items:center}
+.k-rb-v sigma-robot{height:96%;max-width:100%}
+.k-rb-m{display:flex;flex-direction:column;gap:14px;align-items:flex-start}
+.k-rb-m b{font-size:clamp(26px,3vw,44px);font-weight:620;letter-spacing:-.04em;line-height:1}
+.k-rb-m small{font-size:13px;color:var(--mut)}
+.k-rb-t{--pill:var(--ink);padding:5px;border-radius:24px;box-shadow:inset 0 0 0 1px var(--rule);max-width:440px}
+.k-rb-wait{color:var(--mut);font-size:14px}
+@media(max-width:760px){.k-rb{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;padding:16px}.site.feat .st{height:640px}}
 .site .stu{font-size:13px;color:var(--mut);padding:8px 14px;border-radius:999px;box-shadow:inset 0 0 0 1px var(--rule)}
 .k-g .globe{--gs:clamp(150px,15vw,200px)}
 .k-cube{width:110px;height:110px;position:relative;transform-style:preserve-3d;cursor:grab;touch-action:none}
@@ -110,6 +123,16 @@
 const { S, tune, step, clamp, add, after, $, $$, esc, reduce } = MS;
 /* One live sketch per site: [markup, behaviour, label]. */
 const SK = {
+  "sigma-robot": [`<div class="k-rb"><div class="k-rb-v"><span class="k-rb-wait">The robot loads when you scroll here</span></div><div class="k-rb-m"><b>Pick a move</b><div class="tabs k-rb-t" role="group" aria-label="Robot moves" hidden><span class="pill"></span></div><small>Drag the robot to turn it. Click it to poke it.</small></div></div>`, st => {
+    const v = $(".k-rb-v", st), tabs = $(".k-rb-t", st); let started = false;
+    const start = () => { if (started) return; started = true;
+      const go = () => { v.innerHTML = '<sigma-robot move="idle" platform src="/robot/robot.glb"></sigma-robot>'; const rb = $("sigma-robot", v);
+        rb.addEventListener("ready", e => { tabs.hidden = false; tabs.insertAdjacentHTML("beforeend", e.detail.moves.map((m, i) => `<button type="button" data-m="${esc(m.id)}" aria-pressed="${i === 0}">${esc(m.label)}</button>`).join(""));
+          const r = MS.rubber(tabs, { pick: b => rb.play(b.dataset.m) });
+          rb.addEventListener("movechange", ev => { const i = r.btns.findIndex(b => b.dataset.m === ev.detail.id); if (i > -1) r.set(i); });
+          rb.addEventListener("poke", () => { const b = rb.getBoundingClientRect(); MS.sparkle.burst(b.left + b.width / 2, b.top + b.height * .4, 14); }); }); };
+      if (window.customElements && customElements.get("sigma-robot")) go(); else { const sc = document.createElement("script"); sc.src = "/robot/sigma-robot.js"; sc.onload = go; sc.onerror = () => { v.innerHTML = '<span class="k-rb-wait">The robot could not load.</span>'; }; document.head.appendChild(sc); } };
+    new IntersectionObserver((es, ob) => { if (es[0].isIntersecting) { start(); ob.disconnect(); } }, { rootMargin: "300px" }).observe(st); }, "Studio robot, eight Mixamo motions in one GLB"],
   "st-nicholas": [`<div class="k-g">${globeHTML()}</div>`, st => snowGlobe(st.querySelector(".globe"), MS), "Grab the globe and shake it"],
   spline: [`<div style="perspective:700px"><div class="k-cube"><i></i><i></i><i></i><i></i><i></i><i></i></div></div>`, st => { const cb = $(".k-cube", st); let rx = -18, ry = 28, drag = null, vx = 0, vy = 18;
     cb.addEventListener("pointerdown", e => { drag = { x: e.clientX, y: e.clientY }; cb.setPointerCapture(e.pointerId); vx = vy = 0; });
@@ -179,7 +202,7 @@ const SK = {
 const lg = $("#lg"); let items = [];
 fetch("/library.json").then(r => r.json()).then(d => {
   items = d.landings;
-  lg.innerHTML = items.map(s => `<article class="site" data-k="${esc(s.kind)}"><div class="st" data-s="${esc(s.id)}"></div><div class="tx"><span class="k">${esc(s.kind)}</span><h2>${esc(s.name)}</h2>${s.url ? `<a class="btn ghost go" href="${esc(s.url)}" target="_blank" rel="noopener"><span class="roll" data-roll>Visit the site</span></a>` : `<span class="go stu">Studio project</span>`}<h3>The idea: ${esc(s.idea)}</h3><p>${esc(s.how)}</p><ul>${s.tags.map(t => `<li>${esc(t)}</li>`).join("")}</ul></div></article>`).join("");
+  lg.innerHTML = items.map(s => `<article class="site${s.feature ? " feat" : ""}" data-k="${esc(s.kind)}"><div class="st" data-s="${esc(s.id)}"></div><div class="tx"><span class="k">${esc(s.kind)}</span><h2>${esc(s.name)}</h2>${s.url ? `<a class="btn ghost go" href="${esc(s.url)}" target="_blank" rel="noopener"><span class="roll" data-roll>Visit the site</span></a>` : `<span class="go stu">Studio project</span>`}<h3>The idea: ${esc(s.idea)}</h3><p>${esc(s.how)}</p><ul>${s.tags.map(t => `<li>${esc(t)}</li>`).join("")}</ul>${s.files ? `<div class="files">${s.files.map(f => `<a class="btn ghost" href="${esc(f.href)}" download>${esc(f.label)}</a>`).join("")}</div>` : ""}</div></article>`).join("");
   $$(".st", lg).forEach(st => { const k = SK[st.dataset.s]; if (!k) return; st.innerHTML = k[0] + `<span class="lab">${k[2]}</span>`; k[1](st); });
   MS.roll(lg);
 }).catch(() => { lg.innerHTML = `<p style="padding:40px" class="mut">The list didn't load. Refresh to try again.</p>`; });

@@ -2,6 +2,33 @@
   "note": "Heroes, landings and graphics are a provisional pick, not yet approved by the studio.",
   "landings": [
     {
+      "id": "sigma-robot",
+      "name": "Sigma robot",
+      "kind": "Landing",
+      "url": "",
+      "studio": true,
+      "feature": true,
+      "idea": "A 3D mascot that dances on request",
+      "how": "A rigged robot with eight Mixamo FBX motions baked into one GLB file. Pick a move and it crossfades into it, drag to turn it, click to poke it and it spins away and comes back. One custom element drops it into any landing page.",
+      "tags": [
+        "3D",
+        "Mixamo FBX",
+        "three.js",
+        "Drag",
+        "Click"
+      ],
+      "files": [
+        {
+          "label": "robot.glb, 6.3 MB",
+          "href": "/robot/robot.glb"
+        },
+        {
+          "label": "sigma-robot.js",
+          "href": "/robot/sigma-robot.js"
+        }
+      ]
+    },
+    {
       "id": "st-nicholas",
       "name": "St Nicholas",
       "kind": "Hero",
@@ -284,6 +311,53 @@
         "Design a landing page for our studio",
         "Build the about page from scratch"
       ]
+    }
+  ],
+  "tools": [
+    {
+      "id": "mixamo",
+      "group": "3D",
+      "name": "Mixamo",
+      "mono": "Mx",
+      "url": "https://www.mixamo.com",
+      "line": "A large free library of character motions. Upload a character, pick a dance, a walk or a kick, and download it as FBX.",
+      "note": "Free with an Adobe ID. Royalty-free for personal and commercial projects; the raw files themselves can't be redistributed."
+    },
+    {
+      "id": "tripo",
+      "group": "3D",
+      "name": "Tripo 3D",
+      "mono": "Tr",
+      "url": "https://www.tripo3d.ai",
+      "line": "Turns a text prompt or a single image into a textured 3D model you can export, rig and bring into Blender.",
+      "note": "Good for quick props and mascots before a 3D artist refines them."
+    },
+    {
+      "id": "blender",
+      "group": "3D",
+      "name": "Blender + Blender MCP",
+      "mono": "Bl",
+      "url": "https://github.com/ahujasid/mcp-for-blender",
+      "line": "Let Claude or Codex drive Blender: build a scene, change materials, import a Mixamo FBX, render a still.",
+      "connect": true
+    },
+    {
+      "id": "magnific",
+      "group": "Graphics",
+      "name": "Magnific",
+      "mono": "Mg",
+      "url": "https://www.magnific.ai",
+      "line": "Image generation, upscaling, relighting and image to 3D, plus a large stock library.",
+      "next": true
+    },
+    {
+      "id": "higgsfield",
+      "group": "Graphics",
+      "name": "Higgsfield",
+      "mono": "Hf",
+      "url": "https://higgsfield.ai",
+      "line": "AI video and motion from images and prompts, for hero loops and social cuts.",
+      "next": true
     }
   ]
 }
