@@ -96,7 +96,7 @@
   "mcpServers": {
     "moveset": { "command": "npx", "args": ["-y", "mcp-remote", "{URL}"] }
   }
-}'></pre><button class="btn ghost" type="button">Copy</button></div><p>For clients that only speak stdio, <code>mcp-remote</code> bridges to the address. The server is Streamable HTTP, stateless, read-only and needs no key.</p></div>
+}'></pre><button class="btn ghost" type="button">Copy</button></div><p>For clients that only speak stdio, <code>mcp-remote</code> bridges to the address. The server is Streamable HTTP, stateless and read-only. The address above already carries the studio key, so keep it inside the team.</p></div>
  </div>
 </div></section>
 
@@ -141,10 +141,17 @@
 <script src="/site.js"></script>
 <script>
 {
-const { S, step, add, clamp, $, $$, reduce } = MS, URL_ = location.origin + "/api/mcp";
-$("#ep").innerHTML = URL_.replace(/[&<>]/g, "").replace(/(\/\/|\/|\.)/g, "$1<wbr>");
+const { S, step, add, clamp, $, $$, reduce } = MS;
+// The address carries the studio key; the server hands it only to signed-in visitors.
+let URL_ = location.origin + "/api/mcp";
+const showUrl = () => {
+  $("#ep").innerHTML = URL_.replace(/[&<>"]/g, "").replace(/(\/\/|\/|\.|\?|=)/g, "$1<wbr>");
+  $$("pre[data-t]").forEach(p => { p.textContent = p.dataset.t.replace("{URL}", URL_); });
+};
+showUrl();
+fetch("/api/mcp-url", { cache: "no-store" }).then(r => r.ok ? r.json() : null).then(d => { if (d && d.url) { URL_ = d.url; showUrl(); } }).catch(() => {});
 $("#ep-c").addEventListener("click", e => MS.copy(URL_, e.currentTarget));
-$$("pre[data-t]").forEach(p => { p.textContent = p.dataset.t.replace("{URL}", URL_); p.nextElementSibling.addEventListener("click", e => MS.copy(p.textContent, e.currentTarget)); });
+$$("pre[data-t]").forEach(p => p.nextElementSibling.addEventListener("click", e => MS.copy(p.textContent, e.currentTarget)));
 MS.rubber($("#ctabs"), { pick: b => $$(".panel").forEach(p => { p.hidden = p.dataset.p !== b.dataset.p; }) });
 $$("#say button").forEach(b => b.addEventListener("click", () => MS.copy(b.firstElementChild.textContent, b.querySelector("small"))));
 
@@ -167,7 +174,7 @@ $("#con").addEventListener("submit", async e => {
   out.textContent = ""; const call = document.createElement("span"); call.className = "call"; call.textContent = `→ ${t}(${JSON.stringify(args)})\n\n`; out.appendChild(call);
   const body = document.createTextNode("Calling the server…"); out.appendChild(body);
   try {
-    const r = await fetch("/api/mcp", { method: "POST", headers: { "content-type": "application/json", accept: "application/json, text/event-stream" }, body: JSON.stringify({ jsonrpc: "2.0", id: Date.now(), method: "tools/call", params: { name: t, arguments: args } }) });
+    const r = await fetch(URL_, { method: "POST", headers: { "content-type": "application/json", accept: "application/json, text/event-stream" }, body: JSON.stringify({ jsonrpc: "2.0", id: Date.now(), method: "tools/call", params: { name: t, arguments: args } }) });
     const raw = await r.text(), line = raw.split("\n").find(l => l.startsWith("data:")), msg = JSON.parse(line ? line.slice(5) : raw);
     if (msg.error) throw new Error(msg.error.message);
     body.textContent = msg.result.content.map(c => c.text).join("\n");

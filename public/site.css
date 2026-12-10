@@ -133,3 +133,5 @@ pre.code{margin:0;padding:18px 20px;border-radius:14px;background:var(--cell);ov
 ::view-transition-new(root){animation:vt-in .55s var(--ease) both}
 @keyframes vt-out{to{opacity:0;transform:translateY(-12px)}}
 @keyframes vt-in{from{opacity:0;transform:translateY(18px)}}
+
+.ft-base .so{margin-left:12px;text-decoration:underline;text-underline-offset:3px}.ft-base .so:hover{color:var(--ink)}

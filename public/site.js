@@ -143,7 +143,7 @@ const MS = (() => {
         <div class="ft-col"><b>For agents</b><a href="/skills">Skills</a><a href="/mcp">MCP</a></div>
         <a class="btn ghost ft-top" href="#top" id="totop"><span class="roll" data-roll>Back to top</span></a></div>
         <div class="wm" id="wm" aria-label="moveset">${[..."moveset"].map(c => `<span data-l="${c}">${c}</span>`).join("")}</div>
-        <div class="ft-base"><span>Drag a letter, or click one. Each letter knows its own move.</span><span>Moveset is a working title.</span></div></div>`;
+        <div class="ft-base"><span>Drag a letter, or click one. Each letter knows its own move.</span><span>Moveset is a working title. <a href="/api/logout" class="so">Sign out</a></span></div></div>`;
       wordmark($("#wm"));
     }
     roll();

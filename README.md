@@ -39,3 +39,11 @@ npm run dev
 - Pages are static HTML, not React components.
 - Moves are written for this site; the import from React Bits, Magic UI, Motion Primitives, cult/ui, Eldora UI and Animate UI is not written.
 - The landings list is a provisional pick, and its sketches are reconstructions of the idea, not the sites' code.
+
+## Access
+
+The site and the MCP endpoint are private while Moveset is a studio project.
+
+- `SITE_PASSWORD` (Vercel environment variable): the password for `/login`. Changing it signs everyone out.
+- `MCP_KEY`: the key agents send to `/api/mcp`, either as `?key=…` on the connector address or as `Authorization: Bearer …`. Signed-in visitors see the full address on the MCP page.
+- With neither set (local development) everything is open. The gate lives in `proxy.ts`.

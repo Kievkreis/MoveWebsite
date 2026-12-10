@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{document.documentElement.dataset.theme=localStorage.ms_theme||"dark"}catch(e){document.documentElement.dataset.theme="dark"}</script>
+<link rel="stylesheet" href="/site.css">
+<title>Sign in — Moveset</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Moveset is a studio library of motion, visual assets and design skills. Open to the team for now.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#09090A">
+<meta property="og:title" content="Moveset">
+<meta property="og:description" content="Moves that inspire. A studio library of motion, visual assets and design skills.">
+<meta property="og:image" content="/og.png">
+<style>
+html,body{height:100%}
+body>.wrap{width:100%;box-sizing:border-box}
+body{display:flex;flex-direction:column;min-height:100svh;overflow:hidden}
+.bg{position:fixed;inset:0;width:100%;height:100%;color:color-mix(in srgb,var(--ink) 16%,transparent);z-index:-1}
+.lg-top{display:flex;align-items:center;justify-content:space-between;height:72px}
+.lg-top .logo{display:flex;align-items:center;gap:10px;font-weight:620;font-size:19px;letter-spacing:-.03em}
+.lg-top .logo svg{color:var(--ink)}
+.lg-top .logo circle{fill:var(--acc)}
+.lg-top small{color:var(--mut);font-size:13px}
+main{flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);align-items:center;gap:6vw;padding-bottom:8vh}
+.lg-copy .lab{display:inline-flex;align-items:center;gap:8px;font:500 12px "Geist Mono",monospace;color:var(--mut);text-transform:uppercase;letter-spacing:.06em}
+.lg-copy .lab i{width:8px;height:8px;border-radius:50%;background:var(--acc)}
+.lg-copy h1{font-size:clamp(48px,7.4vw,116px);line-height:.92;letter-spacing:-.055em;font-weight:640;margin:22px 0 22px}
+.lg-copy p{color:var(--mut);max-width:40ch;font-size:17px;margin:0 0 34px}
+
+form{display:flex;gap:10px;max-width:520px;will-change:transform}
+.pw{position:relative;flex:1;height:56px;border-radius:28px;box-shadow:inset 0 0 0 1px var(--rule);background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(8px);transition:box-shadow .3s}
+.pw:focus-within{box-shadow:inset 0 0 0 1.5px var(--acc)}
+.pw.bad{box-shadow:inset 0 0 0 1.5px #FF5C7A}
+.pw input{position:absolute;inset:0;width:100%;height:100%;padding:0 84px 0 24px;border:0;background:none;border-radius:28px;font:inherit;font-size:16px;color:transparent;caret-color:var(--ink);outline:none}
+.pw input::placeholder{color:var(--mut)}
+.pw.show input{color:var(--ink);letter-spacing:.02em}
+.pw .dots{position:absolute;left:24px;right:84px;top:0;bottom:0;display:flex;align-items:center;gap:6px;pointer-events:none;overflow:hidden}
+.pw.show .dots{visibility:hidden}
+.pw .dots b{flex:none;width:10px;height:10px;border-radius:50%;background:var(--ink);will-change:transform}
+.pw .dots b:nth-child(5n+1){background:var(--acc)}
+.pw .eye{position:absolute;right:8px;top:8px;height:40px;padding:0 14px;border:0;border-radius:20px;background:none;color:var(--mut);font:inherit;font-size:13px;cursor:pointer;transition:color .2s,background .2s}
+.pw .eye:hover{color:var(--ink);background:color-mix(in srgb,var(--ink) 7%,transparent)}
+form .btn{height:56px;padding:0 26px;font-size:16px}
+form .btn .i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+form .btn[disabled]{opacity:.6;cursor:default}
+.msg{min-height:24px;margin-top:14px;font-size:14px;color:var(--mut)}
+.msg.bad{color:#FF5C7A}
+[data-theme=light] .msg.bad,[data-theme=light] .pw.bad{--bad:#D4133B}
+[data-theme=light] .msg.bad{color:#C8102E}
+[data-theme=light] .pw.bad{box-shadow:inset 0 0 0 1.5px #C8102E}
+
+.stage{position:relative;display:grid;place-items:center;height:min(62vh,560px)}
+.deck{position:relative;width:min(300px,26vw);aspect-ratio:5/7}
+.deck .sh{position:absolute;inset:0;border-radius:20px;box-shadow:inset 0 0 0 1px var(--rule);background:var(--bg)}
+.deck .sh:nth-child(1){transform:rotate(-9deg) translate(-16px,10px)}
+.deck .sh:nth-child(2){transform:rotate(5deg) translate(14px,4px)}
+.lock{position:absolute;inset:0;cursor:grab;will-change:transform}
+.lock .face{width:100%;height:100%;border-radius:20px;padding:20px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 30px 50px -22px rgb(0 0 0/.7)}
+.lock .n{display:flex;justify-content:space-between;font:500 12px "Geist Mono",monospace}
+.lock .g{font-size:clamp(84px,9vw,150px);font-weight:680;letter-spacing:-.08em;line-height:.8}
+.lock .t{font-size:22px;font-weight:620;letter-spacing:-.03em;line-height:1.1}
+.lock .t small{display:block;padding-right:48px;font:500 12px "Geist Mono",monospace;letter-spacing:0;margin-top:8px;opacity:.7}
+.keyhole{position:absolute;right:20px;bottom:20px;width:34px;height:34px;border-radius:50%;background:#0B0B0C;display:grid;place-items:center}
+.keyhole i{width:6px;height:13px;border-radius:3px 3px 1px 1px;background:var(--holo-k,#C9CDFF);transform-origin:50% 30%;will-change:transform}
+.lg-foot{display:flex;justify-content:space-between;gap:16px;padding:20px 0 24px;color:var(--mut);font-size:13px;border-top:1px solid var(--rule)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+@media(max-width:860px){
+  body{overflow:auto}
+  main{grid-template-columns:minmax(0,1fr);gap:28px;padding:12px 0 40px}
+  .stage{order:-1;height:auto;padding:8px 0 10px}
+  .deck{width:150px}
+  .lock .face{padding:12px;border-radius:14px}.deck .sh{border-radius:14px}
+  .lock .g{font-size:70px}.lock .t{font-size:15px}.lock .t small{display:none}
+  .keyhole{width:26px;height:26px;right:12px;bottom:12px}.keyhole i{width:5px;height:10px}
+  .lg-copy h1{margin:14px 0 16px}
+  .lg-copy p{font-size:16px;margin-bottom:24px}
+  form{flex-direction:column}
+  .pw{flex:none;width:100%}
+  form .btn{width:100%}
+  .lg-foot{flex-direction:column;gap:4px}
+}
+@media(prefers-reduced-motion:reduce){.bg{display:none}}
+</style>
+</head>
+<body>
+<canvas class="bg" id="bg" aria-hidden="true"></canvas>
+<div class="wrap lg-top">
+  <span class="logo"><svg width="36" height="30" viewBox="0 -2 36 30" aria-hidden="true" style="overflow:visible"><path d="M3 23 Q9 -17 15 23 Q20 -2 25 23" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><circle id="ball" cx="31" cy="21" r="3.6"/></svg>moveset</span>
+  <small>Studio preview</small>
+</div>
+
+<main class="wrap">
+  <section class="lg-copy" aria-labelledby="h">
+    <span class="lab"><i></i>Open to the studio</span>
+    <h1 id="h">Moves that<br>inspire.</h1>
+    <p>Moveset is our studio's library of motion, visual assets and design skills. It is open to the team for now. Enter the password to come in.</p>
+    <form id="f" novalidate>
+      <div class="pw" id="pw">
+        <label class="vh" for="p">Password</label>
+        <input id="p" name="password" type="password" autocomplete="current-password" placeholder="Password" required spellcheck="false" autocapitalize="off">
+        <span class="dots" id="dots" aria-hidden="true"></span>
+        <button class="eye" type="button" id="eye" aria-pressed="false" aria-controls="p">Show</button>
+      </div>
+      <button class="btn acc" type="submit" id="go">Come in <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+    </form>
+    <p class="msg" id="msg" role="status" aria-live="polite"></p>
+  </section>
+
+  <div class="stage" aria-hidden="true">
+    <div class="deck" id="deck">
+      <span class="sh"></span><span class="sh"></span>
+      <div class="lock" id="lock"><div class="face holo tilt" id="face">
+        <div class="n"><span>No. 00</span><span>Studio only</span></div>
+        <div class="g">M.</div>
+        <div class="t">The full deck<small>30 moves · 16 visual assets · 6 skills</small></div>
+        <span class="keyhole"><i id="key"></i></span>
+      </div></div>
+    </div>
+  </div>
+</main>
+
+<div class="wrap"><div class="lg-foot"><span>Moveset is a working title.</span><span>No password? Ask Andrii.</span></div></div>
+
+<script src="/site.js"></script>
+<script>
+{
+const { S, step, add, clamp, $, reduce } = MS;
+const f = $("#f"), p = $("#p"), pw = $("#pw"), dotsEl = $("#dots"), msg = $("#msg"), go = $("#go"), lock = $("#lock"), key = $("#key");
+const next = (() => { const n = new URLSearchParams(location.search).get("next") || "/"; return n.startsWith("/") && !n.startsWith("//") ? n : "/"; })();
+
+MS.dotField($("#bg"), document.body, { gap: 30, reach: 130, push: 22, size: 1.2 });
+MS.tilt($("#face"), document.body, 9);
+
+/* Each typed character is a dot on its own springs: it drops in from above and settles.
+   A wrong password knocks them all off the line; the right one lifts them away. */
+let dots = [], phase = "type";
+const sync = () => {
+  const n = Math.min(p.value.length, 32);
+  while (dots.length < n) { const el = document.createElement("b"); dotsEl.appendChild(el); dots.push({ el, y: S(reduce ? 0 : -26, 520, 18), s: S(reduce ? 1 : .2, 420, 14), x: S(0, 200, 16), r: S(0, 120, 10), vy: 0, fall: false }); dots[dots.length - 1].y.t = 0; dots[dots.length - 1].s.t = 1; }
+  while (dots.length > n) { const d = dots.pop(); d.el.remove(); }
+};
+p.addEventListener("input", () => { if (phase === "fail") clearFail(); sync(); });
+
+/* The form and the card shake on one spring when the guess is wrong. */
+const shake = S(0, 900, 14), lift = S(0, 160, 16), turn = S(0, 220, 12);
+const clearFail = () => { phase = "type"; pw.classList.remove("bad"); msg.classList.remove("bad"); msg.textContent = ""; };
+add({
+  frame(dt) {
+    step(shake, dt); step(lift, dt); step(turn, dt);
+    dots.forEach(d => { if (d.fall) { d.vy += 2400 * dt; d.y.x += d.vy * dt; d.x.x += d.x.v * dt; d.r.x += d.r.v * dt; } else { step(d.y, dt); step(d.s, dt); step(d.x, dt); step(d.r, dt); } });
+  },
+  render() {
+    f.style.transform = `translateX(${shake.x.toFixed(2)}px)`;
+    lock.style.transform = `translate(${(shake.x * .6).toFixed(2)}px, ${(-lift.x * 46).toFixed(1)}px) rotate(${(shake.x * .15 - lift.x * 4).toFixed(2)}deg) scale(${(1 + lift.x * .06).toFixed(3)})`;
+    key.style.transform = `rotate(${(turn.x * 90).toFixed(1)}deg)`;
+    dots.forEach(d => { d.el.style.transform = `translate(${d.x.x.toFixed(1)}px,${d.y.x.toFixed(1)}px) rotate(${d.r.x.toFixed(1)}deg) scale(${Math.max(0, d.s.x).toFixed(3)})`; });
+  }
+});
+
+$("#eye").addEventListener("click", e => { const on = !pw.classList.contains("show"); pw.classList.toggle("show", on); p.type = on ? "text" : "password"; e.currentTarget.textContent = on ? "Hide" : "Show"; e.currentTarget.setAttribute("aria-pressed", on); p.focus(); });
+
+const fail = text => {
+  phase = "fail"; pw.classList.add("bad"); msg.classList.add("bad"); msg.textContent = text;
+  if (!reduce) { shake.v = 900; turn.t = 0; turn.v = -14; dots.forEach((d, i) => { d.fall = true; d.vy = -260 - Math.random() * 260; d.x.v = (Math.random() - .5) * 420; d.r.v = (Math.random() - .5) * 900; }); }
+  setTimeout(() => { if (phase === "fail") { p.value = ""; sync(); dots.length = 0; dotsEl.innerHTML = ""; } p.select(); }, reduce ? 0 : 650);
+};
+
+f.addEventListener("submit", async e => {
+  e.preventDefault();
+  if (!p.value) { fail("Type the password first."); return; }
+  go.disabled = true; msg.classList.remove("bad"); msg.textContent = "Checking…";
+  try {
+    const r = await fetch("/api/login", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ password: p.value }) });
+    if (!r.ok) { fail(r.status === 401 ? "Not that one. Try again." : "Something went wrong. Try again in a moment."); return; }
+    phase = "ok"; msg.textContent = "You're in.";
+    turn.t = 1; lift.t = 1;
+    dots.forEach((d, i) => { d.y.t = -40 - i * 2; d.s.t = 0; tuneLate(d, i); });
+    const b = $("#lock").getBoundingClientRect(); MS.sparkle.burst(b.left + b.width / 2, b.top + b.height / 2, 28);
+    setTimeout(() => location.replace(next), reduce ? 0 : 750);
+  } catch (err) { fail("No connection. Check the network and try again."); }
+  finally { go.disabled = false; }
+});
+const tuneLate = (d, i) => { MS.tune(d.y, 260 - i * 4, 16); };
+p.focus({ preventScroll: true });
+}
+</script>
+</body>
+</html>
