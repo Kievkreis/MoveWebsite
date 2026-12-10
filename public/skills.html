@@ -24,6 +24,7 @@
 .skill{border-bottom:1px solid var(--rule)}
 .skill>button{position:relative;isolation:isolate;width:100%;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,5fr) auto 56px;gap:24px;align-items:center;padding:clamp(18px,2.2vw,30px) max(4vw,16px);border:0;background:none;text-align:left;cursor:pointer;overflow:hidden;transition:color .35s}
 .skill .nm{font-size:clamp(38px,6.4vw,96px);font-weight:620;letter-spacing:-.05em;line-height:.95;transition:transform .7s var(--spring)}
+.skill .by{display:inline-block;vertical-align:top;margin:.5em 0 0 14px;padding:5px 11px;border-radius:999px;background:var(--acc);color:var(--acc-ink);font-size:13px;font-weight:500;letter-spacing:0;line-height:1.2;white-space:nowrap}
 .skill .ln{color:var(--mut);max-width:38ch;transition:color .35s}
 .skill .kd{font-size:13px;padding:6px 12px;border-radius:999px;box-shadow:inset 0 0 0 1px currentColor}
 .skill .pl{width:56px;height:56px;border-radius:28px;display:grid;place-items:center;box-shadow:inset 0 0 0 1px var(--rule);transition:transform .6s var(--spring),background .3s,color .3s}
@@ -97,7 +98,7 @@ const { $, $$, esc } = MS, sk = $("#sk");
 const PLUS = '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>';
 fetch("/library.json").then(r => r.json()).then(d => {
   sk.innerHTML = d.skills.map((s, i) => `<article class="skill" data-k="${esc(s.kind)}">
-    <button type="button" aria-expanded="false" aria-controls="b-${esc(s.id)}"><span class="nm">${esc(s.name)}</span><span class="ln">${esc(s.line)}</span><span class="kd">${esc(s.kind)}</span><span class="pl">${PLUS}</span><i class="rf holo"></i></button>
+    <button type="button" aria-expanded="false" aria-controls="b-${esc(s.id)}"><span class="nm">${esc(s.name)}${s.by ? `<span class="by">Made by ${esc(s.by)}</span>` : ""}</span><span class="ln">${esc(s.line)}</span><span class="kd">${esc(s.kind)}</span><span class="pl">${PLUS}</span><i class="rf holo"></i></button>
     <div class="body" id="b-${esc(s.id)}"><div><div class="in">
       <section><h3>Reach for it when</h3><p>${esc(s.when)}</p></section>
       <section><h3>Try saying</h3><ul>${s.say.map(t => `<li><button type="button" data-say="${esc(t)}"><span>${esc(t)}</span><small>Copy</small></button></li>`).join("")}</ul></section>

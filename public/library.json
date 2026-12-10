@@ -4,7 +4,7 @@
     {
       "id": "sigma-robot",
       "name": "Sigma robot",
-      "kind": "Landing",
+      "kind": "Hero",
       "url": "",
       "studio": true,
       "feature": true,
@@ -56,19 +56,6 @@
       "idea": "A hero built from keys you want to press"
     },
     {
-      "id": "stripe",
-      "name": "Stripe",
-      "kind": "Hero",
-      "url": "https://stripe.com",
-      "how": "A slow, blurred colour field moves behind the hero. It never loops visibly, so the page feels alive without anything demanding attention.",
-      "tags": [
-        "WebGL",
-        "Background",
-        "Loop"
-      ],
-      "idea": "A mesh gradient that breathes"
-    },
-    {
       "id": "spline",
       "name": "Spline",
       "kind": "Hero",
@@ -82,9 +69,35 @@
       ]
     },
     {
+      "id": "gsap",
+      "name": "GSAP showcase",
+      "kind": "Hero",
+      "url": "https://gsap.com/showcase/",
+      "idea": "Split text with a staggered entrance",
+      "how": "Words are split into characters and each one arrives a beat after the last. The stagger is the whole effect, and it works on any headline.",
+      "tags": [
+        "Text",
+        "Stagger",
+        "Scroll"
+      ]
+    },
+    {
+      "id": "igloo",
+      "name": "Igloo Inc",
+      "kind": "Hero",
+      "url": "https://www.igloo.inc",
+      "how": "One rendered object carries the page. It rotates and catches light as you move, and the copy sits around it like museum captions.",
+      "tags": [
+        "3D",
+        "Scroll",
+        "Object"
+      ],
+      "idea": "A crystal object that turns with you"
+    },
+    {
       "id": "quang",
       "name": "Quang Studio",
-      "kind": "Landing",
+      "kind": "Graphics",
       "url": "https://quang.studio",
       "how": "Each capability is a physical sticker on a dashed grid. Dropping it on its outline is the interaction, so reading the list becomes a small game.",
       "tags": [
@@ -97,7 +110,7 @@
     {
       "id": "linear",
       "name": "Linear",
-      "kind": "Landing",
+      "kind": "Graphics",
       "url": "https://linear.app",
       "how": "A thin highlight travels around card edges. One moving pixel of light does the work of a whole illustration.",
       "tags": [
@@ -110,7 +123,7 @@
     {
       "id": "airpods",
       "name": "Apple AirPods Pro",
-      "kind": "Landing",
+      "kind": "Graphics",
       "url": "https://www.apple.com/airpods-pro/",
       "how": "The product turns as you scroll because scroll position picks the frame. Stop scrolling and the object stops with you.",
       "tags": [
@@ -123,7 +136,7 @@
     {
       "id": "family",
       "name": "Family",
-      "kind": "Landing",
+      "kind": "Graphics",
       "url": "https://family.co",
       "how": "Nothing cuts to a new screen. The control you pressed stretches into the panel, so you never lose track of where you are.",
       "tags": [
@@ -134,22 +147,9 @@
       "idea": "A button that grows into the sheet it opens"
     },
     {
-      "id": "gsap",
-      "name": "GSAP showcase",
-      "kind": "Landing",
-      "url": "https://gsap.com/showcase/",
-      "idea": "Split text with a staggered entrance",
-      "how": "Words are split into characters and each one arrives a beat after the last. The stagger is the whole effect, and it works on any headline.",
-      "tags": [
-        "Text",
-        "Stagger",
-        "Scroll"
-      ]
-    },
-    {
       "id": "locomotive",
       "name": "Locomotive",
-      "kind": "Landing",
+      "kind": "Graphics",
       "url": "https://locomotive.ca",
       "how": "Foreground, middle and background drift at different rates as you scroll or move the cursor, so a flat page gains depth.",
       "tags": [
@@ -158,19 +158,6 @@
         "Depth"
       ],
       "idea": "Layers that move at different speeds"
-    },
-    {
-      "id": "igloo",
-      "name": "Igloo Inc",
-      "kind": "Graphics",
-      "url": "https://www.igloo.inc",
-      "how": "One rendered object carries the page. It rotates and catches light as you move, and the copy sits around it like museum captions.",
-      "tags": [
-        "3D",
-        "Scroll",
-        "Object"
-      ],
-      "idea": "A crystal object that turns with you"
     },
     {
       "id": "lusion",
@@ -250,7 +237,8 @@
         "Draft a sitemap, then wireframe the home and contact pages, light and dark"
       ],
       "page": "/skills/wireframes",
-      "download": "/skills/sigma-wireframes.skill"
+      "download": "/skills/sigma-wireframes.skill",
+      "by": "Andrii"
     },
     {
       "id": "impeccable",

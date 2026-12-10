@@ -118,7 +118,7 @@ const MS = (() => {
     }; })();
 
   const ARROW = '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
-  const NAV = [["/motion", "Motion"], ["/landings", "Landings & graphics"], ["/skills", "Skills"], ["/mcp", "MCP"]];
+  const NAV = [["/motion", "Motion"], ["/landings", "Visual assets"], ["/skills", "Skills"], ["/mcp", "MCP"]];
   const here = location.pathname.replace(/\.html$/, "").replace(/\/$/, "") || "/";
 
   function chrome() {
@@ -139,7 +139,7 @@ const MS = (() => {
       ft.className = "ft";
       ft.innerHTML = `<div class="wrap"><div class="ft-grid">
         <p>A studio deck of moves that inspire. Open to the team now, to everyone later.</p>
-        <div class="ft-col"><b>Library</b><a href="/motion">Motion</a><a href="/landings">Landings &amp; graphics</a></div>
+        <div class="ft-col"><b>Library</b><a href="/motion">Motion</a><a href="/landings">Visual assets</a></div>
         <div class="ft-col"><b>For agents</b><a href="/skills">Skills</a><a href="/mcp">MCP</a></div>
         <a class="btn ghost ft-top" href="#top" id="totop"><span class="roll" data-roll>Back to top</span></a></div>
         <div class="wm" id="wm" aria-label="moveset">${[..."moveset"].map(c => `<span data-l="${c}">${c}</span>`).join("")}</div>

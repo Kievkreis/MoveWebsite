@@ -27,10 +27,27 @@
 .find:focus-within{box-shadow:inset 0 0 0 2px var(--hi);color:var(--ink)}
 .find input{border:0;background:none;outline:0;width:100%;height:100%;font-size:16px}
 .find input::placeholder{color:var(--mut)}
+.srch{position:relative;z-index:50;flex:0 1 300px}
+.srch .find{flex:none;width:100%}
+.sug{position:absolute;left:0;right:0;top:calc(100% + 8px);z-index:40;padding:8px;border-radius:20px;background:var(--bg);box-shadow:inset 0 0 0 1px var(--rule),0 18px 40px -18px rgb(0 0 0/.45);max-height:min(420px,60vh);overflow:auto;transform-origin:50% 0;animation:sg .28s var(--spring) both}
+@keyframes sg{from{opacity:0;transform:translateY(-4px) scale(.98)}}
+.sug[hidden]{display:none}
+.sug h4{font-size:12px;font-weight:400;color:var(--mut);padding:8px 10px 6px}
+.sug [role=option]{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:40px;padding:8px 12px;border-radius:12px;cursor:pointer;font-size:14px}
+.sug [role=option] small{color:var(--mut);font-size:12px;white-space:nowrap}
+.sug [role=option][aria-selected=true]{background:color-mix(in srgb,var(--ink) 8%,transparent)}
+.sug mark{background:none;color:inherit;font-weight:600}
+.sug .chips{display:flex;flex-wrap:wrap;gap:6px;padding:2px 4px 6px}
+.sug .chips [role=option]{min-height:34px;padding:6px 12px;border-radius:17px;box-shadow:inset 0 0 0 1px var(--rule)}
+.sug .set b{font-weight:500}
+.cell.flash{animation:fl 1.4s var(--ease)}
+@keyframes fl{0%,40%{box-shadow:inset 0 0 0 2px var(--acc)}100%{box-shadow:inset 0 0 0 0 transparent}}
+@media(max-width:900px){.srch{flex:1 1 100%}}
 .empty{grid-column:1/-1;padding:72px 24px;text-align:center;color:var(--mut);border-right:1px solid var(--rule);border-bottom:1px solid var(--rule)}
-.empty button{margin-top:16px}
+.empty .btn{margin-top:16px}
+.lnk{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
 .count{font-variant-numeric:tabular-nums}
-@media(max-width:900px){.bar{top:0;position:static}}
+@media(max-width:900px){.bar{top:0;position:relative}}
 </style>
 </head>
 <body id="top">
@@ -42,7 +59,7 @@
 </div></section>
 <div class="bar"><div class="wrap">
  <div class="tabs" id="tabs" role="group" aria-label="Sets"><span class="pill"></span></div>
- <label class="find"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><input id="q" type="search" placeholder="Find a move" aria-label="Find a move"></label>
+ <div class="srch"><label class="find"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><input id="q" type="search" placeholder="Find a move: snow, toggle, bounce…" aria-label="Find a move" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="sug" autocomplete="off" spellcheck="false"></label><div class="sug" id="sug" role="listbox" aria-label="Suggestions" hidden></div></div>
 </div></div>
 <div class="wrap" style="padding-top:28px"><div class="cells" id="grid"></div></div>
 </main>
@@ -53,20 +70,84 @@
 <script src="/sheet.js"></script>
 <script>
 {
-const { $, $$ } = MS, grid = $("#grid"), tabs = $("#tabs"), q = $("#q");
-const sets = [["all", "All"], ...CATS.filter(c => MOVES.some(m => m.cat === c[0]))];
-tabs.insertAdjacentHTML("beforeend", sets.map(([id, l], i) => `<button type="button" data-cat="${id}" aria-pressed="${i === 0}">${l}<sup>${id === "all" ? MOVES.length : MOVES.filter(m => m.cat === id).length}</sup></button>`).join(""));
+const { $, $$ } = MS, grid = $("#grid"), tabs = $("#tabs"), q = $("#q"), sug = $("#sug");
+const sets = [["all", "All"], ...CATS.filter(c => MOVES.some(m => inCat(m, c[0])))];
+const catName = id => (CATS.find(c => c[0] === id) || [, id])[1];
+tabs.insertAdjacentHTML("beforeend", sets.map(([id, l], i) => `<button type="button" data-cat="${id}" aria-pressed="${i === 0}">${l}<sup>${id === "all" ? MOVES.length : MOVES.filter(m => inCat(m, id)).length}</sup></button>`).join(""));
 MOVES.forEach((m, i) => grid.appendChild(moveCell(m, i)));
 const empty = document.createElement("div"); empty.className = "empty"; empty.hidden = true;
 empty.innerHTML = `<p>No move matches that. Try another word or set.</p><button class="btn ghost" type="button">Clear the search</button>`; grid.appendChild(empty);
+
+/* Smart search: everyday words map onto the library's own words, so "xmas", "toggle" or "bouncy" still find something. */
+const SYN = {
+  seasonal: "christmas xmas holiday holidays winter snow snowy new year festive santa gift tree",
+  buttons: "button cta press click tap",
+  navigation: "nav menu tabs tab navbar header island segmented",
+  inputs: "input form field otp code slider checkbox",
+  switch: "toggle toggles",
+  text: "type typography letters letter headline title heading words font",
+  cursor: "mouse pointer follow trail",
+  cards: "card tilt holo holographic foil 3d",
+  numbers: "number counter count digits stats odometer",
+  backgrounds: "background bg ambient particles",
+  icons: "icon bookmark bell like heart",
+  spring: "bounce bouncy elastic springy jelly wobble",
+  rubber: "stretch squash squish stretchy",
+  stagger: "reveal sequence cascade one by one",
+  scroll: "scrolling parallax marquee",
+  loop: "auto always loading loader"
+};
+const VOC = new Map(); Object.entries(SYN).forEach(([k, v]) => v.split(" ").forEach(w => VOC.set(w, k)));
+const hay = m => `${m.name} ${m.sum} ${m.cat} ${(m.also || []).join(" ")} ${catName(m.cat)} ${m.feel} ${m.on} ${m.by}`.toLowerCase();
+const words = s => s.toLowerCase().split(/[^a-z0-9]+/).filter(Boolean);
+const tokOk = (h, t) => h.includes(t) || (VOC.has(t) && h.includes(VOC.get(t))) || [...VOC].some(([w, k]) => t.length > 2 && w.startsWith(t) && h.includes(k));
+const matches = (m, s) => { const ws = words(s); return !ws.length || ws.every(t => tokOk(hay(m), t)); };
+const score = (m, s) => { const n = m.name.toLowerCase(), t = s.toLowerCase(); return (n.startsWith(t) ? 4 : 0) + (n.includes(t) ? 2 : 0) + (words(s).some(w => n.split(" ").some(x => x.startsWith(w))) ? 1 : 0); };
+const lev = (a, b) => { const d = Array.from({ length: a.length + 1 }, (_, i) => [i]); for (let j = 1; j <= b.length; j++) d[0][j] = j;
+  for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++) d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] !== b[j - 1])); return d[a.length][b.length]; };
+const LEX = [...new Set([...VOC.keys(), ...Object.keys(SYN), ...MOVES.flatMap(m => words(m.name))])].filter(w => w.length > 2);
+const fix = s => { const ws = words(s); let changed = false; const out = ws.map(w => { if (LEX.includes(w) || MOVES.some(m => hay(m).includes(w))) return w; let best = null, bd = 3;
+  LEX.forEach(x => { const d = lev(w, x); if (d < bd && d <= (w.length > 3 ? 2 : 1)) { bd = d; best = x; } }); if (best) { changed = true; return best; } return w; }); return changed ? out.join(" ") : null; };
+const esc = t => t.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+const hl = (name, s) => { const ws = words(s).filter(w => w.length > 1); if (!ws.length) return esc(name); const re = new RegExp(`(${ws.map(w => w.replace(/[^a-z0-9]/g, "")).join("|")})`, "ig"); return esc(name).replace(re, "<mark>$1</mark>"); };
+
 let cat = "all";
-const apply = () => { const s = q.value.trim().toLowerCase(); let n = 0;
-  $$(".cell", grid).forEach(c => { const m = MOVES.find(x => x.id === c.dataset.id), ok = (cat === "all" || m.cat === cat) && (!s || `${m.name} ${m.sum} ${m.cat} ${m.feel} ${m.on} ${m.by}`.toLowerCase().includes(s));
+const apply = () => { const s = q.value.trim(); let n = 0;
+  $$(".cell", grid).forEach(c => { const m = MOVES.find(x => x.id === c.dataset.id), ok = (cat === "all" || inCat(m, cat)) && matches(m, s);
     if (ok && c.hidden) { c.classList.remove("in"); void c.offsetWidth; c.style.setProperty("--n", n); c.classList.add("in"); } c.hidden = !ok; n += ok; });
-  empty.hidden = n > 0; $("#count").textContent = n; };
+  empty.hidden = n > 0; $("#count").textContent = n;
+  const f = n ? null : fix(s); empty.querySelector("p").innerHTML = f ? `Nothing for “${esc(s)}”. Did you mean <button class="lnk" type="button" data-fix="${esc(f)}">${esc(f)}</button>?` : "No move matches that. Try another word or set."; };
 const r = MS.rubber(tabs, { pick: b => { cat = b.dataset.cat; history.replaceState(null, "", cat === "all" ? location.pathname : "#" + cat); apply(); } });
+const pickCat = id => { const i = sets.findIndex(x => x[0] === id); if (i < 0) return; cat = id; r.set(i); history.replaceState(null, "", "#" + id); };
 const fromHash = () => { const h = location.hash.slice(1), i = sets.findIndex(s => s[0] === h); if (i > 0) { cat = h; r.set(i); } apply(); };
-q.addEventListener("input", apply); empty.querySelector("button").addEventListener("click", () => { q.value = ""; apply(); q.focus(); });
+
+const TRY = [["Christmas", "seasonal"], ["Bouncy buttons", "bouncy button"], ["Toggle", "toggle"], ["Text reveal", "reveal"], ["Follows the cursor", "cursor"], ["On scroll", "scroll"]];
+let opts = [], act = -1;
+const render = () => { const s = q.value.trim(); let h = ""; opts = [];
+  if (!s) { h = `<h4>Try</h4><div class="chips">${TRY.map(([l, v]) => { opts.push({ t: "q", v }); return `<div role="option" id="o${opts.length - 1}" aria-selected="false">${l}</div>`; }).join("")}</div>`; }
+  else { const ws = words(s), cs = sets.slice(1).filter(([id, l]) => ws.some(w => id.startsWith(w) || l.toLowerCase().startsWith(w) || VOC.get(w) === id || (w.length > 2 && [...VOC].some(([x, k]) => k === id && x.startsWith(w)))));
+    const ms = MOVES.filter(m => matches(m, s)).sort((a, b) => score(b, s) - score(a, s)).slice(0, 6);
+    if (cs.length) h += `<h4>Sets</h4>` + cs.map(([id, l]) => { opts.push({ t: "cat", v: id }); return `<div role="option" class="set" id="o${opts.length - 1}" aria-selected="false"><span>Show all <b>${l}</b></span><small>${MOVES.filter(m => inCat(m, id)).length} moves</small></div>`; }).join("");
+    if (ms.length) h += `<h4>Moves</h4>` + ms.map(m => { opts.push({ t: "move", v: m.id }); return `<div role="option" id="o${opts.length - 1}" aria-selected="false"><span>${hl(m.name, s)}</span><small>${catName(m.cat)} · ${{ hover: "hover", click: "click", scroll: "scroll", loop: "always on" }[m.on]}</small></div>`; }).join("");
+    if (!opts.length) { const f = fix(s); if (f) { opts.push({ t: "q", v: f }); h = `<h4>Did you mean</h4><div role="option" id="o0" aria-selected="false">${esc(f)}</div>`; } } }
+  sug.innerHTML = h; act = -1; show(!!opts.length && document.activeElement === q); };
+const show = on => { sug.hidden = !on; q.setAttribute("aria-expanded", on); if (!on) q.removeAttribute("aria-activedescendant"); };
+const mark = i => { act = i; $$("[role=option]", sug).forEach((o, k) => o.setAttribute("aria-selected", k === i)); const o = $(`#o${i}`, sug); if (o) { q.setAttribute("aria-activedescendant", o.id); o.scrollIntoView({ block: "nearest" }); } };
+const choose = i => { const o = opts[i]; if (!o) return;
+  if (o.t === "q") { q.value = o.v; apply(); render(); return; }
+  if (o.t === "cat") { q.value = ""; pickCat(o.v); apply(); show(false); return; }
+  q.value = ""; if (cat !== "all") pickCat("all"); apply(); show(false);
+  const c = $(`.cell[data-id="${o.v}"]`, grid); if (c) { c.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "center" }); c.classList.remove("flash"); void c.offsetWidth; c.classList.add("flash"); } };
+q.addEventListener("input", () => { apply(); render(); });
+q.addEventListener("focus", render);
+q.addEventListener("blur", () => setTimeout(() => show(false), 120));
+q.addEventListener("keydown", e => { if (sug.hidden && e.key === "ArrowDown") { render(); return; }
+  if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); if (opts.length) mark((act + (e.key === "ArrowDown" ? 1 : -1) + opts.length) % opts.length); }
+  else if (e.key === "Enter" && act >= 0) { e.preventDefault(); choose(act); }
+  else if (e.key === "Escape") show(false); });
+sug.addEventListener("pointerdown", e => e.preventDefault());
+sug.addEventListener("click", e => { const o = e.target.closest("[role=option]"); if (o) choose(+o.id.slice(1)); });
+empty.addEventListener("click", e => { const f = e.target.closest("[data-fix]"); if (f) { q.value = f.dataset.fix; apply(); q.focus(); return; } if (e.target.closest(".btn")) { q.value = ""; apply(); q.focus(); } });
 addEventListener("hashchange", fromHash); fromHash();
 }
 </script>

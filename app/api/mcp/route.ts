@@ -4,7 +4,7 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 import library from "@/public/library.json";
 
-type Move = { id: string; name: string; cat: string; feel: string; on: string; by: string; sum: string; code: string };
+type Move = { id: string; name: string; cat: string; also?: string[]; feel: string; on: string; by: string; sum: string; code: string };
 const pub = (f: string) => readFile(path.join(process.cwd(), "public", f), "utf8");
 const text = (value: unknown) => ({ content: [{ type: "text" as const, text: typeof value === "string" ? value : JSON.stringify(value, null, 2) }] });
 
@@ -37,7 +37,7 @@ const handler = createMcpHandler(
       async ({ category, feel, on, query }) => {
         const q = query?.toLowerCase();
         const hits = (await loadMoves()).filter((m) =>
-          (!category || m.cat === category) && (!feel || m.feel === feel) && (!on || m.on === on) &&
+          (!category || m.cat === category || (m.also ?? []).includes(category)) && (!feel || m.feel === feel) && (!on || m.on === on) &&
           (!q || `${m.name} ${m.sum} ${m.cat}`.toLowerCase().includes(q)));
         return text(hits.map(({ code, ...meta }) => meta));
       },
@@ -68,14 +68,14 @@ const handler = createMcpHandler(
       { title: "List sets", description: "The sets in the library with their counts, and the filter values find_moves accepts.", inputSchema: z.object({}) },
       async () => {
         const sets: Record<string, number> = {};
-        for (const m of await loadMoves()) sets[m.cat] = (sets[m.cat] ?? 0) + 1;
+        for (const m of await loadMoves()) for (const c of [m.cat, ...(m.also ?? [])]) sets[c] = (sets[c] ?? 0) + 1;
         return text({ sets, category: CATS, feel: FEELS, on: ONS });
       },
     );
 
     server.registerTool(
       "list_landings",
-      { title: "List landings and graphics", description: "Heroes, landing pages and graphics worth studying, with the idea each one runs on.", inputSchema: z.object({ kind: z.enum(["Hero", "Landing", "Graphics"]).optional() }) },
+      { title: "List landings and graphics", description: "Hero sections and graphics worth studying, with the idea each one runs on.", inputSchema: z.object({ kind: z.enum(["Hero", "Graphics"]).optional() }) },
       async ({ kind }) => text(library.landings.filter((l) => !kind || l.kind === kind)),
     );
 

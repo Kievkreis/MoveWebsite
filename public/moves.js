@@ -5,6 +5,8 @@
 const MOVES = [];
 const M = (meta, html, init) => MOVES.push({ ...meta, html, init });
 const CATS = [["text", "Text"], ["buttons", "Buttons"], ["navigation", "Navigation"], ["inputs", "Inputs"], ["icons", "Icons"], ["cursor", "Cursor"], ["cards", "Cards"], ["numbers", "Numbers"], ["backgrounds", "Backgrounds"], ["seasonal", "Christmas"]];
+// A move lives in one set (cat) and can also show up in others (also): confetti is Christmas and a button.
+const inCat = (m, c) => m.cat === c || (m.also || []).includes(c);
 const IC = {
   home: '<svg class="i" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9H4z"/></svg>',
   cal: '<svg class="i" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="3"/><path d="M8 3v4M16 3v4M4 10h16"/></svg>',
@@ -313,13 +315,13 @@ M({"id":"garland","name":"Garland","cat":"seasonal","feel":"spring","on":"hover"
 /*@end*/
 
 /*@move*/
-M({"id":"peppermint-switch","name":"Peppermint switch","cat":"seasonal","feel":"spring","on":"click","by":"Studio","sum":"A candy-striped track with a peppermint knob that rolls a full turn as it crosses. Stripes and swirl adapted from Jon Kantner's Peppermint Range Slider (codepen.io/jkantner/details/yLqydxv)."},
+M({"id":"peppermint-switch","name":"Peppermint switch","cat":"seasonal","also":["inputs"],"feel":"spring","on":"click","by":"Studio","sum":"A candy-striped track with a peppermint knob that rolls a full turn as it crosses. Stripes and swirl adapted from Jon Kantner's Peppermint Range Slider (codepen.io/jkantner/details/yLqydxv)."},
 `<button class="pep" type="button" role="switch" aria-checked="false" aria-label="Peppermint switch"><b class="mh"><s></s><s></s><s></s><s></s><s></s><s></s></b></button>`,
 (el, { sparkle }) => { const b = el.querySelector(".pep"); b.addEventListener("click", () => { const on = b.getAttribute("aria-checked") !== "true"; b.setAttribute("aria-checked", on); const r = b.getBoundingClientRect(); sparkle.burst(r.left + r.width / 2, r.top + r.height / 2, 10); }); });
 /*@end*/
 
 /*@move*/
-M({"id":"star-trail","name":"Star trail","cat":"seasonal","feel":"trail","on":"hover","by":"Studio","sum":"The cursor sheds small four-point stars that drift up, fall and fade. Click for a burst."},
+M({"id":"star-trail","name":"Star trail","cat":"seasonal","also":["cursor"],"feel":"trail","on":"hover","by":"Studio","sum":"The cursor sheds small four-point stars that drift up, fall and fade. Click for a burst."},
 `<span class="d-hint">Move the cursor here, then click</span>`,
 (el, { sparkle }) => { let t = 0;
   el.addEventListener("pointermove", e => { const n = performance.now(); if (e.pointerType === "touch" || n - t < 20) return; t = n; sparkle.trail(e.clientX, e.clientY); });
@@ -327,7 +329,7 @@ M({"id":"star-trail","name":"Star trail","cat":"seasonal","feel":"trail","on":"h
 /*@end*/
 
 /*@move*/
-M({"id":"snowfall","name":"Snow with wind","cat":"seasonal","feel":"trail","on":"hover","by":"Moveset","sum":"Snow that falls on its own and gets blown sideways by how fast the cursor crosses it."},
+M({"id":"snowfall","name":"Snow with wind","cat":"seasonal","also":["backgrounds"],"feel":"trail","on":"hover","by":"Moveset","sum":"Snow that falls on its own and gets blown sideways by how fast the cursor crosses it."},
 `<canvas class="d-fill" style="color:var(--ink)" aria-hidden="true"></canvas>`,
 (el, { S, step, add, fit, reduce }) => {
   const cv = el.firstElementChild, o = fit(cv), wind = S(0, 30, 6); let px = null, t = 0;
@@ -340,7 +342,7 @@ M({"id":"snowfall","name":"Snow with wind","cat":"seasonal","feel":"trail","on":
 /*@end*/
 
 /*@move*/
-M({"id":"confetti-pop","name":"Confetti pop","cat":"seasonal","feel":"spring","on":"click","by":"Moveset","sum":"A burst of paper with gravity, drag and spin. Click the button."},
+M({"id":"confetti-pop","name":"Confetti pop","cat":"seasonal","also":["buttons"],"feel":"spring","on":"click","by":"Moveset","sum":"A burst of paper with gravity, drag and spin. Click the button."},
 `<canvas class="d-fill" aria-hidden="true"></canvas><button class="d-btn" type="button" style="position:relative">Pop</button>`,
 (el, { add, fit, reduce }) => {
   const o = fit(el.firstElementChild), btn = el.querySelector("button"), col = ["#7CF7FF", "#8E7BFF", "#FF7AE0", "#FFD36E", "#B9FF6A"]; let ps = [];
