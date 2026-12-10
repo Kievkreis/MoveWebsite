@@ -23,6 +23,24 @@
         ],
         "createdAt": "2026-12-09T18:05:41.305Z",
         "reason": "agent: the only coloured shadow is the inset cyan reflection inside the snow-globe glass (moves.css .g-ball), a literal light-on-glass effect, not an accent glow"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "public/login.html"
+        ],
+        "createdAt": "2026-12-10T09:14:26.677Z",
+        "reason": "The password pill's input fills it edge to edge and pads itself 24px; text is centred in a 56px pill"
+      },
+      {
+        "rule": "tight-leading",
+        "value": "*",
+        "files": [
+          "public/login.html"
+        ],
+        "createdAt": "2026-12-10T09:14:26.705Z",
+        "reason": "1.1 leading is on the one-line card title 'The full deck', display type matching the home deck cards"
       }
     ]
   }
